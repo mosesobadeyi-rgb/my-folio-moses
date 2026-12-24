@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swap · Buy · Stake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Main Stage -->
+  <main class="stage">
+    <div class="widget-shell" id="widgetShell">
+      <!-- Top Segmented Tabs -->
+      <header class="tab-bar" role="tablist" aria-label="Transaction mode">
+        <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="swap" id="tab-swap" type="button">Swap</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="buy" id="tab-buy" type="button">Buy</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="stake" id="tab-stake" type="button">Stake</button>
+      </header>
+
+      <!-- Inner White Card -->
+      <div class="widget-body" id="widgetBody">
+        <!-- ================= SWAP PANEL ================= -->
+        <section class="panel active" id="panel-swap" role="tabpanel" aria-labelledby="tab-swap">
+          <div class="swap-stack">
+            <!-- Top Token Card (From) -->
+            <div class="token-card" id="fromCard">
+              <div class="token-card-left">
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  class="amount-input"
+                  id="fromAmount"
+                  value="1.55"
+                  placeholder="0"
+                  aria-label="Amount to pay"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <div class="usd-value" id="fromUsd">$5,499</div>
+              </div>
+              <div class="token-card-right">
+                <button class="token-selector" id="fromTokenBtn" type="button" aria-label="Select pay token">
+                  <span class="token-icon" id="fromTokenIcon"></span>
+                  <span class="token-symbol" id="fromTokenSymbol">ETH</span>
+                  <svg class="chevron-down" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button class="balance-btn" id="fromBalanceBtn" type="button" title="Click to use maximum balance">
+                  <span id="fromBalanceText">You have 4.32</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Floating Flip & Rate Row -->
+            <div class="swap-divider-row">
+              <button class="flip-btn" id="flipBtn" type="button" aria-label="Swap token direction" title="Flip tokens">
+                <svg class="flip-icon" width="18" height="18" viewBox="0 0 20 20" fill="none">
+                  <path d="M4.5 7.5H15.5M15.5 7.5L12.5 4.5M15.5 7.5L12.5 10.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M15.5 13H4.5M4.5 13L7.5 10M4.5 13L7.5 16" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="rate-pill" id="rateBtn" type="button" title="Click to invert rate">
+                <span id="rateText">1 ETH = 4393,47 AIOZ</span>
+              </button>
+            </div>
+
+            <!-- Bottom Token Card (To) -->
+            <div class="token-card" id="toCard">
+              <div class="token-card-left">
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  class="amount-input"
+                  id="toAmount"
+                  value="6809,87"
+                  placeholder="0"
+                  aria-label="Amount to receive"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <div class="usd-value" id="toUsd">$5,499</div>
+              </div>
+              <div class="token-card-right">
+                <button class="token-selector" id="toTokenBtn" type="button" aria-label="Select receive token">
+                  <span class="token-icon" id="toTokenIcon"></span>
+                  <span class="token-symbol" id="toTokenSymbol">AIOZ</span>
+                  <svg class="chevron-down" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <div class="balance-static" id="toBalanceText">You have none</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slippage & Transaction Fee Row -->
+          <div class="params-row">
+            <button class="param-cell" id="slippageBtn" type="button">
+              <div class="param-value-row">
+                <span class="param-value" id="slippageValue">1%</span>
+                <svg class="chevron-right" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M4.5 3L7.5 6L4.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="param-label">MAX SLIPPAGE</div>
+            </button>
+
+            <div class="param-divider" aria-hidden="true"></div>
+
+            <button class="param-cell" id="feeBtn" type="button">
+              <div class="param-value-row">
+                <span class="param-value" id="feeValue">Fast</span>
+                <svg class="chevron-right" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M4.5 3L7.5 6L4.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="param-label">TRANSACTION FEE</div>
+            </button>
+          </div>
+
+          <!-- Signature Hot-Pink Halftone Swap CTA -->
+          <button class="cta-btn" id="swapCta" type="button">
+            <span class="cta-dots-left" aria-hidden="true"></span>
+            <span class="cta-dots-right" aria-hidden="true"></span>
+            <span class="cta-glow" aria-hidden="true"></span>
+            <span class="cta-label" id="swapCtaLabel">Swap</span>
+          </button>
+        </section>
+
+        <!-- ================= BUY PANEL ================= -->
+        <section class="panel" id="panel-buy" role="tabpanel" aria-labelledby="tab-buy">
+          <div class="buy-card">
+            <div class="buy-amount-row">
+              <span class="buy-currency">$</span>
+              <input
+                type="text"
+                inputmode="decimal"
+                class="buy-input"
+                id="buyAmount"
+                value="500"
+                placeholder="0"
+                aria-label="USD amount to spend"
+                autocomplete="off"
+              />
+            </div>
+            <div class="buy-receive-preview" id="buyReceivePreview">≈ 0.1409 ETH</div>
+
+            <div class="preset-chips" id="buyPresets">
+              <button class="preset-chip" data-usd="100" type="button">$100</button>
+              <button class="preset-chip" data-usd="250" type="button">$250</button>
+              <button class="preset-chip active" data-usd="500" type="button">$500</button>
+              <button class="preset-chip" data-usd="1000" type="button">$1,000</button>
+            </div>
+          </div>
+
+          <div class="token-card compact-card">
+            <div class="token-card-left">
+              <div class="compact-kicker">YOU RECEIVE</div>
+              <div class="compact-amount" id="buyTokenOutput">0.1409</div>
+            </div>
+            <div class="token-card-right">
+              <button class="token-selector" id="buyTokenBtn" type="button">
+                <span class="token-icon" id="buyTokenIcon"></span>
+                <span class="token-symbol" id="buyTokenSymbol">ETH</span>
+                <svg class="chevron-down" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="balance-static" id="buyTokenBalance">You have 4.32</div>
+            </div>
+          </div>
+
+          <div class="params-row">
+            <button class="param-cell" id="paymentMethodBtn" type="button">
+              <div class="param-value-row">
+                <span class="param-value" id="paymentMethodValue">Apple Pay</span>
+                <svg class="chevron-right" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M4.5 3L7.5 6L4.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="param-label">PAYMENT METHOD</div>
+            </button>
+
+            <div class="param-divider" aria-hidden="true"></div>
+
+            <div class="param-cell static-cell">
+              <div class="param-value-row">
+                <span class="param-value" id="buyFeeValue">$0.00</span>
+              </div>
+              <div class="param-label">PROCESSING FEE</div>
+            </div>
+          </div>
+
+          <button class="cta-btn" id="buyCta" type="button">
+            <span class="cta-dots-left" aria-hidden="true"></span>
+            <span class="cta-dots-right" aria-hidden="true"></span>
+            <span class="cta-glow" aria-hidden="true"></span>
+            <span class="cta-label" id="buyCtaLabel">Buy ETH</span>
+          </button>
+        </section>
+
+        <!-- ================= STAKE PANEL ================= -->
+        <section class="panel" id="panel-stake" role="tabpanel" aria-labelledby="tab-stake">
+          <div class="token-card" id="stakeCard">
+            <div class="token-card-left">
+              <input
+                type="text"
+                inputmode="decimal"
+                class="amount-input"
+                id="stakeAmount"
+                value="2.00"
+                placeholder="0"
+                aria-label="Amount to stake"
+                autocomplete="off"
+              />
+              <div class="usd-value" id="stakeUsd">$7,095</div>
+            </div>
+            <div class="token-card-right">
+              <button class="token-selector" id="stakeTokenBtn" type="button">
+                <span class="token-icon" id="stakeTokenIcon"></span>
+                <span class="token-symbol" id="stakeTokenSymbol">ETH</span>
+                <svg class="chevron-down" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="balance-btn" id="stakeBalanceBtn" type="button" title="Click to stake maximum balance">
+                <span id="stakeBalanceText">You have 4.32</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stake-yield-card">
+            <div class="yield-row">
+              <span class="yield-label">Estimated APY</span>
+              <span class="yield-badge" id="stakeApyBadge">4.2% APY</span>
+            </div>
+            <div class="yield-row">
+              <span class="yield-label">Est. Yearly Reward</span>
+              <span class="yield-val" id="stakeYearlyReward">+0.084 ETH ($298)</span>
+            </div>
+            <div class="yield-row">
+              <span class="yield-label">Currently Staked</span>
+              <span class="yield-val" id="stakeCurrentStaked">0.00 ETH</span>
+            </div>
+          </div>
+
+          <div class="params-row">
+            <button class="param-cell" id="lockPeriodBtn" type="button">
+              <div class="param-value-row">
+                <span class="param-value" id="lockPeriodValue">Flexible</span>
+                <svg class="chevron-right" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M4.5 3L7.5 6L4.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="param-label">LOCK PERIOD</div>
+            </button>
+
+            <div class="param-divider" aria-hidden="true"></div>
+
+            <div class="param-cell static-cell">
+              <div class="param-value-row">
+                <span class="param-value" id="stakeValidatorValue">Lido · Auto</span>
+              </div>
+              <div class="param-label">VALIDATOR</div>
+            </div>
+          </div>
+
+          <button class="cta-btn" id="stakeCta" type="button">
+            <span class="cta-dots-left" aria-hidden="true"></span>
+            <span class="cta-dots-right" aria-hidden="true"></span>
+            <span class="cta-glow" aria-hidden="true"></span>
+            <span class="cta-label" id="stakeCtaLabel">Stake ETH</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- ================= LIQUID IN-CARD SHEETS ================= -->
+      <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+
+      <!-- Token Selector Sheet -->
+      <div class="sheet" id="tokenSheet" role="dialog" aria-modal="true" aria-label="Select a token">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title">Select Token</h2>
+          <button class="sheet-close" data-close-sheet type="button" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="search-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 20 20" fill="none">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input type="text" id="tokenSearchInput" class="search-input" placeholder="Search name or symbol..." autocomplete="off" />
+        </div>
+        <div class="popular-chips" id="popularTokenChips"></div>
+        <div class="token-list" id="tokenList"></div>
+      </div>
+
+      <!-- Slippage Sheet -->
+      <div class="sheet" id="slippageSheet" role="dialog" aria-modal="true" aria-label="Max slippage">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title">Max Slippage</h2>
+          <button class="sheet-close" data-close-sheet type="button" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="sheet-desc">Your transaction will revert if the price changes unfavorably by more than this percentage.</p>
+        <div class="option-grid" id="slippageOptions">
+          <button class="option-pill" data-slippage="0.1" type="button">0.1%</button>
+          <button class="option-pill" data-slippage="0.5" type="button">0.5%</button>
+          <button class="option-pill active" data-slippage="1" type="button">1%</button>
+          <button class="option-pill" data-slippage="3" type="button">3%</button>
+        </div>
+        <div class="custom-slippage-row">
+          <label for="customSlippageInput" class="custom-label">Custom</label>
+          <div class="custom-input-wrap">
+            <input type="text" inputmode="decimal" id="customSlippageInput" placeholder="1.0" autocomplete="off" />
+            <span>%</span>
+          </div>
+        </div>
+        <div class="slippage-note" id="slippageNote">Standard tolerance — balanced protection against price swings.</div>
+      </div>
+
+      <!-- Transaction Fee Sheet -->
+      <div class="sheet" id="feeSheet" role="dialog" aria-modal="true" aria-label="Transaction fee">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title">Transaction Fee</h2>
+          <button class="sheet-close" data-close-sheet type="button" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="sheet-desc">Choose network priority. Higher priority confirms faster on-chain.</p>
+        <div class="fee-list" id="feeList">
+          <button class="fee-option" data-fee="Slow" type="button">
+            <div class="fee-opt-left">
+              <span class="fee-opt-name">Slow</span>
+              <span class="fee-opt-eta">~45 sec · 14 gwei</span>
+            </div>
+            <span class="fee-opt-price">$1.15</span>
+          </button>
+          <button class="fee-option" data-fee="Standard" type="button">
+            <div class="fee-opt-left">
+              <span class="fee-opt-name">Standard</span>
+              <span class="fee-opt-eta">~18 sec · 22 gwei</span>
+            </div>
+            <span class="fee-opt-price">$2.30</span>
+          </button>
+          <button class="fee-option active" data-fee="Fast" type="button">
+            <div class="fee-opt-left">
+              <span class="fee-opt-name">Fast</span>
+              <span class="fee-opt-eta">~6 sec · 31 gwei</span>
+            </div>
+            <span class="fee-opt-price">$3.85</span>
+          </button>
+          <button class="fee-option" data-fee="Instant" type="button">
+            <div class="fee-opt-left">
+              <span class="fee-opt-name">Instant</span>
+              <span class="fee-opt-eta">~2 sec · 48 gwei</span>
+            </div>
+            <span class="fee-opt-price">$6.40</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Payment Method / Lock Period Generic Choice Sheet -->
+      <div class="sheet" id="choiceSheet" role="dialog" aria-modal="true" aria-label="Select option">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="choiceSheetTitle">Select Option</h2>
+          <button class="sheet-close" data-close-sheet type="button" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div class="fee-list" id="choiceList"></div>
+      </div>
+
+      <!-- Transaction Execution / Confirmation Sheet -->
+      <div class="sheet" id="confirmSheet" role="dialog" aria-modal="true" aria-label="Confirm transaction">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="confirmTitle">Review Swap</h2>
+          <button class="sheet-close" data-close-sheet type="button" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <div id="confirmBody"></div>
+      </div>
+
+      <!-- Celebration Canvas (confined to widget) -->
+      <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+    </div>
+  </main>
+
+  <!-- Floating Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      // Sync dark/light appearance theme with parent portfolio or system preference
+      function syncTheme() {
+        var next = 'light';
+        try {
+          if (window.parent && window.parent !== window && window.parent.document) {
+            var parentTheme = window.parent.document.documentElement.getAttribute('data-theme');
+            if (parentTheme === 'dark' || parentTheme === 'light') {
+              next = parentTheme;
+            }
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            next = 'dark';
+          }
+        } catch (e) {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            next = 'dark';
+          }
+        }
+        document.documentElement.setAttribute('data-theme', next);
+      }
+
+      syncTheme();
+
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.addEventListener('themechange', syncTheme);
+          if (window.MutationObserver && window.parent.document) {
+            new MutationObserver(syncTheme).observe(window.parent.document.documentElement, {
+              attributes: true,
+              attributeFilter: ['data-theme']
+            });
+          }
+        }
+      } catch (e) {}
+
+      if (window.matchMedia) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+      }
+
+      if (!window.location.search.includes('embed=1')) return;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      document.body.style.padding = '0';
+      var shell = document.getElementById('widgetShell');
+      if (!shell) return;
+      shell.style.width = '404px';
+      shell.style.flexShrink = '0';
+      function fitShell() {
+        shell.style.transform = 'none';
+        var vw = window.innerWidth - 44;
+        var vh = window.innerHeight - 44;
+        var sw = shell.offsetWidth || 404;
+        var sh = shell.offsetHeight || 520;
+        var scale = Math.min(0.85, vw / sw, vh / sh);
+        shell.style.transformOrigin = 'center center';
+        shell.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      }
+      window.addEventListener('resize', fitShell);
+      if (window.ResizeObserver) {
+        new ResizeObserver(fitShell).observe(document.body);
+      }
+      fitShell();
+
+      // Clicking empty stage background outside widgetShell opens snapshot preview
+      document.addEventListener('click', function (e) {
+        if (!shell.contains(e.target) && window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'open-snapshot-preview' }, '*');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

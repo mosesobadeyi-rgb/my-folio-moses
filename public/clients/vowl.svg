@@ -1,0 +1,89 @@
+<svg width="76" height="64" viewBox="0 0 76 64" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    
+<linearGradient id="paint0_linear_2877_181" x1="342.357" y1="77" x2="328.492" y2="53.6962" gradientUnits="userSpaceOnUse">
+<stop stop-color="#767373"/>
+<stop offset="1" stop-color="#4D4D4D"/>
+</linearGradient>
+<linearGradient id="paint1_linear_2877_181" x1="342.357" y1="77" x2="328.492" y2="53.6962" gradientUnits="userSpaceOnUse">
+<stop stop-color="#767373"/>
+<stop offset="1" stop-color="#4D4D4D"/>
+</linearGradient>
+<linearGradient id="paint2_linear_2877_181" x1="342.357" y1="77" x2="328.492" y2="53.6962" gradientUnits="userSpaceOnUse">
+<stop stop-color="#767373"/>
+<stop offset="1" stop-color="#4D4D4D"/>
+</linearGradient>
+<linearGradient id="paint3_linear_2877_181" x1="-3.27593" y1="126.125" x2="32.166" y2="126.382" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4D4D4D"/>
+<stop offset="1" stop-color="#BDBDBD"/>
+</linearGradient>
+<linearGradient id="paint4_linear_2877_181" x1="-3.27593" y1="126.125" x2="32.166" y2="126.382" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4D4D4D"/>
+<stop offset="1" stop-color="#BDBDBD"/>
+</linearGradient>
+<linearGradient id="paint5_linear_2877_181" x1="50.2759" y1="126.125" x2="14.834" y2="126.382" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4D4D4D"/>
+<stop offset="1" stop-color="#BDBDBD"/>
+</linearGradient>
+<linearGradient id="paint6_linear_2877_181" x1="50.2759" y1="126.125" x2="14.834" y2="126.382" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4D4D4D"/>
+<stop offset="1" stop-color="#BDBDBD"/>
+</linearGradient>
+<linearGradient id="paint7_linear_2877_181" x1="328" y1="125.857" x2="328" y2="141.006" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4D4D4D"/>
+<stop offset="0.370192" stop-color="#4D4D4D" stop-opacity="0.870192"/>
+<stop offset="1" stop-color="#4D4D4D" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint8_linear_2877_181" x1="332.714" y1="125.857" x2="332.714" y2="147.123" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4D4D4D"/>
+<stop offset="0.370192" stop-color="#4D4D4D" stop-opacity="0.870192"/>
+<stop offset="1" stop-color="#4D4D4D" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint9_linear_2877_181" x1="352" y1="125.857" x2="352" y2="141.006" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4D4D4D"/>
+<stop offset="0.370192" stop-color="#4D4D4D" stop-opacity="0.870192"/>
+<stop offset="1" stop-color="#4D4D4D" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint10_linear_2877_181" x1="347.286" y1="125.857" x2="347.286" y2="147.123" gradientUnits="userSpaceOnUse">
+<stop stop-color="#4D4D4D"/>
+<stop offset="0.370192" stop-color="#4D4D4D" stop-opacity="0.870192"/>
+<stop offset="1" stop-color="#4D4D4D" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_2877_181">
+<rect width="36" height="36" fill="white" transform="translate(113.5 41)"/>
+</clipPath>
+<clipPath id="clip1_2877_181">
+<rect width="36" height="36" fill="white" transform="translate(223 41)"/>
+</clipPath>
+<clipPath id="clip2_2877_181">
+<rect width="36" height="36" fill="white" transform="translate(6 119)"/>
+</clipPath>
+<path id="stroke0_2877_181" d="M23 119.036V129.377L16.4375 136.46H6V132.779L19.443 119L23 119.036Z"/>
+<path id="stroke1_2877_181" d="M23 154.964V144.623L16.4375 137.535H6V141.221L19.443 155L23 154.964Z"/>
+<clipPath id="clip3_2877_181">
+<rect width="36" height="36" fill="white" transform="translate(219.5 119)"/>
+</clipPath>
+<clipPath id="clip4_2877_181">
+<rect width="36" height="36" fill="white" transform="translate(219.5 119)"/>
+</clipPath>
+<clipPath id="clip5_2877_181">
+<rect width="36" height="36" fill="white" transform="translate(322 119)"/>
+</clipPath>
+<clipPath id="clip6_2877_181">
+<rect width="36" height="36" fill="white" transform="translate(322 119)"/>
+</clipPath>
+
+  </defs>
+  <g transform="translate(-243.5, -115)">
+<g transform="translate(44, 0)">
+<g clip-path="url(#clip3_2877_181)">
+<g clip-path="url(#clip4_2877_181)">
+<path d="M238.408 138.482L233.322 133.386C235.718 130.993 235.738 127.116 233.367 124.699L231.166 122.455L226.731 126.783L225.991 127.537L221.575 132.04C220.7 132.932 220.7 134.361 221.575 135.253L231.575 145.449L236.362 150.33C237.261 151.247 238.739 151.247 239.638 150.33L249.83 139.938M243.405 133.386L249.83 139.938L254.425 135.253C255.3 134.361 255.3 132.932 254.425 132.04L244.578 122L243.405 123.196C240.63 126.026 240.63 130.557 243.405 133.386ZM243.405 133.386L238.408 138.482L231.575 145.449" stroke-width="1.85" stroke="#4D4D4D"/>
+</g>
+</g>
+</g>
+<g transform="translate(45.0, 0)">
+<path d="M224.856 167.727L226.88 173.651H226.961L228.986 167.727H230.172L227.554 175H226.287L223.669 167.727H224.856ZM236.678 171.364C236.678 172.14 236.536 172.808 236.252 173.366C235.968 173.923 235.578 174.351 235.084 174.652C234.591 174.95 234.031 175.099 233.404 175.099C232.774 175.099 232.212 174.95 231.717 174.652C231.225 174.351 230.836 173.922 230.552 173.363C230.268 172.804 230.126 172.138 230.126 171.364C230.126 170.587 230.268 169.921 230.552 169.364C230.836 168.806 231.225 168.377 231.717 168.079C232.212 167.778 232.774 167.628 233.404 167.628C234.031 167.628 234.591 167.778 235.084 168.079C235.578 168.377 235.968 168.806 236.252 169.364C236.536 169.921 236.678 170.587 236.678 171.364ZM235.591 171.364C235.591 170.772 235.495 170.273 235.304 169.869C235.114 169.461 234.854 169.154 234.522 168.945C234.193 168.735 233.821 168.629 233.404 168.629C232.985 168.629 232.611 168.735 232.282 168.945C231.953 169.154 231.692 169.461 231.5 169.869C231.311 170.273 231.216 170.772 231.216 171.364C231.216 171.955 231.311 172.455 231.5 172.862C231.692 173.267 231.953 173.575 232.282 173.786C232.611 173.994 232.985 174.098 233.404 174.098C233.821 174.098 234.193 173.994 234.522 173.786C234.854 173.575 235.114 173.267 235.304 172.862C235.495 172.455 235.591 171.955 235.591 171.364ZM238.882 175L236.865 167.727H238.019L239.436 173.359H239.504L240.977 167.727H242.121L243.595 173.363H243.662L245.075 167.727H246.233L244.212 175H243.108L241.578 169.553H241.521L239.99 175H238.882ZM246.734 175V167.727H247.831V174.055H251.126V175H246.734Z" fill="#4D4D4D"/>
+</g>
+  </g>
+</svg>

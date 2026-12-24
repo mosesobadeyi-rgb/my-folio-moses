@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Tactile Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-C0-3OfVO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BZIle8Vx.css">
+    <style>
+      html[data-theme="light"] body,
+      html[data-theme="light"] #root > div {
+        background-color: #ffffff !important;
+      }
+      html[data-theme="dark"] body,
+      html[data-theme="dark"] #root > div {
+        background-color: #111113 !important;
+      }
+    </style>
+    <script>
+      (function () {
+        function syncTheme() {
+          var next = 'light';
+          try {
+            if (window.parent && window.parent !== window && window.parent.document) {
+              var pt = window.parent.document.documentElement.getAttribute('data-theme');
+              if (pt === 'dark' || pt === 'light') next = pt;
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+              next = 'dark';
+            }
+          } catch (e) {}
+          document.documentElement.setAttribute('data-theme', next);
+        }
+        syncTheme();
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.addEventListener('themechange', syncTheme);
+            if (window.MutationObserver && window.parent.document) {
+              new MutationObserver(syncTheme).observe(window.parent.document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme']
+              });
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#FAFAFA] text-[#18191C] antialiased">
+    <div id="root"></div>
+  </body>
+</html>

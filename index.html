@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Moses Obadeyi - High-End Minimalist Design Portfolio. Specializing in web design, UX/UI, creative direction, frontend engineering, and luxury brand design." />
+    <meta name="keywords" content="Moses Obadeyi, minimalist design, luxury portfolio, web design, creative technology, art direction, GSAP animation, react developer, Lagos" />
+    <meta name="author" content="Moses Obadeyi" />
+    <link rel="canonical" href="https://mosesobadeyi.site/" />
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mosesobadeyi.site/" />
+    <meta property="og:title" content="Moses Obadeyi | Moses Portfolio" />
+    <meta property="og:description" content="Moses Obadeyi - High-End Minimalist Design Portfolio. Specializing in web design, UX/UI, creative direction, frontend engineering, and luxury brand design." />
+    <meta property="og:image" content="https://mosesobadeyi.site/hero-image.webp" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Moses_Obadeyi" />
+    <meta name="twitter:creator" content="@Moses_Obadeyi" />
+    <meta name="twitter:title" content="Moses Obadeyi | Moses Portfolio" />
+    <meta name="twitter:description" content="Moses Obadeyi - High-End Minimalist Design Portfolio. Specializing in web design, UX/UI, creative direction, frontend engineering, and luxury brand design." />
+    <meta name="twitter:image" content="https://mosesobadeyi.site/hero-image.webp" />
+
+    <!-- Fonts Optimization with preconnect & swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@400;600;700&family=Yellowtail&display=swap" rel="stylesheet" />
+
+    <title>Moses Obadeyi | Moses Portfolio</title>
+    <script>
+      (function () {
+        try {
+          var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var saved = localStorage.getItem('theme');
+          var savedSys = localStorage.getItem('themeSystem');
+          var t = ((saved === 'dark' || saved === 'light') && savedSys === sys) ? saved : sys;
+          document.documentElement.setAttribute('data-theme', t);
+          var m = document.createElement('meta');
+          m.name = 'theme-color';
+          m.content = t === 'dark' ? '#121212' : '#FFFFFF';
+          document.head.appendChild(m);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+    <link rel="preload" as="image" href="/hero-logo.svg" type="image/svg+xml" fetchpriority="high" />
+
+    <!-- Cal.com Official Embed & Modal Script -->
+    <script type="text/javascript">
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", {origin:"https://cal.com"});
+      Cal("ui", {"theme":"dark","styles":{"branding":{"brandColor":"#0012ff"}},"hideEventTypeDetails":false,"layout":"month_view"});
+      Cal("preload", {calLink: "moses-obadeyi-lyzsd2/30min"});
+
+      // Adjusted floating modal scale (+15% from 0.85 to 0.98)
+      function applyCalModalScale() {
+        var boxes = document.querySelectorAll("cal-modal-box");
+        for (var i = 0; i < boxes.length; i++) {
+          var box = boxes[i];
+          if (box && box.shadowRoot && !box.shadowRoot.querySelector("#cal-modal-scale-style")) {
+            var st = document.createElement("style");
+            st.id = "cal-modal-scale-style";
+            st.textContent = ".modal-box { transform: translateY(-50%) translateX(-50%) scale(0.98) !important; transform-origin: center center !important; } @media (max-width: 640px) { .modal-box { transform: translateY(-50%) translateX(-50%) scale(0.98) !important; } }";
+            box.shadowRoot.appendChild(st);
+          }
+        }
+      }
+      try {
+        var obs = new MutationObserver(applyCalModalScale);
+        if (document.body) {
+          obs.observe(document.body, { childList: true, subtree: true });
+        } else {
+          document.addEventListener("DOMContentLoaded", function() {
+            obs.observe(document.body, { childList: true, subtree: true });
+          });
+        }
+      } catch(e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<svg width="409" height="340" viewBox="0 0 409 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_vangoq_card)">
+<rect width="409" height="340" rx="10" fill="url(#paint0_linear_vangoq_card)"/>
+
+<!-- Large Bottom-Right Watermark Logo (matching Cromur's 0.42 opacity watermark) -->
+<g transform="translate(212, 134) scale(9.2)" fill="white" fill-opacity="0.42">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.2 4.5C2.55 4.5 2.15 5.21 2.48 5.77L10.32 19.35C10.72 20.04 11.72 20.04 12.12 19.35L19.96 5.77C20.29 5.21 19.89 4.5 19.24 4.5H16.65C16.29 4.5 15.96 4.69 15.78 5.01L11.22 13.05L6.66 5.01C6.48 4.69 6.15 4.5 5.79 4.5H3.2ZM11.22 1.2L12.15 3.65L14.6 4.58L12.15 5.51L11.22 7.96L10.29 5.51L7.84 4.58L10.29 3.65L11.22 1.2Z"/>
+</g>
+
+<!-- Top-Left Small Logo Mark (matching Cromur's 15..36, 14..38 placement) -->
+<g transform="translate(14.5, 14.5) scale(1.02)" fill="white">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M3.2 4.5C2.55 4.5 2.15 5.21 2.48 5.77L10.32 19.35C10.72 20.04 11.72 20.04 12.12 19.35L19.96 5.77C20.29 5.21 19.89 4.5 19.24 4.5H16.65C16.29 4.5 15.96 4.69 15.78 5.01L11.22 13.05L6.66 5.01C6.48 4.69 6.15 4.5 5.79 4.5H3.2ZM11.22 1.2L12.15 3.65L14.6 4.58L12.15 5.51L11.22 7.96L10.29 5.51L7.84 4.58L10.29 3.65L11.22 1.2Z"/>
+</g>
+
+<!-- Title (matching Cromur's y=59 baseline & weight) -->
+<text x="15" y="59" fill="white" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="600" letter-spacing="-0.02em">Vangoq Magic AI</text>
+
+<!-- 3-Line Subtitle (matching Cromur's y=79, 95, 111 baselines) -->
+<text x="15" y="79" fill="white" fill-opacity="0.94" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" letter-spacing="-0.01em">A next-generation generative workspace built for</text>
+<text x="15" y="95" fill="white" fill-opacity="0.94" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" letter-spacing="-0.01em">digital artists and studios to craft concept art,</text>
+<text x="15" y="111" fill="white" fill-opacity="0.94" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400" letter-spacing="-0.01em">3D models, and high-resolution visual assets.</text>
+
+</g>
+<defs>
+<linearGradient id="paint0_linear_vangoq_card" x1="143" y1="7.47254" x2="417.294" y2="352.301" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1D4ED8"/>
+<stop offset="1" stop-color="#7B93F5"/>
+</linearGradient>
+<clipPath id="clip0_vangoq_card">
+<rect width="409" height="340" rx="10" fill="white"/>
+</clipPath>
+</defs>
+</svg>
