@@ -1,5 +1,90 @@
 export const projectsData = [
   {
+    id: 1,
+    slug: 'altruiso',
+    title: 'Altruiso',
+    category: 'WEBSITE · BRANDING · FINTECH',
+    year: '2026',
+    bgColor: '#05080f',
+    image: '/altruiso-live.webp',
+    reelFrames: [
+      '/altruiso-gallery-1.webp',
+      '/altruiso-gallery-2.webp',
+      '/altruiso-gallery-3.webp',
+      '/altruiso-gallery-4.webp',
+      '/altruiso-gallery-5.webp',
+      '/altruiso-gallery-6.webp'
+    ],
+    reelDuration: 20,
+    imageLeft: false,
+    client: 'Altruiso',
+    role: 'Lead UI/UX & Brand Designer',
+    services: 'Institutional Web Design, Dual-Platform Architecture, Visual Identity, Interactive Motion',
+    websiteUrl: 'https://altruiso.com',
+    quote: '"Altruiso unites long-term capital deployment and strategic advisory under one calm, sovereign institutional web presence."',
+    overview: 'Altruiso is an investment and strategy group operating through two complementary engines: Altruiso Investments and Altruiso Strategies. I designed their institutional web presence from the ground up to communicate enduring credibility without the rigid, text-heavy feel of traditional private equity sites.',
+    gallery: [
+      '/altruiso-gallery-1.webp',
+      '/altruiso-gallery-2.webp',
+      '/altruiso-gallery-3.webp',
+      '/altruiso-gallery-4.webp',
+      '/altruiso-gallery-5.webp',
+      '/altruiso-gallery-6.webp',
+      '/altruiso-investments-hero.png',
+      '/altruiso-investments-portfolio.png',
+      '/altruiso-strategies-hero.png'
+    ],
+    galleryDetails: [
+      { title: 'Hero & Dual-Platform Entry', summary: 'Opens on a deep black canvas with the scroll-animated three-shard Altruiso monogram and direct routes to Explore Our Ecosystem or Pitch to Us.' },
+      { title: 'Vision & Architectural Framing', summary: 'Pairs PP Fragment editorial typography with high-contrast architectural photography to anchor the long-term philosophy.' },
+      { title: 'Scroll-Revealed Philosophy Statement', summary: 'Uses word-by-word scroll reveal typography to unpack the meaning behind altruism without overwhelming the screen.' },
+      { title: 'Three Ways We Create Value', summary: 'Breaks down Build, Acquire, and Invest into three ghost-numbered dark-surface step cards.' },
+      { title: 'Two Engines, One Mission', summary: 'Separates Altruiso Investments and Altruiso Strategies side by side, routing visitors directly to each dedicated platform page.' },
+      { title: 'Partnerships & Institutional Footer', summary: 'Clarifies partner profiles across Business Owners & Founders, Governments & Public Institutions, and Organizations & Nonprofits.' },
+      { title: 'Altruiso Investments (/investments)', summary: 'Dedicated capital deployment platform featuring editorial framing, Typeform Pitch to Us intake, and the four-step Discover -> Evaluate -> Invest -> Grow framework.' },
+      { title: 'Interactive 7-Sector Portfolio Allocation', summary: 'Custom interactive DonutChart visualizing diversified allocation across Technology (25%), Real Estate (25%), Energy, Education, Food, Travel & Hospitality, and Health Care.' },
+      { title: 'Altruiso Strategies (/strategies)', summary: 'Dedicated advisory platform for governments, crown corporations, municipalities, universities, nonprofits, and businesses with direct Calendly Work with Us booking.' }
+    ]
+  },
+  {
+    id: 2,
+    slug: 'swingtradefx',
+    title: 'SwingTradeFX Academy',
+    category: 'FINTECH · EDTECH · WEB',
+    year: '2026',
+    bgColor: '#0b0e18',
+    image: '/swingtradefx-web-1.png',
+    reelFrames: [
+      '/swingtradefx-web-1.png',
+      '/swingtradefx-web-2.png',
+      '/swingtradefx-web-3.png',
+      '/swingtradefx-web-4.png',
+      '/swingtradefx-web-6.png'
+    ],
+    reelDuration: 18,
+    imageLeft: false,
+    client: 'SwingTradeFX Academy',
+    role: 'Lead UI/UX & Web Designer',
+    services: 'Conversion Architecture, Dark-Mode UI System, Curriculum Narrative, Trading Education UX',
+    websiteUrl: 'https://swingtradefxacademy.com',
+    quote: '"SwingTradeFX Academy replaces retail trading hype with a disciplined, five-pillar blueprint for structured market execution."',
+    overview: 'SwingTradeFX Academy is a forex education and mentorship platform built for traders seeking rule-based execution over emotional guesswork. I designed the web experience to confront common trading habits honestly and walk prospective students through the five-pillar SwingTradeFX Blueprint.',
+    gallery: [
+      '/swingtradefx-web-1.png',
+      '/swingtradefx-web-2.png',
+      '/swingtradefx-web-3.png',
+      '/swingtradefx-web-4.png',
+      '/swingtradefx-web-6.png'
+    ],
+    galleryDetails: [
+      { title: 'Hero & Blueprint Video Entry', summary: 'Pairs high-contrast typography and a deep cobalt atmospheric glow with a primary Access the Blueprint CTA and embedded brand overview.' },
+      { title: 'The Emotional Trading Cycle Diagnosis', summary: 'Uses two side-by-side Diagnosis cards to mirror the exact psychological breakdown retail traders experience under pressure.' },
+      { title: 'The Shift: Emotion vs. Structure', summary: 'Contrasts red-accented habits the market ignores against green-accented disciplined processes the market rewards.' },
+      { title: 'The 5-Pillar SwingTradeFX Blueprint', summary: 'Lays out Analysis, Execution, Risk Control, Mechanical Exit, and Journaling in a crisp five-column framework.' },
+      { title: 'Conversion Banner & Community Footer', summary: 'Closes with a focused Stop Guessing, Start Operating card backed by 1,400+ traders and a direct Telegram community link.' }
+    ]
+  },
+  {
     id: 3,
     slug: 'cromur',
     title: 'Cromur Marketplace',

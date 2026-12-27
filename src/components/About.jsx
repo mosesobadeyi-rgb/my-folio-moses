@@ -29,7 +29,7 @@ export default function About() {
   }, []);
 
   return (
-    <div ref={ctaRef} className="pt-0 flex items-center justify-start gap-2.5 overflow-visible">
+    <div ref={ctaRef} className="pt-0 flex items-center justify-start gap-3.5 overflow-visible">
       {/* CTA Button */}
       <a
         href={CALCOM_URL}
@@ -38,26 +38,24 @@ export default function About() {
         data-cal-config='{"layout":"month_view","theme":"dark"}'
         target="_blank"
         rel="noopener noreferrer"
-        className="relative h-[40px] px-[16px] rounded-full inline-flex items-center justify-center bg-[#0012ff] text-white font-semibold text-[13px] shadow-[0_2px_10px_rgba(0,18,255,0.25),0_1px_3px_rgba(0,0,0,0.08)] whitespace-nowrap leading-none select-none overflow-hidden transition-all duration-200 cursor-pointer active:scale-[0.98]"
-        style={{ fontFamily: "'Inter', sans-serif" }}
+        className="cta-tactile-btn"
         data-cursor="link"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-black/[0.1] pointer-events-none" />
         <span className="relative z-10">Get in touch</span>
       </a>
 
       {/* Social Icon Buttons: Twitter/X, GitHub, LinkedIn */}
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-3">
         <a
           href="https://x.com/Moses_Obadeyi"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Twitter / X"
           data-cursor="link"
-          className="group relative h-[40px] w-[40px] rounded-full inline-flex items-center justify-center bg-[#ECEEF2] text-[#111827] hover:scale-[1.06] active:scale-95 transition-all duration-200 cursor-pointer select-none"
+          className="group sticker-icon-btn sticker-social-x"
         >
           <span
-            className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 rounded-[8px] corner-apple text-[11px] font-medium leading-none whitespace-nowrap opacity-0 -translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-200 ease-out z-30"
+            className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
             Twitter / X
@@ -73,10 +71,10 @@ export default function About() {
           rel="noopener noreferrer"
           aria-label="GitHub"
           data-cursor="link"
-          className="group relative h-[40px] w-[40px] rounded-full inline-flex items-center justify-center bg-[#ECEEF2] text-[#111827] hover:scale-[1.06] active:scale-95 transition-all duration-200 cursor-pointer select-none"
+          className="group sticker-icon-btn sticker-social-github"
         >
           <span
-            className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 rounded-[8px] corner-apple text-[11px] font-medium leading-none whitespace-nowrap opacity-0 -translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-200 ease-out z-30"
+            className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
             GitHub
@@ -92,10 +90,10 @@ export default function About() {
           rel="noopener noreferrer"
           aria-label="LinkedIn"
           data-cursor="link"
-          className="group relative h-[40px] w-[40px] rounded-full inline-flex items-center justify-center bg-[#ECEEF2] text-[#111827] hover:scale-[1.06] active:scale-95 transition-all duration-200 cursor-pointer select-none"
+          className="group sticker-icon-btn sticker-social-linkedin"
         >
           <span
-            className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 rounded-[8px] corner-apple text-[11px] font-medium leading-none whitespace-nowrap opacity-0 -translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-200 ease-out z-30"
+            className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
             LinkedIn

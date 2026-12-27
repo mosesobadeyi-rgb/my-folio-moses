@@ -6,7 +6,38 @@ import { projectsData } from '../data/projectsData';
 import { FLUID_SPRING_IN, FLUID_SPRING_OUT, FLUID_SPRING_CONTENT } from '../utils/physics';
 import { openCalcom, CALCOM_URL, CALCOM_LINK } from '../utils/calcom';
 
-export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStudy, onSelectRandomWork }) {
+const WORK_BRAND_META = {
+  altruiso: {
+    icon: '/clients/altruiso-16.svg',
+    category: 'Website · Branding · FinTech',
+    brandColor: '#0276E8',
+    invertOnHover: true,
+    summary: 'Institutional web presence uniting Altruiso Investments and Altruiso Strategies under one calm, enduring visual system.',
+  },
+  swingtradefx: {
+    icon: '/clients/swingtradefx-16.svg',
+    category: 'Fintech · Edtech · Web',
+    brandColor: 'linear-gradient(135deg, #0246FF 0%, #59DAFC 100%)',
+    invertOnHover: true,
+    summary: 'Dark-mode conversion experience guiding retail traders from emotional guesswork into a disciplined five-pillar blueprint.',
+  },
+  cromur: {
+    icon: '/clients/cromur-16.svg',
+    category: 'B2C SaaS · Marketplace',
+    brandColor: '#8E4EC6',
+    invertOnHover: true,
+    summary: 'Dual-theme digital asset marketplace featuring AI Verdict product evaluation, trust badges, and split-screen checkout.',
+  },
+  vangoq: {
+    icon: '/clients/vangoq-16.svg',
+    category: 'Generative AI · Creative Tools',
+    brandColor: '#4141FF',
+    invertOnHover: true,
+    summary: 'All-in-one generative creative suite uniting Explore, Image Generation, Remaster, Sketch, and non-destructive Editor.',
+  },
+};
+
+export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStudy }) {
   const containerRef = useRef(null);
   const avatarTargetRef = useRef(null);
   const [isRendered, setIsRendered] = useState(isOpen);
@@ -18,8 +49,8 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
       if (avatarTargetRef.current) gsap.set(avatarTargetRef.current, { opacity: 0 });
       const textCta = document.getElementById('work-hero-text-cta');
       if (textCta) gsap.set(textCta, { opacity: 0, y: 24 });
-      const cards = containerRef.current?.querySelectorAll('.grid > *');
-      if (cards?.length) gsap.set(cards, { opacity: 0, y: 35 });
+      const rows = containerRef.current?.querySelectorAll('.work-list-row');
+      if (rows?.length) gsap.set(rows, { opacity: 0, y: 20 });
     }
   }, [isOpen]);
 
@@ -45,61 +76,45 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
       }
 
       gsap.killTweensOf(el);
-      // Fluid Physics-Based Spring Screen In
+      // Lightweight GPU-composited screen entrance (no full-page scale rasterization)
       gsap.fromTo(
         el,
-        { y: 36, scale: 0.965, opacity: 0 },
+        { y: 18, opacity: 0 },
         {
           y: 0,
-          scale: 1,
           opacity: 1,
-          duration: 0.76,
-          ease: FLUID_SPRING_IN,
-          transformOrigin: 'center 35%',
+          duration: 0.42,
+          ease: 'power3.out',
           onComplete: () => {
             gsap.set(el, { clearProps: 'transform' });
           }
         }
       );
 
-      const introFade = el.querySelectorAll('.intro-fade');
-      if (introFade.length > 0) {
-        gsap.killTweensOf(introFade);
-        gsap.fromTo(
-          introFade,
-          { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.68, delay: 0.1, stagger: 0.05, ease: FLUID_SPRING_CONTENT }
-        );
-      }
-
-      const childElements = el.querySelectorAll('.grid > *');
+      const childElements = el.querySelectorAll('.work-list-row');
       if (childElements.length > 0) {
         gsap.killTweensOf(childElements);
         gsap.fromTo(
           childElements,
-          { y: 32, opacity: 0, scale: 0.985 },
+          { y: 16, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
-            duration: 0.72,
-            delay: 0.16,
-            stagger: 0.045,
-            ease: FLUID_SPRING_CONTENT,
+            duration: 0.44,
+            delay: 0.08,
+            stagger: 0.04,
+            ease: 'power3.out',
             clearProps: 'transform',
           }
         );
       }
     } else if (isRenderedRef.current) {
       gsap.killTweensOf(el);
-      // Fluid Physics-Based Spring Screen Out
       gsap.to(el, {
-        y: 24,
-        scale: 0.965,
+        y: 14,
         opacity: 0,
-        duration: 0.42,
-        ease: FLUID_SPRING_OUT,
-        transformOrigin: 'center 35%',
+        duration: 0.24,
+        ease: 'power2.in',
         onComplete: () => {
           isRenderedRef.current = false;
           setIsRendered(false);
@@ -121,7 +136,7 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
 
         {/* HERO SECTION: Home Page Screen Hero */}
         <div className="flex flex-col items-center justify-center w-full mx-auto px-5 sm:px-6 md:px-[40px] pt-0 pb-6 md:pb-10">
-          <div className="w-full max-w-[567px] text-left mx-auto">
+          <div className="w-full max-w-[624px] text-left mx-auto">
             {/* About Row with Profile Image tightly beside text */}
             <div
               id="work-about"
@@ -143,38 +158,38 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
                 <ProfileLampSwitch />
               </div>
 
-              {/* Left-aligned Case Studies Texts + CTA Button */}
+              {/* Left-aligned Case Studies Texts + CTA Button (matching Home Hero style) */}
               <div
                 id="work-hero-text-cta"
-                className="flex flex-col items-start gap-3 sm:gap-3.5 text-left w-full max-w-[501px] flex-1 min-w-0"
+                className="flex flex-col items-start gap-[18px] text-left w-full max-w-[551px] flex-1 min-w-0"
               >
-              <div className="flex flex-col items-start gap-3 sm:gap-3.5 w-full text-left">
-                <div className="flex flex-col items-start gap-0 w-full">
-                  <p
-                    className="text-[16px] text-black font-bold leading-[1.65] tracking-normal text-pretty text-left"
-                    style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
-                  >
-                    Selected Case Studies & Production Works.
-                  </p>
+              <div className="flex flex-col items-start gap-[14px] w-full text-left">
+                <h1
+                  className="flex flex-col items-start gap-2 w-full text-left m-0 font-normal"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                >
+                  <span className="text-[15px] text-[#4B5563] font-medium leading-[1.5] tracking-[-0.01em]">
+                    Selected Works.
+                  </span>
 
-                  <p
-                    className="text-[16px] text-[#4B5563] font-normal leading-[1.65] tracking-normal text-pretty text-left"
-                    style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
-                  >
-                    A showcase of thoughtfully crafted digital products and systems engineered to solve complex user problems and deliver measurable business impact.
-                  </p>
-                </div>
+                  <span className="text-[24px] sm:text-[28px] font-normal leading-[1.22] tracking-[-0.028em] text-left">
+                    <span className="text-black">Case studies &amp; production works,</span>{' '}
+                    <span className="text-[#8E8E93]">
+                      crafted to solve complex product problems with measurable impact.
+                    </span>
+                  </span>
+                </h1>
 
                 <p
-                  className="text-[16px] text-[#4B5563] font-normal leading-[1.65] tracking-normal text-pretty text-left"
-                  style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
+                  className="max-w-[506px] text-[15px] text-[#4B5563] font-normal leading-[1.6] tracking-normal text-pretty text-left"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
                 >
                   Spanning product strategy, design systems, and end-to-end interface architecture across web and mobile.
                 </p>
               </div>
 
               {/* New CTA Button matching Homepage Hero */}
-              <div className="pt-1 flex items-center justify-start gap-2.5 overflow-visible">
+              <div className="pt-1 flex items-center justify-start gap-3.5 overflow-visible">
                 <a
                   href={CALCOM_URL}
                   onClick={openCalcom}
@@ -182,26 +197,24 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
                   data-cal-config='{"layout":"month_view","theme":"dark"}'
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="relative h-[40px] px-[16px] rounded-full inline-flex items-center justify-center bg-[#0012ff] text-white font-semibold text-[13px] shadow-[0_2px_10px_rgba(0,18,255,0.25),0_1px_3px_rgba(0,0,0,0.08)] whitespace-nowrap leading-none select-none overflow-hidden transition-all duration-200 cursor-pointer active:scale-[0.98]"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
+                  className="cta-tactile-btn"
                   data-cursor="link"
                 >
-                  <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-black/[0.1] pointer-events-none" />
                   <span className="relative z-10">Get in touch</span>
                 </a>
 
                 {/* Social Icon Buttons: Twitter/X, GitHub, LinkedIn */}
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-3">
                   <a
                     href="https://x.com/Moses_Obadeyi"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Twitter / X"
                     data-cursor="link"
-                    className="group relative h-[40px] w-[40px] rounded-full inline-flex items-center justify-center bg-[#ECEEF2] text-[#111827] hover:scale-[1.06] active:scale-95 transition-all duration-200 cursor-pointer select-none"
+                    className="group sticker-icon-btn sticker-social-x"
                   >
                     <span
-                      className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 rounded-[8px] corner-apple text-[11px] font-medium leading-none whitespace-nowrap opacity-0 -translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-200 ease-out z-30"
+                      className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
                       style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       Twitter / X
@@ -217,10 +230,10 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
                     rel="noopener noreferrer"
                     aria-label="GitHub"
                     data-cursor="link"
-                    className="group relative h-[40px] w-[40px] rounded-full inline-flex items-center justify-center bg-[#ECEEF2] text-[#111827] hover:scale-[1.06] active:scale-95 transition-all duration-200 cursor-pointer select-none"
+                    className="group sticker-icon-btn sticker-social-github"
                   >
                     <span
-                      className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 rounded-[8px] corner-apple text-[11px] font-medium leading-none whitespace-nowrap opacity-0 -translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-200 ease-out z-30"
+                      className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
                       style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       GitHub
@@ -236,10 +249,10 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
                     rel="noopener noreferrer"
                     aria-label="LinkedIn"
                     data-cursor="link"
-                    className="group relative h-[40px] w-[40px] rounded-full inline-flex items-center justify-center bg-[#ECEEF2] text-[#111827] hover:scale-[1.06] active:scale-95 transition-all duration-200 cursor-pointer select-none"
+                    className="group sticker-icon-btn sticker-social-linkedin"
                   >
                     <span
-                      className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1.5 rounded-[8px] corner-apple text-[11px] font-medium leading-none whitespace-nowrap opacity-0 -translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-200 ease-out z-30"
+                      className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
                       style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       LinkedIn
@@ -255,39 +268,93 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
           </div>
         </div>
 
-        {/* PROJECTS SECTION GRID (aaezekiel.co Lab-inspired Case Studies Grid) */}
-        <div className="w-full px-5 sm:px-6 md:px-[30px] pb-16 flex flex-col gap-6">
-          {/* 2-Column Grid keeping 501px card width with 10px gap */}
-          <div className="w-full max-w-[1012px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-[10px]">
-            {projectsData.map((project) => (
-              <div
-                key={project.id}
-                onClick={() => onSelectCaseStudy && onSelectCaseStudy(project)}
-                className="card-60fps group relative flex flex-col pt-[10px] px-[10px] pb-0 cursor-pointer select-none rounded-[26px] corner-apple"
-                data-cursor="view"
-              >
-                {/* Inner Rounded Project Image Panel */}
-                <div className="w-full aspect-[4/3] overflow-hidden relative rounded-[20px] corner-apple bg-[#FFFFFF]">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="eager"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
+        {/* CASE STUDIES LIST — Full-bleed horizontal 1-row scroll on mobile, 4-col grid on desktop */}
+        <div className="w-full px-0 lg:px-[40px] pb-16">
+          <div className="w-full lg:max-w-[1160px] mx-auto">
+            <ul
+              className="relative w-full flex flex-nowrap overflow-x-auto snap-x snap-mandatory scroll-pl-5 sm:scroll-pl-6 gap-4 py-3 px-5 sm:px-6 md:px-[40px] lg:px-0 lg:py-0 lg:overflow-visible lg:grid lg:grid-cols-4 items-stretch m-0 list-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              style={{ fontFamily: "'Inter', sans-serif", WebkitOverflowScrolling: 'touch' }}
+            >
+              {projectsData.map((project) => {
+                const meta = WORK_BRAND_META[project.slug] || {};
 
-                {/* 60fps.design Bottom Title Row — vertically centered with equal 16px top & bottom padding */}
-                <div
-                  className="flex items-center px-[8px] py-[16px] w-full overflow-hidden text-left"
-                  style={{ fontFamily: "'Inter', sans-serif" }}
-                >
-                  <span className="card-60fps-title text-[14px] font-medium leading-[1.35] truncate transition-transform duration-200 ease-out group-hover:translate-x-1">
-                    {project.title}
-                  </span>
-                </div>
-              </div>
-            ))}
+                return (
+                  <li
+                    key={project.id}
+                    className="work-list-row relative list-none flex shrink-0 w-[268px] sm:w-[284px] lg:w-auto lg:shrink snap-start"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onSelectCaseStudy && onSelectCaseStudy(project)}
+                      data-cursor="link"
+                      style={{
+                        background: meta.brandColor || '#0a6cff',
+                        fontFamily: "'Inter', sans-serif",
+                      }}
+                      className="work-sticker-row group/row relative z-10 w-full h-full min-h-[315px] sm:min-h-[347px] flex flex-col justify-between gap-[52px] p-5 text-left cursor-pointer border-0"
+                    >
+                      {/* Top Content: Brand Icon, Title, Category & Details */}
+                      <div className="flex flex-col gap-3.5 w-full text-left transition-transform duration-300 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-hover/row:translate-x-[2px]">
+                        {meta.icon && (
+                          <span className="flex h-[24px] w-[24px] shrink-0 items-center justify-center">
+                            <img
+                              src={meta.icon}
+                              alt={project.title}
+                              width="20"
+                              height="20"
+                              className={`w-[20px] h-[20px] object-contain opacity-100 ${
+                                meta.invertOnHover ? 'work-sticker-invert' : ''
+                              }`}
+                              loading="lazy"
+                            />
+                          </span>
+                        )}
+
+                        <div className="flex flex-col gap-1.5 min-w-0 text-left">
+                          <div className="flex flex-col gap-0.5">
+                            <span className="text-[15.5px] leading-[1.35] font-medium !text-white">
+                              {project.title}
+                            </span>
+                            <span className="text-[12px] leading-[1.35] font-normal !text-white/75">
+                              {meta.category || project.category}
+                            </span>
+                          </div>
+                          {meta.summary && (
+                            <p className="text-[13px] leading-[1.55] !text-white/85 font-normal text-pretty mt-1 m-0">
+                              {meta.summary}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Bottom Row: Year & Arrow */}
+                      <div
+                        className="flex items-center justify-between gap-3 w-full pt-[36px] !text-white"
+                        aria-hidden="true"
+                      >
+                        <span className="text-[12.5px] tabular-nums !text-white/85">
+                          {project.year}
+                        </span>
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="transition-transform duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] group-hover/row:translate-x-1"
+                        >
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                          <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
 

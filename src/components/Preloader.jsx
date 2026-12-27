@@ -2,44 +2,16 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { CONTENT_PHYSICS_IN } from '../utils/physics';
 
-const CONFETTI_COLORS = [
-  '#FFE27A',
-  '#FF8A65',
-  '#FF6BC9',
-  '#9B8CFF',
-  '#38BDF8',
-  '#2563EB',
-  '#0012FF',
-];
-
-const CONFETTI_PIECES = Array.from({ length: 18 }, (_, i) => {
-  const angle = (i / 18) * Math.PI * 2 + (i % 2 === 0 ? 0.14 : -0.1);
-  const dist = 140 + ((i * 47) % 120);
-  const size = 8 + (i % 4) * 2.5;
-  return {
-    id: i,
-    color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-    angle,
-    dist,
-    w: size,
-    h: Math.round(size * (i % 3 === 0 ? 0.55 : 0.85)),
-    rot: ((i * 73) % 360) - 180,
-    spin: (i % 2 === 0 ? 1 : -1) * (180 + ((i * 41) % 220)),
-  };
-});
-
 export default function Preloader({ onComplete, initialRoute }) {
   const containerRef = useRef(null);
   const curtainRef = useRef(null);
-  const wordmarkWrapRef = useRef(null);
-  const figureRef = useRef(null);
-  const haloWrapRef = useRef(null);
-  const haloStarRef = useRef(null);
-  const confettiRefs = useRef([]);
+  const trioWrapRef = useRef(null);
+  const homeIconRef = useRef(null);
+  const csIconRef = useRef(null);
+  const aboutIconRef = useRef(null);
 
   // Only skip preloader if explicitly viewing a snapshot modal
   const isDirectSkip = Boolean(initialRoute?.randomWorkId);
-  const targetPage = initialRoute?.page;
 
   useEffect(() => {
     if (isDirectSkip) {
@@ -56,9 +28,11 @@ export default function Preloader({ onComplete, initialRoute }) {
 
     const container = containerRef.current;
     const curtain = curtainRef.current;
-    const wordmarkWrap = wordmarkWrapRef.current;
-    const figure = figureRef.current;
-    if (!container || !curtain || !wordmarkWrap || !figure) return;
+    const trioWrap = trioWrapRef.current;
+    const homeEl = homeIconRef.current;
+    const csEl = csIconRef.current;
+    const aboutEl = aboutIconRef.current;
+    if (!container || !curtain || !trioWrap || !homeEl || !csEl || !aboutEl) return;
 
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
@@ -86,8 +60,8 @@ export default function Preloader({ onComplete, initialRoute }) {
       if (workAvatar) gsap.set(workAvatar, { opacity: 0, scale: 0.9 });
       const workText = document.getElementById('work-hero-text-cta');
       if (workText) gsap.set(workText, { opacity: 0, y: 24 });
-      const workCards = document.querySelectorAll('#work-page .grid > *');
-      if (workCards.length) gsap.set(workCards, { opacity: 0, y: 35 });
+      const workRows = document.querySelectorAll('#work-page .work-list-row');
+      if (workRows.length) gsap.set(workRows, { opacity: 0, y: 20 });
 
       const aboutAvatar = document.getElementById('about-target-avatar');
       if (aboutAvatar) gsap.set(aboutAvatar, { opacity: 0, scale: 0.9 });
@@ -137,9 +111,9 @@ export default function Preloader({ onComplete, initialRoute }) {
       const snapshotsEl = document.getElementById('snapshots');
       if (snapshotsEl) gsap.set(snapshotsEl, { clearProps: 'transform,opacity' });
 
-      const workCards = document.querySelectorAll('#work-page .grid > *');
-      if (workCards.length) {
-        workCards.forEach((el) => gsap.set(el, { clearProps: 'transform,opacity' }));
+      const workRows = document.querySelectorAll('#work-page .work-list-row');
+      if (workRows.length) {
+        workRows.forEach((el) => gsap.set(el, { clearProps: 'transform,opacity' }));
       }
 
       const aboutBio = document.getElementById('about-hero-bio');
@@ -165,563 +139,478 @@ export default function Preloader({ onComplete, initialRoute }) {
       if (onComplete) onComplete();
     };
 
+    const runPageReveal = () => {
+      const headerEl = document.getElementById('main-header');
+      const pillNavEl = document.getElementById('pill-nav-menu');
+      const revealTl = gsap.timeline({ onComplete: revealCleanup });
+
+      revealTl.to(curtain, { opacity: 0, duration: 0.45, ease: 'power2.inOut' }, 0);
+
+      if (headerEl) {
+        revealTl.fromTo(
+          headerEl,
+          { opacity: 0, y: -36 },
+          { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' },
+          0.04
+        );
+      }
+      if (pillNavEl) {
+        revealTl.fromTo(
+          pillNavEl,
+          { opacity: 0, y: -36 },
+          { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' },
+          0.04
+        );
+      }
+
+      if (initialRoute?.page === 'work') {
+        const workAvatar = document.getElementById('work-target-avatar');
+        const workText = document.getElementById('work-hero-text-cta');
+        const workRows = document.querySelectorAll('#work-page .work-list-row');
+        if (workAvatar) {
+          revealTl.fromTo(
+            workAvatar,
+            { opacity: 0, scale: 0.9 },
+            { opacity: 1, scale: 1, duration: 0.52, ease: 'power3.out' },
+            0.1
+          );
+        }
+        if (workText) {
+          revealTl.fromTo(
+            workText,
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.58, ease: 'power3.out' },
+            0.16
+          );
+        }
+        if (workRows.length) {
+          revealTl.fromTo(
+            workRows,
+            { opacity: 0, y: 24 },
+            { opacity: 1, y: 0, duration: 0.62, stagger: 0.05, ease: CONTENT_PHYSICS_IN },
+            0.22
+          );
+        }
+      } else if (initialRoute?.page === 'about') {
+        const aboutAvatar = document.getElementById('about-target-avatar');
+        const aboutBio = document.getElementById('about-hero-bio');
+        const aboutSections = document.querySelectorAll(
+          '#about-work-section, #about-stack-section, #about-process-section, #about-info-section'
+        );
+        if (aboutAvatar) {
+          revealTl.fromTo(
+            aboutAvatar,
+            { opacity: 0, scale: 0.9 },
+            { opacity: 1, scale: 1, duration: 0.52, ease: 'power3.out' },
+            0.1
+          );
+        }
+        if (aboutBio) {
+          revealTl.fromTo(
+            aboutBio,
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.58, ease: 'power3.out' },
+            0.16
+          );
+        }
+        if (aboutSections.length) {
+          revealTl.fromTo(
+            aboutSections,
+            { opacity: 0, y: 28 },
+            { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: CONTENT_PHYSICS_IN },
+            0.24
+          );
+        }
+      } else if (initialRoute?.caseStudySlug) {
+        const csControls = document.getElementById('case-study-header-controls');
+        const csContent = document.querySelectorAll(
+          '.case-study-screen .max-w-\\[90rem\\] > *:not(#case-study-header-controls)'
+        );
+        if (csControls) {
+          revealTl.fromTo(
+            csControls,
+            { opacity: 0, y: -15 },
+            { opacity: 1, y: 0, duration: 0.58, ease: 'power3.out' },
+            0.08
+          );
+        }
+        if (csContent.length) {
+          revealTl.fromTo(
+            csContent,
+            { opacity: 0, y: 24 },
+            { opacity: 1, y: 0, duration: 0.65, stagger: 0.04, ease: CONTENT_PHYSICS_IN },
+            0.18
+          );
+        }
+      } else {
+        const heroAvatar = document.getElementById('hero-target-avatar');
+        const homeText = document.getElementById('hero-text-cta');
+        const snapshotsEl = document.getElementById('snapshots');
+        const clientsEls = document.querySelectorAll('.hero-clients-item');
+
+        if (heroAvatar) {
+          revealTl.fromTo(
+            heroAvatar,
+            { opacity: 0, scale: 0.88 },
+            { opacity: 1, scale: 1, duration: 0.52, ease: 'back.out(1.4)' },
+            0.08
+          );
+        }
+        if (homeText) {
+          revealTl.fromTo(
+            homeText,
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.58, ease: 'power3.out' },
+            0.14
+          );
+        }
+        if (snapshotsEl) {
+          revealTl.fromTo(
+            snapshotsEl,
+            { opacity: 0, y: 28 },
+            { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' },
+            0.24
+          );
+        }
+        if (clientsEls.length > 0) {
+          revealTl.fromTo(
+            clientsEls,
+            { opacity: 0, y: 20 },
+            { opacity: 1, y: 0, duration: 0.58, ease: 'power3.out' },
+            0.24
+          );
+        }
+      }
+    };
+
     if (prefersReducedMotion) {
       const quickTl = gsap.timeline({ onComplete: revealCleanup });
       quickTl
-        .fromTo(wordmarkWrap, { opacity: 0 }, { opacity: 1, duration: 0.25 })
+        .fromTo(trioWrap, { opacity: 0 }, { opacity: 1, duration: 0.25 })
         .to(container, { opacity: 0, duration: 0.25, delay: 0.35 });
       return () => quickTl.kill();
     }
 
-    const springEase = (t) => 1 - Math.exp(-6 * t) * Math.cos(10 * t);
-    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    // Sub-element selectors for expressive character motion inside each navbar icon
+    const homeTiles = homeEl.querySelectorAll('.pre-home-tile');
+    const homeSparkle = homeEl.querySelector('.pre-home-sparkle');
+    const csSparkles = csEl.querySelectorAll('.pre-cs-sparkle');
+    const aboutHalo = aboutEl.querySelector('.pre-about-halo');
+    const aboutSparkle = aboutEl.querySelector('.pre-about-sparkle');
 
-    const haloWrapEl = haloWrapRef.current;
-    const haloStarEl = haloStarRef.current;
+    const ctx = gsap.context(() => {
+      const icons = [homeEl, csEl, aboutEl];
 
-    const TOTAL_ROUTINE_MS = 2500;
-    let rafId = null;
-    let lastTime = null;
-    let simTime = 0;
-    let cancelled = false;
-    let hasTriggeredExit = false;
+      gsap.set(icons, {
+        opacity: 0,
+        y: 26,
+        scale: 0.45,
+        transformOrigin: '50% 65%',
+      });
+      gsap.set([homeTiles, homeSparkle, csSparkles, aboutHalo, aboutSparkle], {
+        transformBox: 'fill-box',
+        transformOrigin: '50% 50%',
+      });
 
-    const triggerExit = () => {
-      if (hasTriggeredExit) return;
-      hasTriggeredExit = true;
+      const tl = gsap.timeline();
 
-      const exitTl = gsap.timeline();
+      // 1. Elastic Trio Pop-In Entrance
+      tl.to(icons, {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration: 0.52,
+        stagger: 0.085,
+        ease: 'back.out(1.9)',
+      });
 
-      if (haloWrapEl) {
-        exitTl.to(haloWrapEl, { opacity: 0, scale: 0.85, duration: 0.22, ease: 'power2.in' }, 0);
-      }
-      exitTl.to(
-        wordmarkWrap,
+      // 2. Home Icon Expression — Squash anticipation, joyful hop, tile wave & sparkle spin
+      tl.to(homeEl, { scaleX: 1.16, scaleY: 0.84, y: 4, duration: 0.12, ease: 'power2.in' }, 0.44)
+        .to(
+          homeEl,
+          { scaleX: 0.92, scaleY: 1.14, y: -14, rotation: -10, duration: 0.18, ease: 'power2.out' },
+          0.56
+        )
+        .to(
+          homeEl,
+          { scaleX: 1, scaleY: 1, y: 0, rotation: 0, duration: 0.42, ease: 'elastic.out(1.15, 0.5)' },
+          0.74
+        )
+        .to(
+          homeTiles,
+          { scale: 1.18, duration: 0.14, stagger: 0.045, yoyo: true, repeat: 1, ease: 'power2.out' },
+          0.56
+        )
+        .to(
+          homeSparkle,
+          { rotation: 180, scale: 1.42, duration: 0.24, ease: 'back.out(2)' },
+          0.58
+        )
+        .to(
+          homeSparkle,
+          { rotation: 0, scale: 1, duration: 0.28, ease: 'power2.inOut' },
+          0.84
+        );
+
+      // 3. Case Study Pencil Expression — Lean back, double diagonal write-scribble & sparkle twinkle
+      tl.to(csEl, { rotation: -14, y: 4, scale: 0.94, duration: 0.12, ease: 'power2.in' }, 0.84)
+        .to(csEl, { x: -5, y: -10, rotation: 12, scale: 1.12, duration: 0.13, ease: 'power2.out' }, 0.96)
+        .to(csEl, { x: 5, y: -4, rotation: -10, duration: 0.11, ease: 'power1.inOut' }, 1.09)
+        .to(csEl, { x: -3, y: -9, rotation: 8, duration: 0.11, ease: 'power1.inOut' }, 1.2)
+        .to(
+          csEl,
+          { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.4, ease: 'elastic.out(1.1, 0.55)' },
+          1.31
+        )
+        .to(
+          csSparkles,
+          { scale: 1.45, rotation: 90, duration: 0.18, stagger: 0.055, yoyo: true, repeat: 1, ease: 'back.out(2)' },
+          0.98
+        );
+
+      // 4. About Idea-Head Expression — Squash, eureka leap, glowing halo pulse & inner star burst
+      tl.to(aboutEl, { scaleX: 1.15, scaleY: 0.85, y: 4, duration: 0.12, ease: 'power2.in' }, 1.26)
+        .to(
+          aboutEl,
+          { scaleX: 0.92, scaleY: 1.15, y: -15, rotation: 9, duration: 0.18, ease: 'power2.out' },
+          1.38
+        )
+        .to(
+          aboutEl,
+          { scaleX: 1, scaleY: 1, y: 0, rotation: 0, duration: 0.42, ease: 'elastic.out(1.15, 0.5)' },
+          1.56
+        )
+        .to(
+          aboutHalo,
+          { scale: 1.28, opacity: 0.95, duration: 0.2, yoyo: true, repeat: 1, ease: 'power2.out' },
+          1.4
+        )
+        .to(
+          aboutSparkle,
+          { rotation: 180, scale: 1.42, duration: 0.24, ease: 'back.out(2.2)' },
+          1.4
+        )
+        .to(
+          aboutSparkle,
+          { rotation: 0, scale: 1, duration: 0.28, ease: 'power2.inOut' },
+          1.66
+        );
+
+      // 5. Settle cleanly back to start pose, then Finale Lift & Page Reveal
+      tl.to(
+        icons,
         {
+          y: -26,
+          scale: 0.86,
           opacity: 0,
-          scale: 1.06,
-          y: -24,
-          rotation: -1.5,
-          duration: 0.42,
-          ease: 'power3.inOut',
+          duration: 0.36,
+          stagger: 0.05,
+          ease: 'power3.in',
         },
-        0.02
+        2.12
       );
-
-      exitTl.add(() => {
-        const headerEl = document.getElementById('main-header');
-        const pillNavEl = document.getElementById('pill-nav-menu');
-        const revealTl = gsap.timeline({ onComplete: revealCleanup });
-
-        revealTl.to(curtain, { opacity: 0, duration: 0.48, ease: 'power2.inOut' }, 0);
-
-        if (headerEl) {
-          revealTl.fromTo(
-            headerEl,
-            { opacity: 0, y: -36 },
-            { opacity: 1, y: 0, duration: 0.68, ease: 'power3.out' },
-            0.05
-          );
-        }
-        if (pillNavEl) {
-          revealTl.fromTo(
-            pillNavEl,
-            { opacity: 0, y: -36 },
-            { opacity: 1, y: 0, duration: 0.68, ease: 'power3.out' },
-            0.05
-          );
-        }
-
-        if (initialRoute?.page === 'work') {
-          const workAvatar = document.getElementById('work-target-avatar');
-          const workText = document.getElementById('work-hero-text-cta');
-          const workCards = document.querySelectorAll('#work-page .grid > *');
-          if (workAvatar) {
-            revealTl.fromTo(
-              workAvatar,
-              { opacity: 0, scale: 0.9 },
-              { opacity: 1, scale: 1, duration: 0.52, ease: 'power3.out' },
-              0.1
-            );
-          }
-          if (workText) {
-            revealTl.fromTo(
-              workText,
-              { opacity: 0, y: 20 },
-              { opacity: 1, y: 0, duration: 0.58, ease: 'power3.out' },
-              0.16
-            );
-          }
-          if (workCards.length) {
-            revealTl.fromTo(
-              workCards,
-              { opacity: 0, y: 30 },
-              { opacity: 1, y: 0, duration: 0.68, stagger: 0.04, ease: CONTENT_PHYSICS_IN },
-              0.24
-            );
-          }
-        } else if (initialRoute?.page === 'about') {
-          const aboutAvatar = document.getElementById('about-target-avatar');
-          const aboutBio = document.getElementById('about-hero-bio');
-          const aboutSections = document.querySelectorAll(
-            '#about-work-section, #about-stack-section, #about-process-section, #about-info-section'
-          );
-          if (aboutAvatar) {
-            revealTl.fromTo(
-              aboutAvatar,
-              { opacity: 0, scale: 0.9 },
-              { opacity: 1, scale: 1, duration: 0.52, ease: 'power3.out' },
-              0.1
-            );
-          }
-          if (aboutBio) {
-            revealTl.fromTo(
-              aboutBio,
-              { opacity: 0, y: 20 },
-              { opacity: 1, y: 0, duration: 0.58, ease: 'power3.out' },
-              0.16
-            );
-          }
-          if (aboutSections.length) {
-            revealTl.fromTo(
-              aboutSections,
-              { opacity: 0, y: 28 },
-              { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: CONTENT_PHYSICS_IN },
-              0.24
-            );
-          }
-        } else if (initialRoute?.caseStudySlug) {
-          const csControls = document.getElementById('case-study-header-controls');
-          const csContent = document.querySelectorAll(
-            '.case-study-screen .max-w-\\[90rem\\] > *:not(#case-study-header-controls)'
-          );
-          if (csControls) {
-            revealTl.fromTo(
-              csControls,
-              { opacity: 0, y: -15 },
-              { opacity: 1, y: 0, duration: 0.58, ease: 'power3.out' },
-              0.08
-            );
-          }
-          if (csContent.length) {
-            revealTl.fromTo(
-              csContent,
-              { opacity: 0, y: 24 },
-              { opacity: 1, y: 0, duration: 0.65, stagger: 0.04, ease: CONTENT_PHYSICS_IN },
-              0.18
-            );
-          }
-        } else {
-          const heroAvatar = document.getElementById('hero-target-avatar');
-          const homeText = document.getElementById('hero-text-cta');
-          const snapshotsEl = document.getElementById('snapshots');
-          const clientsEls = document.querySelectorAll('.hero-clients-item');
-
-          if (heroAvatar) {
-            revealTl.fromTo(
-              heroAvatar,
-              { opacity: 0, scale: 0.88 },
-              { opacity: 1, scale: 1, duration: 0.52, ease: 'back.out(1.4)' },
-              0.08
-            );
-          }
-          if (homeText) {
-            revealTl.fromTo(
-              homeText,
-              { opacity: 0, y: 20 },
-              { opacity: 1, y: 0, duration: 0.58, ease: 'power3.out' },
-              0.14
-            );
-          }
-          if (snapshotsEl) {
-            revealTl.fromTo(
-              snapshotsEl,
-              { opacity: 0, y: 28 },
-              { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' },
-              0.24
-            );
-          }
-          if (clientsEls.length > 0) {
-            revealTl.fromTo(
-              clientsEls,
-              { opacity: 0, y: 20 },
-              { opacity: 1, y: 0, duration: 0.58, ease: 'power3.out' },
-              0.24
-            );
-          }
-        }
-      }, 0.22);
-    };
-
-    const tick = (now) => {
-      if (cancelled) return;
-      if (lastTime === null) {
-        lastTime = now;
-      } else {
-        // Clamp frame delta to <=32ms so a single GC/load tick never causes jumps or drag
-        simTime += Math.min(now - lastTime, 32);
-        lastTime = now;
-      }
-      const elapsed = simTime;
-
-      // 1. Bounce-in entrance (0 - 460ms): 0.6 -> 1.08 -> 0.97 -> 1
-      let opacity = 1;
-      let baseScale = 1;
-      if (elapsed < 460) {
-        const p = elapsed / 460;
-        opacity = clamp01(p / 0.42);
-        if (p < 0.55) {
-          baseScale = 0.6 + (1.08 - 0.6) * easeOut(p / 0.55);
-        } else if (p < 0.8) {
-          baseScale = 1.08 + (0.97 - 1.08) * ((p - 0.55) / 0.25);
-        } else {
-          baseScale = 0.97 + (1 - 0.97) * ((p - 0.8) / 0.2);
-        }
-      }
-
-      // 2. Cheerful sway (200 - 760ms)
-      let figX = 0;
-      let figY = 0;
-      let figRot = 0;
-      let scaleX = 1;
-      let scaleY = 1;
-
-      if (elapsed >= 200 && elapsed < 760) {
-        const swayP = (elapsed - 200) / 560;
-        const env = Math.sin(swayP * Math.PI);
-        figX = Math.sin(swayP * Math.PI * 2.2) * 5 * env;
-        figRot = Math.sin(swayP * Math.PI * 2.2) * 4.5 * env;
-        figY = -Math.abs(Math.sin(swayP * Math.PI * 2.2)) * 3 * env;
-      }
-
-      // 3. Windup anticipation (720 - 1020ms)
-      if (elapsed >= 720 && elapsed < 1020) {
-        const wp = easeInOut((elapsed - 720) / 300);
-        figRot = -10.5 * wp;
-        figY = 8 * wp;
-        scaleX = 1 + 0.08 * wp;
-        scaleY = 1 - 0.14 * wp;
-      }
-
-      // 4. GPU-composited 2.5D Spin & Squash/Pop (1020 - 1920ms)
-      if (elapsed >= 1020 && elapsed < 1920) {
-        const sp = clamp01((elapsed - 1020) / 900);
-        const theta = easeOut(sp) * Math.PI * 4;
-        const bounce = -Math.sin(sp * Math.PI) * 18;
-
-        let squeeze = 1;
-        if (elapsed < 1240) {
-          const sqP = easeInOut((elapsed - 1020) / 220);
-          squeeze = 1 - 0.24 * sqP;
-          scaleY = 1 - 0.16 * sqP;
-        } else if (elapsed < 1680) {
-          const popP = (elapsed - 1240) / 440;
-          const s = springEase(popP);
-          squeeze = 0.76 + (1 - 0.76) * s;
-          scaleY = 0.84 + (1 - 0.84) * s;
-        }
-
-        const fake3D = 0.7 + 0.3 * Math.abs(Math.cos(theta));
-        scaleX = squeeze * fake3D;
-        figY = bounce;
-        figRot = -10.5 * (1 - sp) + Math.sin(theta) * 4 * (1 - sp);
-      }
-
-      // 5. GPU-composited Confetti Burst (HTML elements using translate3d only)
-      for (let i = 0; i < CONFETTI_PIECES.length; i++) {
-        const el = confettiRefs.current[i];
-        if (!el) continue;
-        const piece = CONFETTI_PIECES[i];
-        if (elapsed < 1020) {
-          el.style.opacity = '0';
-        } else if (elapsed < 1240) {
-          const p = easeInOut((elapsed - 1020) / 220);
-          const r = 18 * (1 - p);
-          const cx = Math.cos(piece.angle) * r;
-          const cy = Math.sin(piece.angle) * r;
-          el.style.opacity = String((p * 0.75).toFixed(2));
-          el.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(
-            1
-          )}px, 0) rotate(${piece.rot}deg) scale(${(0.5 + 0.5 * p).toFixed(2)})`;
-        } else if (elapsed < 2450) {
-          const bp = clamp01((elapsed - 1240) / 1210);
-          const spread = easeOut(bp);
-          const r = piece.dist * spread;
-          const cx = Math.cos(piece.angle) * r;
-          const cy = Math.sin(piece.angle) * r + 64 * bp * bp;
-          const rot = piece.rot + piece.spin * spread;
-          const fade = bp > 0.62 ? 1 - (bp - 0.62) / 0.38 : 1;
-          el.style.opacity = String(Math.max(0, fade).toFixed(2));
-          el.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(
-            1
-          )}px, 0) rotate(${rot.toFixed(1)}deg) scale(${(1 - 0.2 * bp).toFixed(2)})`;
-        } else {
-          el.style.opacity = '0';
-        }
-      }
-
-      // 6. Dizzy wobble & orbiting halo star (1740 - 2460ms)
-      let haloAmt = 0;
-      if (elapsed >= 1740 && elapsed < 2460) {
-        const dp = (elapsed - 1740) / 720;
-        const env = Math.sin(dp * Math.PI);
-        figX += Math.cos((elapsed - 1740) / 95) * 4.5 * env;
-        figY += Math.sin((elapsed - 1740) / 95) * 2.5 * env;
-        figRot += Math.sin((elapsed - 1740) / 120) * 3.2 * env;
-        haloAmt = env;
-      }
-
-      if (haloWrapEl && haloStarEl) {
-        haloWrapEl.style.opacity = String(haloAmt.toFixed(3));
-        const orbitAngle = elapsed * 0.0072;
-        const sx = Math.cos(orbitAngle) * 74;
-        const sy = Math.sin(orbitAngle) * 14;
-        haloStarEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
-      }
-
-      // Single GPU transform write for the entire rasterized Moses wordmark
-      wordmarkWrap.style.opacity = String(opacity.toFixed(3));
-      figure.style.transform = `translate3d(${figX.toFixed(2)}px, ${figY.toFixed(
-        2
-      )}px, 0) scale3d(${(baseScale * scaleX).toFixed(4)}, ${(baseScale * scaleY).toFixed(
-        4
-      )}, 1) rotate(${figRot.toFixed(2)}deg)`;
-
-      if (elapsed < TOTAL_ROUTINE_MS) {
-        rafId = requestAnimationFrame(tick);
-      } else {
-        triggerExit();
-      }
-    };
-
-    const startAnimation = () => {
-      if (cancelled) return;
-      rafId = requestAnimationFrame(tick);
-    };
-
-    // Wait briefly for Yellowtail font so the wordmark rasterizes cleanly on frame 0
-    if (typeof document !== 'undefined' && document.fonts && document.fonts.load) {
-      Promise.race([
-        document.fonts.load('400 120px "Yellowtail"').catch(() => {}),
-        new Promise((resolve) => setTimeout(resolve, 300)),
-      ]).then(startAnimation);
-    } else {
-      startAnimation();
-    }
+      tl.add(runPageReveal, 2.28);
+    }, containerRef);
 
     return () => {
-      cancelled = true;
-      if (rafId) cancelAnimationFrame(rafId);
+      ctx.revert();
     };
-  }, [isDirectSkip, targetPage, onComplete]);
+  }, [isDirectSkip, onComplete, initialRoute]);
 
   if (isDirectSkip) return null;
 
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-[9998] pointer-events-auto flex items-center justify-center select-none overflow-hidden"
+      id="preloader-overlay"
+      className="fixed inset-0 z-[99999] flex items-center justify-center pointer-events-none select-none overflow-hidden"
     >
-      {/* Theme-aware curtain matching Footer showcase aesthetic */}
+      {/* Clean Background Curtain */}
       <div
         ref={curtainRef}
-        className="footer-showcase absolute inset-0 bg-[#F7F7FA] pointer-events-none"
+        className="preloader-curtain absolute inset-0 bg-[#FFFFFF] pointer-events-auto"
+      />
+
+      {/* Centered Navbar Icons Trio with Expressive Motion */}
+      <div
+        ref={trioWrapRef}
+        className="relative z-10 flex items-center justify-center gap-6 sm:gap-8"
+        aria-label="Loading"
       >
-        <div className="footer-streaks pointer-events-none absolute inset-0" aria-hidden="true" />
-      </div>
-
-      {/* Centerpiece GPU-Composited Moses Wordmark */}
-      <div className="relative z-10 flex items-center justify-center w-full px-5 sm:px-8">
+        {/* 1. Home Icon (Blue 3-tile grid + sparkle) */}
         <div
-          ref={wordmarkWrapRef}
-          className="relative flex items-center justify-center w-full max-w-[760px] opacity-0 will-change-transform"
+          ref={homeIconRef}
+          className="w-[52px] h-[52px] sm:w-[60px] sm:h-[60px] flex items-center justify-center will-change-transform"
         >
-          {/* GPU-Composited Confetti Particles (behind wordmark) */}
-          <div
-            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="w-full h-full overflow-visible"
             aria-hidden="true"
           >
-            {CONFETTI_PIECES.map((p, idx) => (
-              <div
-                key={p.id}
-                ref={(el) => {
-                  confettiRefs.current[idx] = el;
-                }}
-                className="absolute will-change-transform"
-                style={{
-                  width: `${p.w}px`,
-                  height: `${p.h}px`,
-                  borderRadius: '2px',
-                  backgroundColor: p.color,
-                  opacity: 0,
-                }}
-              />
-            ))}
-          </div>
+            <defs>
+              <linearGradient id="pre-nav-home-light" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#BAE6FD" />
+                <stop offset="100%" stopColor="#60A5FA" />
+              </linearGradient>
+              <linearGradient id="pre-nav-home-deep" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#3B82F6" />
+                <stop offset="100%" stopColor="#1D4ED8" />
+              </linearGradient>
+            </defs>
+            <rect
+              x="3"
+              y="3"
+              width="7.5"
+              height="7.5"
+              rx="2.4"
+              fill="url(#pre-nav-home-light)"
+              stroke="#38BDF8"
+              strokeWidth="1.2"
+              className="pre-home-tile"
+            />
+            <rect
+              x="13.5"
+              y="3"
+              width="7.5"
+              height="7.5"
+              rx="2.4"
+              fill="url(#pre-nav-home-light)"
+              stroke="#38BDF8"
+              strokeWidth="1.2"
+              className="pre-home-tile"
+            />
+            <rect
+              x="3"
+              y="13.5"
+              width="7.5"
+              height="7.5"
+              rx="2.4"
+              fill="url(#pre-nav-home-deep)"
+              stroke="#1D4ED8"
+              strokeWidth="1.2"
+              className="pre-home-tile"
+            />
+            <path
+              d="M17.25 13.2C17.6 15.3 18.7 16.4 20.8 16.75C18.7 17.1 17.6 18.2 17.25 20.3C16.9 18.2 15.8 17.1 13.7 16.75C15.8 16.4 16.9 15.3 17.25 13.2Z"
+              fill="url(#pre-nav-home-deep)"
+              stroke="#1D4ED8"
+              strokeWidth="1.1"
+              strokeLinejoin="round"
+              className="pre-home-sparkle"
+            />
+          </svg>
+        </div>
 
-          {/* GPU-Composited Dizzy Halo & Orbiting 4-Point Star */}
-          <div
-            ref={haloWrapRef}
-            className="pointer-events-none absolute -top-2 sm:top-0 left-1/2 -translate-x-1/2 flex items-center justify-center will-change-transform"
-            style={{ width: '164px', height: '42px', opacity: 0 }}
+        {/* 2. Case Study Icon (Purple rounded pencil + 3 sparkles) */}
+        <div
+          ref={csIconRef}
+          className="w-[52px] h-[52px] sm:w-[60px] sm:h-[60px] flex items-center justify-center will-change-transform"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="w-full h-full overflow-visible"
             aria-hidden="true"
           >
-            <svg width="164" height="42" viewBox="0 0 164 42" fill="none" className="overflow-visible">
-              <ellipse
-                cx="82"
-                cy="21"
-                rx="74"
-                ry="14"
-                stroke="#38BDF8"
-                strokeWidth="2.5"
-                strokeDasharray="8 6"
-                opacity="0.78"
-              />
-            </svg>
-            <div
-              ref={haloStarRef}
-              className="absolute will-change-transform"
-              style={{ transform: 'translate3d(74px, 0px, 0)' }}
-            >
-              <svg width="20" height="20" viewBox="-12 -12 24 24" fill="none">
-                <path
-                  d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z"
-                  fill="#FFE27A"
-                  stroke="#0012FF"
-                  strokeWidth="1.5"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-          </div>
+            <defs>
+              <linearGradient id="pre-nav-cs-body" x1="4" y1="20" x2="18" y2="6" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#7C3AED" />
+                <stop offset="100%" stopColor="#9333EA" />
+              </linearGradient>
+              <linearGradient id="pre-nav-cs-cap" x1="13" y1="4" x2="21" y2="11" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#A855F7" />
+                <stop offset="100%" stopColor="#8B5CF6" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M15.4 3.8C16.6 2.6 18.5 2.6 19.7 3.8L20.2 4.3C21.4 5.5 21.4 7.4 20.2 8.6L9.7 19.1C9.2 19.6 8.6 19.95 7.9 20.1L4.6 20.75C3.85 20.9 3.15 20.2 3.3 19.45L3.95 16.15C4.1 15.45 4.45 14.85 4.95 14.35L15.4 3.8Z"
+              fill="url(#pre-nav-cs-body)"
+              stroke="#6D28D9"
+              strokeWidth="1.1"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M15.4 3.8C16.6 2.6 18.5 2.6 19.7 3.8L20.2 4.3C21.4 5.5 21.4 7.4 20.2 8.6L16.7 12.1L11.9 7.3L15.4 3.8Z"
+              fill="url(#pre-nav-cs-cap)"
+              stroke="#7C3AED"
+              strokeWidth="1.05"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M13.2 9.4L7.7 14.9"
+              stroke="#FFFFFF"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+            />
+            <path
+              d="M6.3 4.3C6.65 5.95 7.35 6.65 9 7C7.35 7.35 6.65 8.05 6.3 9.7C5.95 8.05 5.25 7.35 3.6 7C5.25 6.65 5.95 5.95 6.3 4.3Z"
+              fill="#C084FC"
+              stroke="#9333EA"
+              strokeWidth="0.85"
+              strokeLinejoin="round"
+              className="pre-cs-sparkle"
+            />
+            <path
+              d="M14.7 16.9C14.95 17.95 15.45 18.45 16.5 18.7C15.45 18.95 14.95 19.45 14.7 20.5C14.45 19.45 13.95 18.95 12.9 18.7C13.95 18.45 14.45 17.95 14.7 16.9Z"
+              fill="#9333EA"
+              stroke="#7C3AED"
+              strokeWidth="0.75"
+              strokeLinejoin="round"
+              className="pre-cs-sparkle"
+            />
+            <path
+              d="M19.2 15.1C19.5 16.45 20.1 17.05 21.45 17.35C20.1 17.65 19.5 18.25 19.2 19.6C18.9 18.25 18.3 17.65 16.95 17.35C18.3 17.05 18.9 16.45 19.2 15.1Z"
+              fill="#C4B5FD"
+              stroke="#9333EA"
+              strokeWidth="0.8"
+              strokeLinejoin="round"
+              className="pre-cs-sparkle"
+            />
+          </svg>
+        </div>
 
-          {/* Static Filter-Free SVG Promoted Once to GPU Texture */}
-          <div
-            ref={figureRef}
-            className="relative z-10 w-full flex items-center justify-center will-change-transform"
-            style={{ transformOrigin: '50% 60%', backfaceVisibility: 'hidden' }}
+        {/* 3. About Icon (Gold profile head + inner white sparkle) */}
+        <div
+          ref={aboutIconRef}
+          className="w-[52px] h-[52px] sm:w-[60px] sm:h-[60px] flex items-center justify-center will-change-transform"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            className="w-full h-full overflow-visible"
+            aria-hidden="true"
           >
-            <svg
-              viewBox="0 0 920 420"
-              className="w-[82vw] max-w-[640px] h-auto overflow-visible"
-              role="img"
-              aria-label="Moses"
-            >
-              <defs>
-                <linearGradient id="preloader-moses-fill" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FFE27A" />
-                  <stop offset="35%" stopColor="#FF8A65" />
-                  <stop offset="68%" stopColor="#FF6BC9" />
-                  <stop offset="100%" stopColor="#9B8CFF" />
-                </linearGradient>
-                <linearGradient id="preloader-moses-cobalt" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#6E8BFF" />
-                  <stop offset="50%" stopColor="#3358FF" />
-                  <stop offset="100%" stopColor="#0012FF" />
-                </linearGradient>
-                <linearGradient id="preloader-moses-blue" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#38BDF8" />
-                  <stop offset="55%" stopColor="#2563EB" />
-                  <stop offset="100%" stopColor="#4338CA" />
-                </linearGradient>
-              </defs>
-
-              <g transform="rotate(-7 460 210)">
-                {/* Soft layered outer blue aura (zero CPU blur filters) */}
-                <text
-                  x="466"
-                  y="274"
-                  textAnchor="middle"
-                  style={{
-                    fontFamily: "'Yellowtail', 'Caveat', cursive",
-                    fontSize: '250px',
-                    letterSpacing: '0.01em',
-                  }}
-                  fill="none"
-                  stroke="#0012FF"
-                  strokeWidth="52"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  opacity="0.1"
-                >
-                  Moses
-                </text>
-                <text
-                  x="466"
-                  y="270"
-                  textAnchor="middle"
-                  style={{
-                    fontFamily: "'Yellowtail', 'Caveat', cursive",
-                    fontSize: '250px',
-                    letterSpacing: '0.01em',
-                  }}
-                  fill="none"
-                  stroke="url(#preloader-moses-blue)"
-                  strokeWidth="38"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                  opacity="0.34"
-                >
-                  Moses
-                </text>
-
-                {/* Crisp outer electric blue stroke */}
-                <text
-                  x="460"
-                  y="258"
-                  textAnchor="middle"
-                  style={{
-                    fontFamily: "'Yellowtail', 'Caveat', cursive",
-                    fontSize: '250px',
-                    letterSpacing: '0.01em',
-                  }}
-                  fill="none"
-                  stroke="url(#preloader-moses-blue)"
-                  strokeWidth="30"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                >
-                  Moses
-                </text>
-
-                {/* Cobalt mid bevel */}
-                <text
-                  x="460"
-                  y="258"
-                  textAnchor="middle"
-                  style={{
-                    fontFamily: "'Yellowtail', 'Caveat', cursive",
-                    fontSize: '250px',
-                    letterSpacing: '0.01em',
-                  }}
-                  fill="url(#preloader-moses-cobalt)"
-                  stroke="url(#preloader-moses-cobalt)"
-                  strokeWidth="14"
-                  strokeLinejoin="round"
-                  strokeLinecap="round"
-                >
-                  Moses
-                </text>
-
-                {/* Multi-color iridescent fill */}
-                <text
-                  x="460"
-                  y="256"
-                  textAnchor="middle"
-                  style={{
-                    fontFamily: "'Yellowtail', 'Caveat', cursive",
-                    fontSize: '250px',
-                    letterSpacing: '0.01em',
-                  }}
-                  fill="url(#preloader-moses-fill)"
-                >
-                  Moses
-                </text>
-              </g>
-            </svg>
-          </div>
+            <defs>
+              <linearGradient id="pre-nav-about-head" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#FDE047" />
+                <stop offset="55%" stopColor="#FBBF24" />
+                <stop offset="100%" stopColor="#F59E0B" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M12.6 3C8.5 3 5.5 5.9 5.5 9.8C5.5 10.6 5.2 11.4 4.5 12.4L3.8 13.4C3.5 13.9 3.8 14.5 4.4 14.6L5.5 14.8V16.7C5.5 17.9 6.4 18.8 7.6 18.8H9.2V20.5C9.2 20.9 9.5 21.2 9.9 21.2H16.2C16.6 21.2 16.9 20.9 16.9 20.5V17.4C18.8 16 19.9 13.7 19.9 10.9C19.9 6.3 16.7 3 12.6 3Z"
+              fill="url(#pre-nav-about-head)"
+              stroke="#D97706"
+              strokeWidth="1.3"
+              strokeLinejoin="round"
+            />
+            <circle
+              cx="13.2"
+              cy="10.4"
+              r="4.1"
+              fill="#FDE68A"
+              fillOpacity="0.45"
+              stroke="#FEF9C3"
+              strokeWidth="0.9"
+              className="pre-about-halo"
+            />
+            <path
+              d="M13.2 7.5C13.5 9.1 14.3 9.9 15.9 10.2C14.3 10.5 13.5 11.3 13.2 12.9C12.9 11.3 12.1 10.5 10.5 10.2C12.1 9.9 12.9 9.1 13.2 7.5Z"
+              fill="#FFFFFF"
+              className="pre-about-sparkle"
+            />
+          </svg>
         </div>
       </div>
     </div>

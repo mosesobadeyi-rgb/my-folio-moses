@@ -57,12 +57,9 @@ function App() {
       gsap.killTweensOf(mainEl);
       if (isOverlay) {
         gsap.to(mainEl, {
-          scale: 0.945,
-          y: -10,
-          opacity: 0.62,
-          duration: 0.55,
-          ease: FLUID_SPRING_OUT,
-          transformOrigin: 'center 40%'
+          opacity: 0.55,
+          duration: 0.26,
+          ease: 'power2.out',
         });
       } else {
         const heroAvatar = mainEl.querySelector('#hero-target-avatar');
@@ -71,14 +68,11 @@ function App() {
           heroAvatar.style.opacity = '1';
         }
         gsap.to(mainEl, {
-          scale: 1,
-          y: 0,
           opacity: 1,
-          duration: 0.78,
-          ease: FLUID_SPRING_DEPTH,
-          transformOrigin: 'center 40%',
+          duration: 0.32,
+          ease: 'power2.out',
           onComplete: () => {
-            gsap.set(mainEl, { transform: 'translate3d(0, 0, 0)' });
+            gsap.set(mainEl, { clearProps: 'opacity' });
           }
         });
       }
@@ -138,16 +132,13 @@ function App() {
     if (mainEl) {
       gsap.killTweensOf(mainEl);
       gsap.fromTo(mainEl,
-        { opacity: 0.62, scale: 0.945, y: -10 },
-        { 
-          opacity: 1, 
-          scale: 1, 
-          y: 0, 
-          duration: 0.78, 
-          ease: FLUID_SPRING_DEPTH, 
-          transformOrigin: 'center 40%',
+        { opacity: 0.65 },
+        {
+          opacity: 1,
+          duration: 0.32,
+          ease: 'power2.out',
           onComplete: () => {
-            gsap.set(mainEl, { transform: 'translate3d(0, 0, 0)' });
+            gsap.set(mainEl, { clearProps: 'opacity' });
           }
         }
       );
@@ -158,14 +149,6 @@ function App() {
       }
       const heroText = mainEl.querySelector('#hero-text-cta');
       if (heroText) gsap.set(heroText, { clearProps: 'transform,opacity' });
-
-      const heroEls = mainEl.querySelectorAll('.hero-fade, h1');
-      if (heroEls.length > 0) {
-        gsap.fromTo(heroEls,
-          { y: 28, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.72, delay: 0.1, stagger: 0.045, ease: FLUID_SPRING_CONTENT }
-        );
-      }
     }
   }, []);
 
@@ -191,22 +174,20 @@ function App() {
     }
   }, [triggerHomeAnimation]);
 
-  // Initialize Lenis smooth scroll
+  // Initialize Lenis smooth scroll with crisp, low-inertia response
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 0.65,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.16,
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1.15,
+      wheelMultiplier: 1.05,
       smoothTouch: false,
     });
     lenisRef.current = lenis;
     window.lenis = lenis;
 
     lenis.on('scroll', (e) => {
-      ScrollTrigger.update();
       if (!isOverlayActiveRef.current) {
         homeScrollPosRef.current = e.scroll || window.scrollY || 0;
       }
@@ -216,7 +197,7 @@ function App() {
       lenis.raf(time * 1000);
     };
     gsap.ticker.add(rafHandler);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
 
     return () => {
       lenis.destroy();
@@ -448,20 +429,29 @@ function App() {
       <main 
         ref={mainRef} 
         className="site-main-curtain relative z-[2] bg-[#FFFFFF] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12)]"
-        style={{ position: 'relative', zIndex: 2, backgroundColor: 'var(--ds-page)', transform: 'translate3d(0, 0, 0)' }}
+        style={{ position: 'relative', zIndex: 2, backgroundColor: 'var(--ds-page)' }}
       >
         <Hero />
-        <HomeSnapshots onSelectRandomWork={handleSelectRandomWork} onOpenPage={handleOpenPage} />
+        <HomeSnapshots
+          isOccluded={Boolean(activePage || selectedCaseStudy || selectedRandomWork)}
+          onSelectRandomWork={handleSelectRandomWork}
+          onOpenPage={handleOpenPage}
+        />
       </main>
 
       {/* Pure Sticky Reveal Curtain Footer */}
-      <Footer onOpenPage={handleOpenPage} className="sticky-reveal-footer" />
+      <Footer
+        onOpenPage={handleOpenPage}
+        isOccluded={Boolean(activePage || selectedCaseStudy || selectedRandomWork)}
+        className="sticky-reveal-footer"
+      />
 
       {/* Full Screen Page Overlays (Code-split with Suspense) */}
       <Suspense fallback={null}>
         <AboutPage isOpen={activePage === 'about'} onClose={() => handleOpenPage(null)} onOpenPage={handleOpenPage} />
         <WorkPage
           isOpen={activePage === 'work'}
+          isOccluded={Boolean(selectedCaseStudy || selectedRandomWork)}
           onClose={() => handleOpenPage(null)}
           onOpenPage={handleOpenPage}
           onSelectCaseStudy={handleSelectCaseStudy}

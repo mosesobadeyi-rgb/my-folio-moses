@@ -9,12 +9,13 @@ const CLIENTS_LIST = [
   { name: 'swingtradefxacademy', icon: '/clients/swingtradefx-16.svg', iconUrl: '/clients/swingtradefx-icon.svg', category: 'Fintech · Edtech · Dashboard', url: 'https://swingtradefxacademy.com' },
   { name: 'Academun', icon: '/clients/academun-16.svg', iconUrl: '/clients/academun-icon.svg', category: 'EdTech · SaaS', url: 'https://academun.com' },
   { name: 'Cromur', icon: '/clients/cromur-16.svg', iconUrl: '/clients/cromur-icon.svg', category: 'B2C SaaS', url: 'https://cromur.com' },
-  { name: 'Caliber', icon: '/clients/caliber-16.svg', iconUrl: '/clients/caliber-icon.svg', category: 'Product · Branding · Systems' },
-  { name: 'Kentro', icon: '/clients/kentro-16.svg', iconUrl: '/clients/kentro-icon.svg', category: 'B2B SaaS · Intelligence', url: 'https://kentro.com' },
-  { name: 'Kloow', icon: '/clients/kloow-16.svg', iconUrl: '/clients/kloow-icon.svg', category: 'B2C SaaS', url: 'https://kloow.com' },
+  { name: 'Caliber', icon: '/clients/caliber-16.svg', iconUrl: '/clients/caliber-icon.svg', category: 'AIO SEO · SaaS · Analytics' },
+  { name: 'Kentro', icon: '/clients/kentro-16.svg', iconUrl: '/clients/kentro-icon.svg', category: 'Email Finder · Lead Outreach · B2B SaaS', url: 'https://kentro.com' },
+  { name: 'Kloow', icon: '/clients/kloow-16.svg', iconUrl: '/clients/kloow-icon.svg', category: 'SEO Tools · SaaS', url: 'https://kloow.com' },
   { name: 'Vangoq', icon: '/clients/vangoq-16.svg', iconUrl: '/clients/vangoq-icon.svg', category: 'Generative AI · Creative Tools' },
-  { name: 'Vowl', icon: '/clients/vowl-16.svg', iconUrl: '/clients/vowl-icon.svg', category: 'Design Systems · Web App' },
-  { name: 'MarketingMonster', icon: '/clients/mm-16.svg', iconUrl: '/clients/mm-icon.svg', category: 'Marketing · SaaS · Growth', url: 'https://marketingmonster.io' },
+  { name: 'Vowl', icon: '/clients/vowl-16.svg', iconUrl: '/clients/vowl-icon.svg', category: 'EdTech · Gamified Learning' },
+  { name: 'MarketingMonster', icon: '/clients/mm-16.svg', iconUrl: '/clients/mm-icon.svg', category: 'SEO Tools · Subscriptions · SaaS', url: 'https://marketingmonster.io' },
+  { name: 'Movix', icon: '/clients/movix-16.svg', iconUrl: '/clients/movix-icon.svg', category: 'Media · Streaming · Product' },
 ];
 
 export default function Hero() {
@@ -136,7 +137,7 @@ export default function Hero() {
 
           {/* Centered Container: keeps Avatar and Text tightly paired together in the center of Hero */}
           <div className="flex flex-col items-center justify-center w-full mx-auto">
-            <div className="w-full max-w-[567px] text-left mx-auto">
+            <div className="w-full max-w-[624px] text-left mx-auto">
               {/* About Row with Profile Image tightly beside text */}
               <div
                 id="about"
@@ -157,111 +158,111 @@ export default function Hero() {
                   />
                   <ProfileLampSwitch />
                 </div>
-                {/* Left-aligned About / Bio Texts + CTA Button */}
+                {/* Left-aligned About / Bio Texts + CTA Button (aligned with Work & About hero) */}
                 <div
                   id="hero-text-cta"
-                  className="flex flex-col items-start gap-3 sm:gap-3.5 text-left w-full max-w-[501px] flex-1 min-w-0"
+                  className="flex flex-col items-start gap-[18px] text-left w-full max-w-[551px] flex-1 min-w-0"
                 >
-                  <div className="flex flex-col items-start gap-3 sm:gap-3.5 w-full text-left">
-                    <div className="flex flex-col items-start gap-0 w-full">
-                      <p
-                        className="text-[16px] text-black font-bold leading-[1.65] tracking-normal text-left sm:whitespace-nowrap"
-                        style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
-                      >
-                        I’m Moses Obadeyi, a Product &amp; UX Designer.
-                      </p>
+                  <div className="flex flex-col items-start gap-[14px] w-full text-left">
+                    {/* Eyebrow + Two-Tone Display Headline */}
+                    <h1
+                      className="flex flex-col items-start gap-2 w-full text-left m-0 font-normal"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      <span className="text-[15px] text-[#4B5563] font-medium leading-[1.5] tracking-[-0.01em]">
+                        I’m Moses Obadeyi.
+                      </span>
 
-                      <p
-                        className="text-[16px] text-[#4B5563] font-normal leading-[1.65] tracking-normal text-pretty text-left"
-                        style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
-                      >
-                        I’ve worked with teams at{' '}
-                        <br className="block sm:hidden" />
-                        {currentClient.url ? (
-                          <a
-                            key={currentClient.name}
-                            ref={clientLinkRef}
-                            href={currentClient.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onMouseEnter={() => {
-                              setIsClientHovered(true);
-                              updateClientPlacement();
-                            }}
-                            onMouseLeave={() => setIsClientHovered(false)}
-                            className="group relative inline-flex items-center gap-1 align-middle sm:mx-0.5 animate-client-swap cursor-pointer"
-                            data-cursor="link"
+                      <span className="text-[24px] sm:text-[28px] font-normal leading-[1.22] tracking-[-0.028em] text-left">
+                        <span className="text-black">Product &amp; UX Designer,</span>{' '}
+                        <span className="text-[#8E8E93]">
+                          crafting calm, thoughtful digital products built for clarity and scale.
+                        </span>
+                      </span>
+                    </h1>
+
+                    {/* Bio Paragraph + Client Link + Current Role */}
+                    <div
+                      className="max-w-[506px] text-[15px] text-[#4B5563] font-normal leading-[1.6] tracking-normal text-pretty text-left"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      I’ve worked with teams at{' '}
+                      {currentClient.url ? (
+                        <a
+                          key={currentClient.name}
+                          ref={clientLinkRef}
+                          href={currentClient.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onMouseEnter={() => {
+                            setIsClientHovered(true);
+                            updateClientPlacement();
+                          }}
+                          onMouseLeave={() => setIsClientHovered(false)}
+                          className="group relative inline-flex items-center gap-1 align-middle mx-0.5 animate-client-swap cursor-pointer"
+                          data-cursor="link"
+                        >
+                          <img
+                            src={currentClient.icon}
+                            alt={currentClient.name}
+                            width="16"
+                            height="16"
+                            className="w-[16px] h-[16px] shrink-0 object-contain inline-block"
+                          />
+                          <strong className="font-semibold text-black">{currentClient.name}</strong>
+
+                          {/* Hover Pop-up Container: Horizontal Liquid Glass Tooltip */}
+                          <div
+                            className={`absolute left-1/2 z-50 flex flex-col items-center select-none ${clientPlacement === 'bottom'
+                              ? 'top-full mt-2 apple-liquid-popup-bottom'
+                              : 'bottom-full mb-2 apple-liquid-popup-top'
+                              }`}
                           >
-                            <img
-                              src={currentClient.icon}
-                              alt={currentClient.name}
-                              width="16"
-                              height="16"
-                              className="w-[16px] h-[16px] shrink-0 object-contain inline-block"
-                            />
-                            <strong className="font-semibold text-black">{currentClient.name}</strong>
-
-                            {/* Hover Pop-up Container: Apple Liquid Motion & Dynamic Top/Bottom Placement */}
-                            <div
-                              className={`absolute left-1/2 z-50 flex flex-col items-center select-none ${clientPlacement === 'bottom'
-                                ? 'top-full mt-3 apple-liquid-popup-bottom'
-                                : 'bottom-full mb-3 apple-liquid-popup-top'
-                                }`}
-                            >
-                              <div className="frosted-glass-container w-[195px] sm:w-[210px] rounded-[10px] px-4 py-3.5 flex flex-col items-center text-center">
-                                {/* Logo Icon */}
-                                <div className="w-8 h-8 flex items-center justify-center mb-1.5">
-                                  <img
-                                    src={currentClient.iconUrl || currentClient.icon}
-                                    alt={currentClient.name}
-                                    width="32"
-                                    height="32"
-                                    className="w-7 h-7 sm:w-8 sm:h-8 object-contain pointer-events-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
-                                    loading="eager"
-                                  />
-                                </div>
-
-                                {/* Client Name */}
-                                <span
-                                  className="text-white font-semibold text-[15px] leading-tight tracking-tight whitespace-nowrap"
-                                  style={{ fontFamily: "'Inter', sans-serif" }}
-                                >
-                                  {currentClient.name}
-                                </span>
-
-                                {/* Services / Category Subtitle */}
-                                <span
-                                  className="text-[#9CA3AF] font-normal text-[12px] leading-tight mt-1 whitespace-nowrap tracking-normal"
-                                  style={{ fontFamily: "'Inter', sans-serif" }}
-                                >
-                                  {currentClient.category}
-                                </span>
-                              </div>
+                            <div className="frosted-glass-container inline-flex items-center gap-1.5 h-[28px] px-[10px] whitespace-nowrap">
+                              <span
+                                className="text-inherit font-normal text-[12px] leading-none whitespace-nowrap opacity-80"
+                                style={{ fontFamily: "'Inter', sans-serif" }}
+                              >
+                                Open
+                              </span>
+                              <img
+                                src={currentClient.iconUrl || currentClient.icon}
+                                alt={currentClient.name}
+                                width="14"
+                                height="14"
+                                className="w-[14px] h-[14px] shrink-0 object-contain pointer-events-none"
+                                loading="eager"
+                              />
+                              <span
+                                className="text-inherit font-medium text-[12px] leading-none whitespace-nowrap"
+                                style={{ fontFamily: "'Inter', sans-serif" }}
+                              >
+                                {currentClient.name}
+                              </span>
                             </div>
-                          </a>
-                        ) : (
-                          <span
-                            key={currentClient.name}
-                            className="inline-flex items-center gap-1 align-middle sm:mx-0.5 animate-client-swap cursor-default select-none"
-                          >
-                            <img
-                              src={currentClient.icon}
-                              alt={currentClient.name}
-                              width="16"
-                              height="16"
-                              className="w-[16px] h-[16px] shrink-0 object-contain inline-block"
-                            />
-                            <strong className="font-semibold text-black">{currentClient.name}</strong>
-                          </span>
-                        )}
-                        <br />
-                        <span className="sm:whitespace-nowrap">to design intuitive digital products and meaningful user experiences.</span>
-                      </p>
+                          </div>
+                        </a>
+                      ) : (
+                        <span
+                          key={currentClient.name}
+                          className="inline-flex items-center gap-1 align-middle mx-0.5 animate-client-swap cursor-default select-none"
+                        >
+                          <img
+                            src={currentClient.icon}
+                            alt={currentClient.name}
+                            width="16"
+                            height="16"
+                            className="w-[16px] h-[16px] shrink-0 object-contain inline-block"
+                          />
+                          <strong className="font-semibold text-black">{currentClient.name}</strong>
+                        </span>
+                      )}{' '}
+                      to design intuitive digital products and meaningful user experiences.
                     </div>
 
                     <p
-                      className="text-[16px] text-[#4B5563] font-normal leading-[1.65] tracking-normal text-pretty text-left"
-                      style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
+                      className="max-w-[506px] text-[15px] text-[#4B5563] font-normal leading-[1.6] tracking-normal text-pretty text-left"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       Currently leading design at <strong className="font-semibold text-black">Ascension Africa</strong>.
                     </p>

@@ -4,138 +4,215 @@ import heroAvatar from '../assets/hero-avatar-pure.webp';
 import ProfileLampSwitch from './ProfileLampSwitch';
 import { FLUID_SPRING_IN, FLUID_SPRING_OUT, FLUID_SPRING_CONTENT } from '../utils/physics';
 
-const ABOUT_CLIENT_LINES = [
-  // Line 1:
-  [
-    { name: 'Altruiso', icon: '/clients/altruiso-16.svg', iconUrl: '/clients/altruiso-icon.svg', category: 'Website · Branding · FinTech', url: 'https://altruiso.com' },
-  ],
-  // Line 2:
-  [
-    { name: 'swingtradefxacademy', icon: '/clients/swingtradefx-16.svg', iconUrl: '/clients/swingtradefx-icon.svg', category: 'Fintech · Edtech · Dashboard', url: 'https://swingtradefxacademy.com' },
-    { name: 'Academun', icon: '/clients/academun-16.svg', iconUrl: '/clients/academun-icon.svg', category: 'EdTech · SaaS', url: 'https://academun.com' },
-    { name: 'Cromur', icon: '/clients/cromur-16.svg', iconUrl: '/clients/cromur-icon.svg', category: 'B2C SaaS', url: 'https://cromur.com' },
-    { name: 'Caliber', icon: '/clients/caliber-16.svg', iconUrl: '/clients/caliber-icon.svg', category: 'Product · Branding · Systems' }, // No live website
-  ],
-  // Line 3:
-  [
-    { name: 'Vangoq', icon: '/clients/vangoq-16.svg', iconUrl: '/clients/vangoq-icon.svg', category: 'Generative AI · Creative Tools' }, // No live website
-    { name: 'Vowl', icon: '/clients/vowl-16.svg', iconUrl: '/clients/vowl-icon.svg', category: 'Design Systems · Web App' }, // No live website
-    { name: 'MarketingMonster', icon: '/clients/mm-16.svg', iconUrl: '/clients/mm-icon.svg', category: 'Marketing · SaaS · Growth', url: 'https://marketingmonster.io' },
-  ],
-  // Line 4:
-  [
-    { name: 'Kloow', icon: '/clients/kloow-16.svg', iconUrl: '/clients/kloow-icon.svg', category: 'B2C SaaS', url: 'https://kloow.com' },
-    { name: 'Kentro', icon: '/clients/kentro-16.svg', iconUrl: '/clients/kentro-icon.svg', category: 'B2B SaaS · Intelligence', url: 'https://kentro.com' },
-  ],
+const SELECTED_CONTRIBUTIONS = [
+  {
+    name: 'Altruiso',
+    icon: '/clients/altruiso-16.svg',
+    category: 'Website · Branding · FinTech',
+    brandColor: '#0276E8',
+    invertOnHover: true,
+    url: 'https://altruiso.com',
+    summary: 'Designed the institutional web presence and dual-platform architecture for Altruiso Investments and Altruiso Strategies.',
+  },
+  {
+    name: 'swingtradefxacademy',
+    icon: '/clients/swingtradefx-16.svg',
+    category: 'Fintech · Edtech · Dashboard',
+    brandColor: 'linear-gradient(135deg, #0246FF 0%, #59DAFC 100%)',
+    invertOnHover: true,
+    url: 'https://swingtradefxacademy.com',
+    summary: 'Crafted the student learning portal, trading blueprints, and structured curriculum interface for retail forex traders.',
+  },
+  {
+    name: 'Academun',
+    icon: '/clients/academun-16.svg',
+    category: 'EdTech · SaaS',
+    brandColor: 'linear-gradient(135deg, #4BB5FA 0%, #0A4FFF 52%, #0B2DCD 100%)',
+    invertOnHover: true,
+    url: 'https://academun.com',
+    summary: 'Designed the responsive online learning experience, course discovery flows, and classroom ergonomics across web and mobile.',
+  },
+  {
+    name: 'Cromur',
+    icon: '/clients/cromur-16.svg',
+    category: 'B2C SaaS · Marketplace',
+    brandColor: '#8E4EC6',
+    invertOnHover: true,
+    url: 'https://cromur.com',
+    summary: 'Architected the light and dark mode digital marketplace, AI Verdict product evaluation page, and split-screen checkout.',
+  },
+  {
+    name: 'Caliber',
+    icon: '/clients/caliber-16.svg',
+    category: 'AIO SEO · SaaS · Analytics',
+    brandColor: '#0088FF',
+    invertOnHover: false,
+    summary: 'Designed the all-in-one SEO and search intelligence platform, structuring keyword analytics, site audits, and growth dashboards.',
+  },
+  {
+    name: 'Vangoq',
+    icon: '/clients/vangoq-16.svg',
+    category: 'Generative AI · Creative Tools',
+    brandColor: '#4141FF',
+    invertOnHover: true,
+    summary: 'Led UX across the Explore feed and four AI creative studios covering Image Generation, Remaster, Sketch, and Editor.',
+  },
+  {
+    name: 'Vowl',
+    icon: '/clients/vowl-16.svg',
+    category: 'EdTech · Gamified Learning',
+    brandColor: '#20C997',
+    invertOnHover: true,
+    summary: 'Designed a gamified EdTech platform for high school students to complete class-based subjects and courses, unlock quizzes, and challenge peers online.',
+  },
+  {
+    name: 'MarketingMonster',
+    icon: '/clients/mm-16.svg',
+    category: 'SEO Tools · Subscriptions · SaaS',
+    brandColor: 'linear-gradient(135deg, #5423E8 0%, #865BFF 100%)',
+    invertOnHover: true,
+    url: 'https://marketingmonster.io',
+    summary: 'Designed an all-in-one SEO tools and subscription-based platform, crafting tool discovery flows, membership tiers, and user dashboards.',
+  },
+  {
+    name: 'Kloow',
+    icon: '/clients/kloow-16.svg',
+    category: 'SEO Tools · SaaS',
+    brandColor: '#3A71E1',
+    invertOnHover: true,
+    url: 'https://kloow.com',
+    summary: 'Designed an all-in-one SEO toolkit web app with clean tool navigation, audit views, and streamlined workflows for marketers and site owners.',
+  },
+  {
+    name: 'Kentro',
+    icon: '/clients/kentro-16.svg',
+    category: 'Email Finder · Lead Outreach · B2B SaaS',
+    brandColor: 'linear-gradient(135deg, #5665FC 0%, #4BB5FA 100%)',
+    invertOnHover: true,
+    url: 'https://kentro.com',
+    summary: 'Designed a B2B email finder and lead outreach platform helping teams discover verified company contacts, manage prospect lists, and run targeted outreach.',
+  },
+  {
+    name: 'Movix',
+    icon: '/clients/movix-16.svg',
+    category: 'Media · Streaming · Product',
+    brandColor: '#FF8B07',
+    invertOnHover: true,
+    summary: 'Crafted media discovery, playback layouts, and clean entertainment browsing interactions.',
+  },
 ];
 
-// Hover Pop-up Container inspired by the user's reference design
-function ClientHoverItem({ client }) {
-  const linkRef = useRef(null);
-  const [placement, setPlacement] = useState('top');
-  const [isHovered, setIsHovered] = useState(false);
-
-  const updatePlacement = () => {
-    if (linkRef.current) {
-      const rect = linkRef.current.getBoundingClientRect();
-      // If client link is within 145px of the viewport top, pop to bottom to avoid clipping
-      if (rect.top < 145) {
-        setPlacement('bottom');
-      } else {
-        setPlacement('top');
-      }
-    }
-  };
-
-  useEffect(() => {
-    if (!isHovered) return;
-    const handleScroll = () => updatePlacement();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    const aboutEl = document.getElementById('about-page');
-    if (aboutEl) aboutEl.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (aboutEl) aboutEl.removeEventListener('scroll', handleScroll);
-    };
-  }, [isHovered]);
-
-  if (client.url) {
-    return (
-      <a
-        ref={linkRef}
-        href={client.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        onMouseEnter={() => {
-          setIsHovered(true);
-          updatePlacement();
-        }}
-        onMouseLeave={() => setIsHovered(false)}
-        className="group relative inline-flex items-center gap-1 align-baseline mr-2.5 transition-all duration-200 cursor-pointer"
-        data-cursor="link"
+function ContributionRow({ item, isOpen, isHovered, onHover, onToggle, buttonRef }) {
+  return (
+    <li className="relative border-t border-black/10 list-none">
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={onToggle}
+        onMouseEnter={onHover}
+        onFocus={onHover}
+        aria-expanded={isOpen}
+        className={`group/row relative z-10 w-full flex items-start justify-between gap-4 py-3.5 text-left cursor-pointer bg-transparent border-0 transition-colors duration-150 ${
+          isHovered ? 'selected-work-row-hovered' : ''
+        }`}
+        style={{ fontFamily: "'Inter', sans-serif" }}
       >
-        <img
-          src={client.icon}
-          alt={client.name}
-          width="14"
-          height="14"
-          className="w-[14px] h-[14px] shrink-0 object-contain inline-block -translate-y-[1px]"
-        />
-        <strong className="font-semibold text-black">{client.name}</strong>
-
-        {/* Hover Pop-up Container: Apple Liquid Motion & Dynamic Top/Bottom Placement */}
         <div
-          className={`absolute left-1/2 z-50 flex flex-col items-center select-none ${placement === 'bottom'
-            ? 'top-full mt-3 apple-liquid-popup-bottom'
-            : 'bottom-full mb-3 apple-liquid-popup-top'
-            }`}
+          className={`flex items-start gap-3 min-w-0 flex-1 transition-transform duration-300 ease-[cubic-bezier(0.3,1.6,0.5,1)] ${
+            isHovered ? 'translate-x-[4px]' : 'translate-x-0'
+          }`}
         >
-          <div className="frosted-glass-container w-[195px] sm:w-[210px] rounded-[14px] corner-apple px-4 py-3.5 flex flex-col items-center text-center">
-            {/* Logo Icon */}
-            <div className="w-8 h-8 flex items-center justify-center mb-1.5">
-              <img
-                src={client.iconUrl || client.icon}
-                alt={client.name}
-                width="32"
-                height="32"
-                className="w-7 h-7 sm:w-8 sm:h-8 object-contain pointer-events-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]"
-                loading="eager"
-              />
-            </div>
+          <span className="flex h-[22px] w-[18px] shrink-0 items-center justify-center">
+            <img
+              src={item.icon}
+              alt={item.name}
+              width="18"
+              height="18"
+              className={`w-[18px] h-[18px] object-contain transition-all duration-200 ${
+                item.invertOnHover ? 'selected-work-invert' : ''
+              } ${
+                isHovered || isOpen
+                  ? 'grayscale-0 opacity-100'
+                  : 'grayscale opacity-65'
+              }`}
+              loading="lazy"
+            />
+          </span>
 
-            {/* Client Name */}
-            <span
-              className="text-white font-semibold text-[15px] leading-tight tracking-tight whitespace-nowrap"
+          <span className="text-[14.5px] sm:text-[15px] leading-[1.45] font-normal text-left min-w-0">
+            <span className={`transition-colors duration-150 ${isHovered ? '!text-white' : 'text-black'}`}>
+              {item.name}
+            </span>
+            <span className={`transition-colors duration-150 ${isHovered ? '!text-white/80' : 'text-[#9CA3AF]'}`}>
+              {' '}· {item.category}
+            </span>
+          </span>
+        </div>
+
+        <span
+          className={`flex h-[22px] w-4 shrink-0 items-center justify-center transition-all duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] ${
+            isHovered
+              ? `!text-white ${isOpen ? 'rotate-45' : 'rotate-0'}`
+              : isOpen
+                ? 'text-black rotate-45'
+                : 'text-[#9CA3AF] rotate-0'
+          }`}
+          aria-hidden="true"
+        >
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M8 3v10M3 8h10"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          </svg>
+        </span>
+      </button>
+
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] ${
+          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="pl-[30px] pr-6 pb-4 pt-0.5 flex flex-col items-start gap-2.5 text-left">
+            <p
+              className="text-[13.5px] sm:text-[14px] leading-[1.55] text-[#4B5563] font-normal text-pretty m-0"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
-              {client.name}
-            </span>
-
-            {/* Services / Category Subtitle */}
-            <span
-              className="text-[#9CA3AF] font-normal text-[12px] leading-tight mt-1 whitespace-nowrap tracking-normal"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
-              {client.category}
-            </span>
+              {item.summary}
+            </p>
+            {item.url && (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="link"
+                className="group/link inline-flex items-center gap-1 text-[13.5px] font-medium text-black hover:text-[#0012ff] transition-colors cursor-pointer"
+                style={{ fontFamily: "'Inter', sans-serif" }}
+              >
+                <span>Visit website</span>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="transition-transform duration-300 ease-[cubic-bezier(0.2,0.9,0.3,1)] group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                >
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            )}
           </div>
         </div>
-      </a>
-    );
-  }
-
-  // Clients without a linked website: No pop-up container while hovering
-  return (
-    <span className="inline-flex items-center gap-1 align-baseline mr-2.5 cursor-default select-none">
-      <img
-        src={client.icon}
-        alt={client.name}
-        width="14"
-        height="14"
-        className="w-[14px] h-[14px] shrink-0 object-contain inline-block -translate-y-[1px]"
-      />
-      <strong className="font-semibold text-black">{client.name}</strong>
-    </span>
+      </div>
+    </li>
   );
 }
 
@@ -163,23 +240,62 @@ const ABOUT_PROCESS_STEPS = [
 ];
 
 const ABOUT_STACK_TOOLS = [
-  { name: 'Figma', icon: '/stack/figma.svg' },
-  { name: 'Framer', icon: '/stack/framer.svg' },
-  { name: 'Adobe After Effects', icon: '/stack/after-effects.svg' },
-  { name: 'Google Gemini', icon: '/stack/gemini.svg' },
-  { name: 'Claude', icon: '/stack/claude.svg' },
-  { name: 'Cursor', icon: '/stack/cursor.svg' },
-  { name: 'Vite', icon: '/stack/vite.svg' },
-  { name: 'React', icon: '/stack/react.svg' },
-  { name: 'ChatGPT', icon: '/stack/chatgpt.svg' },
-  { name: 'Adobe Illustrator', icon: '/stack/illustrator.svg' },
+  { name: 'Figma', icon: '/stack/figma.svg', brandColor: '#1E1E1E', invertOnHover: false },
+  { name: 'Framer', icon: '/stack/framer.svg', brandColor: '#0055FF', invertOnHover: true },
+  { name: 'Adobe After Effects', icon: '/stack/after-effects.svg', brandColor: '#00005B', invertOnHover: false },
+  { name: 'Google Gemini', icon: '/stack/gemini.svg', brandColor: 'linear-gradient(135deg, #1C7DFF 0%, #4E7CFF 55%, #9B72CB 100%)', invertOnHover: true },
+  { name: 'Google Antigravity', icon: '/stack/antigravity.svg', brandColor: 'linear-gradient(135deg, #3186FF 0%, #00B95C 40%, #F5B800 72%, #FC413D 100%)', invertOnHover: true },
+  { name: 'Claude', icon: '/stack/claude.svg', brandColor: '#D97757', invertOnHover: true },
+  { name: 'Cursor', icon: '/stack/cursor.svg', brandColor: '#000000', invertOnHover: true },
+  { name: 'Vite', icon: '/stack/vite.svg', brandColor: 'linear-gradient(135deg, #41D1FF 0%, #BD34FE 100%)', invertOnHover: true },
+  { name: 'React', icon: '/stack/react.svg', brandColor: '#087EA4', invertOnHover: true },
+  { name: 'ChatGPT', icon: '/stack/chatgpt.svg', brandColor: '#10A37F', invertOnHover: true },
+  { name: 'Adobe Illustrator', icon: '/stack/illustrator.svg', brandColor: '#330000', invertOnHover: false },
 ];
 
 export default function AboutPage({ isOpen, onClose, onOpenPage }) {
   const containerRef = useRef(null);
   const logoTargetRef = useRef(null);
   const heroWordsRef = useRef(null);
-  const [heroWordsWidth, setHeroWordsWidth] = useState(501);
+  const [openContribution, setOpenContribution] = useState(null);
+  const [hoveredContribution, setHoveredContribution] = useState(null);
+  const [hlState, setHlState] = useState({ top: 0, height: 0, color: '#0276E8', visible: false });
+  const contributionsListRef = useRef(null);
+  const contributionBtnRefs = useRef({});
+  const [heroWordsWidth, setHeroWordsWidth] = useState(551);
+
+  const handleContributionHover = (item) => {
+    setHoveredContribution(item.name);
+    const listEl = contributionsListRef.current;
+    const btnEl = contributionBtnRefs.current[item.name];
+    if (listEl && btnEl) {
+      const listRect = listEl.getBoundingClientRect();
+      const btnRect = btnEl.getBoundingClientRect();
+      setHlState({
+        top: btnRect.top - listRect.top + 3,
+        height: Math.max(btnRect.height - 6, 32),
+        color: item.brandColor,
+        visible: true,
+      });
+    }
+  };
+
+  const handleContributionLeave = () => {
+    setHoveredContribution(null);
+    setHlState((prev) => ({ ...prev, visible: false }));
+  };
+
+  useEffect(() => {
+    if (!hoveredContribution) return;
+    const item = SELECTED_CONTRIBUTIONS.find((c) => c.name === hoveredContribution);
+    if (!item) return;
+    const id = requestAnimationFrame(() => handleContributionHover(item));
+    const t = setTimeout(() => handleContributionHover(item), 310);
+    return () => {
+      cancelAnimationFrame(id);
+      clearTimeout(t);
+    };
+  }, [openContribution]);
   const [isRendered, setIsRendered] = useState(isOpen);
   const isRenderedRef = useRef(isOpen);
 
@@ -273,50 +389,27 @@ export default function AboutPage({ isOpen, onClose, onOpenPage }) {
       }
 
       gsap.killTweensOf(el);
-      // Fluid Physics-Based Spring Screen In
+      // Lightweight GPU-composited screen entrance (no full-page scale rasterization)
       gsap.fromTo(
         el,
-        { y: 36, scale: 0.965, opacity: 0 },
+        { y: 18, opacity: 0 },
         {
           y: 0,
-          scale: 1,
           opacity: 1,
-          duration: 0.76,
-          ease: FLUID_SPRING_IN,
-          transformOrigin: 'center 35%',
+          duration: 0.42,
+          ease: 'power3.out',
           onComplete: () => {
             gsap.set(el, { clearProps: 'transform' });
           }
         }
       );
-
-      const childElements = el.querySelectorAll('.max-w-\\[90rem\\] > *');
-      if (childElements.length > 0) {
-        gsap.killTweensOf(childElements);
-        gsap.fromTo(
-          childElements,
-          { y: 30, opacity: 0, scale: 0.985 },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.72,
-            delay: 0.14,
-            stagger: 0.045,
-            ease: FLUID_SPRING_CONTENT,
-          }
-        );
-      }
     } else if (isRenderedRef.current) {
       gsap.killTweensOf(el);
-      // Fluid Physics-Based Spring Screen Out
       gsap.to(el, {
-        y: 24,
-        scale: 0.965,
+        y: 14,
         opacity: 0,
-        duration: 0.42,
-        ease: FLUID_SPRING_OUT,
-        transformOrigin: 'center 35%',
+        duration: 0.24,
+        ease: 'power2.in',
         onComplete: () => {
           isRenderedRef.current = false;
           setIsRendered(false);
@@ -335,11 +428,11 @@ export default function AboutPage({ isOpen, onClose, onOpenPage }) {
       className="fixed inset-0 w-full h-full bg-[#FFFFFF] z-50 overflow-y-auto flex flex-col justify-start text-charcoal font-sans"
     >
       {/* Main Container */}
-      <div className="max-w-[90rem] w-full mx-auto flex flex-col gap-16 md:gap-24 px-5 sm:px-6 md:px-[40px] pt-28 sm:pt-32 md:pt-36 lg:pt-40 pb-24 sm:pb-32">
+      <div className="max-w-[90rem] w-full mx-auto flex flex-col gap-10 md:gap-14 px-5 sm:px-6 md:px-[40px] pt-28 sm:pt-32 md:pt-36 lg:pt-40 pb-24 sm:pb-32">
 
         {/* CENTERED COLUMN: Hero and Content Column */}
         <div className="flex flex-col items-center justify-center w-full mx-auto">
-          <div className="w-full max-w-[567px] text-left mx-auto">
+          <div className="w-full max-w-[624px] text-left mx-auto">
 
             {/* HERO & CONTENT ROW: Avatar on left, words + experience + further info in right column */}
             <div
@@ -365,148 +458,215 @@ export default function AboutPage({ isOpen, onClose, onOpenPage }) {
               {/* Text & Content Column: starts from where the words start, ends where words end */}
               <div
                 id="about-hero-text-cta"
-                className="flex flex-col items-start gap-10 md:gap-14 text-left w-full max-w-[501px] flex-1 min-w-0"
+                className="flex flex-col items-start gap-10 md:gap-14 text-left w-full max-w-[551px] flex-1 min-w-0"
               >
-                {/* Hero Bio & Collaborations */}
-                <div id="about-hero-bio" className="flex flex-col items-start gap-3.5 sm:gap-4 w-full text-left">
-                  <div className="flex flex-col items-start gap-3 w-full">
-                    <div className="flex flex-col items-start gap-0 w-full">
-                      <p
-                        className="text-[16px] text-black font-bold leading-[1.65] tracking-normal text-pretty text-left"
-                        style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
-                      >
-                        About me..
-                      </p>
+                {/* Hero Bio & Collaborations (matching Home Hero style) */}
+                <div id="about-hero-bio" className="flex flex-col items-start gap-[18px] w-full text-left">
+                  <div className="flex flex-col items-start gap-[14px] w-full">
+                    <h1
+                      className="flex flex-col items-start gap-2 w-full text-left m-0 font-normal"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      <span className="text-[15px] text-[#4B5563] font-medium leading-[1.5] tracking-[-0.01em]">
+                        About me.
+                      </span>
 
+                      <span className="text-[24px] sm:text-[28px] font-normal leading-[1.22] tracking-[-0.028em] text-left">
+                        <span className="text-black">From motion graphics in 2017,</span>{' '}
+                        <span className="text-[#8E8E93]">
+                          to crafting user-centered digital products since 2021.
+                        </span>
+                      </span>
+                    </h1>
+
+                    <div className="flex flex-col items-start gap-3 w-full">
                       <p
                         ref={heroWordsRef}
-                        className="text-[16px] text-[#4B5563] font-normal leading-[1.65] tracking-normal text-pretty text-left w-full"
-                        style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
+                        className="text-[15px] text-[#4B5563] font-normal leading-[1.6] tracking-normal text-pretty text-left w-full"
+                        style={{ fontFamily: "'Inter', sans-serif" }}
                       >
                         My tech journey began in 2017 when I started learning motion graphics, building a strong foundation in timing, visual storytelling, and how digital products should feel in motion. In 2021, I transitioned fully into UX Design, landing my first client gigs and turning that eye for interaction and rhythm into user-centered product solutions.
                       </p>
-                    </div>
 
-                    <p
-                      className="text-[16px] text-[#4B5563] font-normal leading-[1.65] tracking-normal text-pretty text-left w-full"
-                      style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
-                    >
-                      Since then, the journey has been one of steady growth from early freelance projects to leading design across startups and product teams. Today, I bridge the gap between design systems, user experience, and frontend execution, transforming complex challenges across fintech architectures, AI platforms, and developer tools into intuitive, scalable interfaces built with pixel-level detail, functional motion, and clean code integration.
-                    </p>
+                      <p
+                        className="text-[15px] text-[#4B5563] font-normal leading-[1.6] tracking-normal text-pretty text-left w-full"
+                        style={{ fontFamily: "'Inter', sans-serif" }}
+                      >
+                        Since then, the journey has been one of steady growth from early freelance projects to leading design across startups and product teams. Today, I bridge the gap between design systems, user experience, and frontend execution, transforming complex challenges across fintech architectures, AI platforms, and developer tools into intuitive, scalable interfaces built with pixel-level detail, functional motion, and clean code integration.
+                      </p>
+                    </div>
                   </div>
 
+                  {/* Selected Works & Collaborations — adenekan.me Selected contributions accordion style */}
                   <div
-                    className="text-[16px] text-[#4B5563] font-normal leading-[1.65] tracking-normal text-left w-full max-w-[501px]"
+                    className="w-full max-w-[551px] flex flex-col text-left pt-4"
                     style={{
                       fontFamily: "'Inter', sans-serif",
-                      fontSize: '16px',
-                      maxWidth: `${heroWordsWidth}px`
+                      maxWidth: `${heroWordsWidth}px`,
                     }}
                   >
-                    <span className="font-medium text-[#4B5563]">Selected works & collaborations:</span>{' '}
-                    {ABOUT_CLIENT_LINES[0].map((client) => (
-                      <ClientHoverItem key={client.name} client={client} />
-                    ))}
-                    <br />
-                    {ABOUT_CLIENT_LINES[1].map((client) => (
-                      <ClientHoverItem key={client.name} client={client} />
-                    ))}
-                    <br />
-                    {ABOUT_CLIENT_LINES[2].map((client) => (
-                      <ClientHoverItem key={client.name} client={client} />
-                    ))}
-                    <br />
-                    {ABOUT_CLIENT_LINES[3].map((client) => (
-                      <ClientHoverItem key={client.name} client={client} />
-                    ))}
+                    <div className="flex flex-col gap-1 pb-5">
+                      <h3
+                        className="text-[18px] font-medium text-charcoal tracking-tight m-0"
+                        style={{ fontFamily: "'Inter', sans-serif", fontSize: '18px', fontWeight: 500 }}
+                      >
+                        Selected works &amp; collaborations
+                      </h3>
+                      <p className="text-[14px] font-normal leading-[1.5] text-[#4B5563] m-0">
+                        Teams I’ve built with, and products we shipped.
+                      </p>
+                    </div>
+
+                    <ul
+                      ref={contributionsListRef}
+                      onMouseLeave={handleContributionLeave}
+                      className="relative w-full border-b border-black/10 m-0 p-0"
+                    >
+                      {/* Shared floating aarontran.net-style sticker highlight pill */}
+                      <div
+                        aria-hidden="true"
+                        className="selected-work-hl"
+                        style={{
+                          transform: `translate3d(0, ${hlState.top}px, 0) scale(${hlState.visible ? 1 : 0.96})`,
+                          height: `${hlState.height}px`,
+                          background: hlState.color,
+                          opacity: hlState.visible ? 1 : 0,
+                        }}
+                      />
+                      {SELECTED_CONTRIBUTIONS.map((item) => (
+                        <ContributionRow
+                          key={item.name}
+                          item={item}
+                          isOpen={openContribution === item.name}
+                          isHovered={hoveredContribution === item.name}
+                          onHover={() => handleContributionHover(item)}
+                          buttonRef={(el) => {
+                            contributionBtnRefs.current[item.name] = el;
+                          }}
+                          onToggle={() =>
+                            setOpenContribution((prev) => (prev === item.name ? null : item.name))
+                          }
+                        />
+                      ))}
+                    </ul>
                   </div>
                 </div>
 
-                {/* ROW 1: Professional Work - Starts where the words start and ends where the words end */}
+                {/* ROW 1: Professional Work — chisomce.com Work Experience editorial style */}
                 <div
                   id="about-work-section"
-                  className="w-full max-w-[501px] flex flex-col gap-6 text-left"
-                  style={{ maxWidth: `${heroWordsWidth}px` }}
+                  className="w-full max-w-[551px] flex flex-col gap-3 text-left"
+                  style={{ maxWidth: `${heroWordsWidth}px`, fontFamily: "'Inter', sans-serif" }}
                 >
-                  <h3
-                    className="text-[16px] font-semibold text-charcoal tracking-tight"
-                    style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px', fontWeight: 600 }}
-                  >
-                    Professional Work
-                  </h3>
+                  <div className="flex items-baseline justify-between gap-4 pb-1">
+                    <h3
+                      className="text-[18px] font-medium text-charcoal tracking-tight m-0"
+                      style={{ fontFamily: "'Inter', sans-serif", fontSize: '18px', fontWeight: 500 }}
+                    >
+                      Professional Work
+                    </h3>
 
-                  <div
-                    className="flex flex-col gap-5 w-full"
-                    style={{ fontFamily: "'Inter', sans-serif" }}
-                  >
-                    {[
-                      { company: 'Ascension Africa', role: 'Lead UI/UX Designer & Creative Designer', years: 'Feb 2025 – Present' },
-                      { company: 'Academun', role: 'Contract Product Designer', years: 'Sep 2025 – Mar 2026' },
-                      { company: 'Artbok', role: 'Product Designer', years: 'Apr 2024 – Nov 2024' }
-                    ].map((exp, idx) => (
-                      <div
-                        key={idx}
-                        className={`flex justify-between items-start gap-4 w-full ${idx > 0 ? 'pt-5 border-t border-black/10' : ''}`}
-                      >
-                        <div className="flex flex-col gap-1 text-left">
-                          <span
-                            className="font-medium text-[16px] text-charcoal leading-tight"
-                            style={{ fontSize: '16px', fontWeight: 500 }}
-                          >
-                            {exp.company}
-                          </span>
-                          <span className="text-[14px] text-[#94A3B8] font-normal">{exp.role}</span>
-                        </div>
-                        <span className="text-[13px] md:text-[14px] text-[#64748B] font-medium shrink-0 text-right">{exp.years}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="pt-2 flex items-center justify-start overflow-visible">
                     <a
                       href="https://drive.google.com/file/d/10XZrOJKcG-Gi6Yf-UPrUlQP_U7_MIOXa/view?usp=sharing"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative h-[40px] px-[16px] rounded-full inline-flex items-center justify-center bg-[#0012ff] text-white font-semibold text-[13px] shadow-[0_2px_10px_rgba(0,18,255,0.25),0_1px_3px_rgba(0,0,0,0.08)] whitespace-nowrap leading-none select-none overflow-hidden transition-all duration-200 cursor-pointer active:scale-[0.98]"
-                      style={{ fontFamily: "'Inter', sans-serif" }}
                       data-cursor="link"
+                      className="text-[14px] sm:text-[15px] font-normal text-black underline decoration-black/20 hover:decoration-current underline-offset-[5px] decoration-[1.5px] transition-[text-decoration-color] duration-200 cursor-pointer shrink-0"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
                     >
-                      <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-black/[0.1] pointer-events-none" />
-                      <span className="relative z-10">Read CV</span>
+                      Resume
                     </a>
                   </div>
+
+                  <ul className="flex flex-col w-full border-b border-black/10 m-0 p-0 list-none">
+                    {[
+                      {
+                        company: 'Ascension Africa',
+                        role: 'Lead UI/UX & Creative Designer',
+                        years: 'Present',
+                        desc: 'I lead product and creative design across client ventures and internal products, shaping intuitive interfaces and visual systems.',
+                      },
+                      {
+                        company: 'Academun',
+                        role: 'Product Designer · Contract',
+                        years: 'Mar 2026',
+                        desc: 'I designed the responsive learning platform, course discovery experience, and classroom flows across web and mobile.',
+                      },
+                      {
+                        company: 'Artbok',
+                        role: 'Product Designer',
+                        years: 'Nov 2024',
+                        desc: 'I designed end-to-end product experiences, core user flows, and scalable interface components for web and mobile.',
+                      },
+                    ].map((exp, idx) => (
+                      <li
+                        key={idx}
+                        className="border-t border-black/10 flex flex-col gap-1.5 py-3.5 text-left"
+                      >
+                        <div className="flex items-baseline justify-between gap-4">
+                          <div className="flex flex-col gap-0.5 min-w-0">
+                            <span
+                              className="text-[14.5px] sm:text-[15px] leading-[1.45] font-normal tracking-normal text-black text-left"
+                              style={{ fontFamily: "'Inter', sans-serif" }}
+                            >
+                              {exp.company}
+                            </span>
+                            <span
+                              className="text-[13.5px] sm:text-[14px] leading-[1.4] font-normal tracking-normal text-[#9CA3AF] text-left"
+                              style={{ fontFamily: "'Inter', sans-serif" }}
+                            >
+                              {exp.role}
+                            </span>
+                          </div>
+                          <span className="text-[13px] sm:text-[13.5px] font-normal text-[#9CA3AF] leading-[1.45] text-right whitespace-nowrap shrink-0">
+                            {exp.years}
+                          </span>
+                        </div>
+                        <p className="max-w-[34em] text-[13.5px] sm:text-[14px] font-normal text-[#4B5563] leading-[1.55] text-pretty m-0 pt-0.5">
+                          {exp.desc}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 {/* ROW 2: Stack - Directly below Professional Work */}
                 <div
                   id="about-stack-section"
-                  className="w-full max-w-[501px] flex flex-col gap-6 text-left"
+                  className="w-full max-w-[551px] flex flex-col gap-6 text-left"
                   style={{ maxWidth: `${heroWordsWidth}px` }}
                 >
                   <div className="flex flex-col items-start justify-start text-left gap-1 w-full">
                     <h3
-                      className="text-[16px] font-semibold text-charcoal tracking-tight"
-                      style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px', fontWeight: 600 }}
+                      className="text-[18px] font-medium text-charcoal tracking-tight"
+                      style={{ fontFamily: "'Inter', sans-serif", fontSize: '18px', fontWeight: 500 }}
                     >
                       Stack
                     </h3>
                     <p
-                      className="text-[16px] text-[#4B5563] font-normal leading-[1.65] tracking-normal text-pretty text-left"
-                      style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
+                      className="text-[14px] font-normal leading-[1.5] text-[#4B5563] text-pretty text-left m-0"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       Software tools, development frameworks, and AI workflows I leverage daily to design, prototype, and engineer digital products.
                     </p>
                   </div>
 
                   {/* Software tools: just their logos */}
-                  <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-3.5 pt-2">
                     {ABOUT_STACK_TOOLS.map((tool) => (
                       <div
                         key={tool.name}
-                        title={tool.name}
-                        className="group relative w-[38px] h-[38px] sm:w-[40px] sm:h-[40px] rounded-[14px] corner-apple bg-[#F5F5F7] hover:bg-[#EFEFF2] border border-black/[0.04] flex items-center justify-center p-2 transition-all duration-200 hover:scale-105 select-none cursor-default"
+                        aria-label={tool.name}
+                        style={{ '--stack-brand': tool.brandColor }}
+                        className={`group sticker-icon-btn stack-tool-btn ${tool.invertOnHover ? 'stack-invert-on-hover' : ''} !w-[38px] !h-[38px] sm:!w-[40px] sm:!h-[40px] !p-2 cursor-default`}
                         data-cursor="view"
                       >
+                        <span
+                          className="social-tooltip pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
+                          style={{ fontFamily: "'Inter', sans-serif" }}
+                        >
+                          {tool.name}
+                        </span>
                         <img
                           src={tool.icon}
                           alt={tool.name}
@@ -514,56 +674,55 @@ export default function AboutPage({ isOpen, onClose, onOpenPage }) {
                           height="22"
                           loading="lazy"
                           decoding="async"
-                          className="w-[20px] h-[20px] sm:w-[22px] sm:h-[22px] object-contain transition-transform duration-200 group-hover:scale-110 pointer-events-none"
+                          className="w-[20px] h-[20px] sm:w-[22px] sm:h-[22px] object-contain transition-[transform,filter] duration-200 group-hover:scale-110 pointer-events-none"
                         />
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* ROW 3: My Design Process - Directly below Stack */}
+                {/* ROW 3: My Design Process — 2x2 button-style sticker cards aligned to hero text column */}
                 <div
                   id="about-process-section"
-                  className="w-full max-w-[501px] flex flex-col gap-6 text-left"
+                  className="w-full max-w-[551px] flex flex-col gap-6 text-left"
                   style={{ maxWidth: `${heroWordsWidth}px` }}
                 >
                   <div className="flex flex-col items-start justify-start text-left gap-1 w-full">
                     <h3
-                      className="text-[16px] font-semibold text-charcoal tracking-tight"
-                      style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px', fontWeight: 600 }}
+                      className="text-[18px] font-medium text-charcoal tracking-tight"
+                      style={{ fontFamily: "'Inter', sans-serif", fontSize: '18px', fontWeight: 500 }}
                     >
                       My design process
                     </h3>
                     <p
-                      className="text-[16px] text-[#4B5563] font-normal leading-[1.65] tracking-normal text-pretty text-left"
-                      style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
+                      className="text-[14px] font-normal leading-[1.5] text-[#4B5563] text-pretty text-left m-0"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       From initial discovery and product strategy to high-fidelity prototyping and front-end execution.
                     </p>
                   </div>
 
-                  {/* Grid Bento Layout — Uniform 80% Frosted Light Glass, 10px Rounded Corners, 6px Gap */}
-                  <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-[6px] text-left" style={{ gap: '6px' }}>
+                  <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch text-left">
                     {ABOUT_PROCESS_STEPS.map((step) => (
                       <div
                         key={step.step}
-                        className="process-card group flex flex-col justify-between bg-[#F5F5F7] rounded-[14px] corner-apple p-5 sm:p-6 transition-all duration-300 hover:bg-[#EFEFF2] text-left"
+                        className="process-sticker-card group flex flex-col justify-between p-5 text-left select-none"
                       >
-                        <div className="flex flex-col gap-1.5 sm:gap-2">
+                        <div className="flex flex-col gap-2">
                           <span
-                            className="text-[13px] text-[#94A3B8] font-medium tracking-normal text-left"
+                            className="text-[12.5px] text-[#6B7280] font-medium tabular-nums tracking-normal text-left"
                             style={{ fontFamily: "'Inter', sans-serif" }}
                           >
                             {step.step}
                           </span>
-                          <h4
-                            className="text-[16px] text-black font-bold leading-[1.65] tracking-normal text-left transition-colors duration-300 group-hover:text-[#0012ff]"
-                            style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
+                          <span
+                            className="text-[15.5px] text-black font-normal leading-[1.4] tracking-normal text-left transition-colors duration-200 group-hover:text-[#0a6cff]"
+                            style={{ fontFamily: "'Inter', sans-serif", fontSize: '15.5px', fontWeight: 400 }}
                           >
                             {step.title}
-                          </h4>
+                          </span>
                           <p
-                            className="text-[15px] sm:text-[16px] text-[#4B5563] font-normal leading-[1.65] tracking-normal text-pretty text-left"
+                            className="text-[13.5px] text-[#4B5563] font-normal leading-[1.55] tracking-normal text-pretty text-left m-0 pt-0.5"
                             style={{ fontFamily: "'Inter', sans-serif" }}
                           >
                             {step.description}
@@ -574,30 +733,30 @@ export default function AboutPage({ isOpen, onClose, onOpenPage }) {
                   </div>
                 </div>
 
-                {/* ROW 4: Further Information - Starts where the words start and ends where the words end */}
+                {/* ROW 4: Further Information — Aligned to hero text column */}
                 <div
                   id="about-info-section"
-                  className="w-full max-w-[501px] flex flex-col gap-6 text-left"
+                  className="w-full max-w-[551px] flex flex-col gap-6 text-left"
                   style={{ maxWidth: `${heroWordsWidth}px` }}
                 >
                   <h3
-                    className="text-[16px] font-semibold text-charcoal tracking-tight"
-                    style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px', fontWeight: 600 }}
+                    className="text-[18px] font-medium text-charcoal tracking-tight"
+                    style={{ fontFamily: "'Inter', sans-serif", fontSize: '18px', fontWeight: 500 }}
                   >
                     Further Information
                   </h3>
 
                   <div
-                    className="flex flex-col gap-6 text-[16px] text-[#374151] font-normal leading-[1.65] w-full"
-                    style={{ fontFamily: "'Inter', sans-serif", fontSize: '16px' }}
+                    className="flex flex-col gap-4 text-[15px] text-[#4B5563] font-normal leading-[1.6] tracking-normal text-pretty text-left w-full"
+                    style={{ fontFamily: "'Inter', sans-serif" }}
                   >
                     <p>
-                      Moses’s work is driven by curiosity, precision, and a constant openness to exploring new perspectives. Operating as a multidisciplinary <strong className="font-semibold text-black">Product Designer</strong>, <strong className="font-semibold text-black">UX Designer</strong>, and <strong className="font-semibold text-black">Product Engineer</strong>, he builds cohesive digital experiences across <strong className="font-semibold text-black">Mobile &amp; Web</strong>.
+                      Moses’s work is driven by curiosity, precision, and a constant openness to exploring new perspectives. Operating as a multidisciplinary <span className="font-medium text-black">Product Designer</span>, <span className="font-medium text-black">UX Designer</span>, and <span className="font-medium text-black">Product Engineer</span>, he builds cohesive digital experiences across <span className="font-medium text-black">Mobile &amp; Web</span>.
                     </p>
                     <p>
-                      With deep expertise across complex <strong className="font-semibold text-black">SaaS</strong> ecosystems and scalable <strong className="font-semibold text-black">Design Systems</strong>, he unifies strategic product thinking with hands-on technical execution—engineering tactile interfaces with pixel-level precision.
+                      With deep expertise across complex <span className="font-medium text-black">SaaS</span> ecosystems and scalable <span className="font-medium text-black">Design Systems</span>, he unifies strategic product thinking with hands-on technical execution, engineering tactile interfaces with pixel-level precision.
                     </p>
-                    <p className="pt-1 text-[16px] md:text-[17px] font-semibold text-charcoal">
+                    <p className="pt-1 text-[15px] font-medium text-black">
                       Expect the unexpected.
                     </p>
                   </div>

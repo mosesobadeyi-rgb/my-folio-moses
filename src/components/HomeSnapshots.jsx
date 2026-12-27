@@ -18,9 +18,10 @@ function useIntroReady() {
   return ready;
 }
 
-function InteractiveFrame({ src, title, onOpenPreview, isCardHovered, onFrameHoverChange }) {
+function InteractiveFrame({ src, title, onOpenPreview, isCardHovered, onFrameHoverChange, isOccluded }) {
   const containerRef = useRef(null);
   const iframeRef = useRef(null);
+  const isInViewRef = useRef(false);
   const introReady = useIntroReady();
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -32,22 +33,32 @@ function InteractiveFrame({ src, title, onOpenPreview, isCardHovered, onFrameHov
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        isInViewRef.current = entry.isIntersecting;
+        if (entry.isIntersecting && !isOccluded) {
           setShouldLoad(true);
         }
         if (iframeRef.current?.contentWindow) {
           iframeRef.current.contentWindow.postMessage(
-            { type: 'set-active', active: entry.isIntersecting },
+            { type: 'set-active', active: entry.isIntersecting && !isOccluded },
             '*'
           );
         }
       },
-      { rootMargin: '400px 0px', threshold: 0.01 }
+      { rootMargin: '250px 0px', threshold: 0.01 }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [introReady]);
+  }, [introReady, isOccluded]);
+
+  useEffect(() => {
+    if (iframeRef.current?.contentWindow) {
+      iframeRef.current.contentWindow.postMessage(
+        { type: 'set-active', active: isInViewRef.current && !isOccluded },
+        '*'
+      );
+    }
+  }, [isOccluded]);
 
   useEffect(() => {
     if (!onOpenPreview) return;
@@ -122,9 +133,10 @@ function InteractiveFrame({ src, title, onOpenPreview, isCardHovered, onFrameHov
   );
 }
 
-function LazyVideo({ src, poster, objectFit, padding, onRatioDetected }) {
+function LazyVideo({ src, poster, objectFit, padding, onRatioDetected, isOccluded }) {
   const videoRef = useRef(null);
   const isVisibleRef = useRef(false);
+  const dwellTimerRef = useRef(null);
   const introReady = useIntroReady();
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isReady, setIsReady] = useState(false);
@@ -137,25 +149,40 @@ function LazyVideo({ src, poster, objectFit, padding, onRatioDetected }) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisibleRef.current = entry.isIntersecting;
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          el.play().catch(() => {});
+        if (dwellTimerRef.current) {
+          clearTimeout(dwellTimerRef.current);
+          dwellTimerRef.current = null;
+        }
+        if (entry.isIntersecting && !isOccluded) {
+          // Small dwell debounce prevents aborting 6+ video fetches during fast scroll
+          dwellTimerRef.current = setTimeout(() => {
+            if (!isVisibleRef.current) return;
+            setShouldLoad(true);
+            el.play().catch(() => {});
+          }, 110);
         } else {
           el.pause();
         }
       },
-      { rootMargin: '150px 0px', threshold: 0.05 }
+      { rootMargin: '60px 0px', threshold: 0.12 }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
-  }, [introReady]);
+    return () => {
+      if (dwellTimerRef.current) clearTimeout(dwellTimerRef.current);
+      observer.disconnect();
+    };
+  }, [introReady, isOccluded]);
 
   useEffect(() => {
-    if (shouldLoad && isVisibleRef.current && videoRef.current) {
-      videoRef.current.play().catch(() => {});
+    const el = videoRef.current;
+    if (!el) return;
+    if (isOccluded) {
+      el.pause();
+    } else if (shouldLoad && isVisibleRef.current) {
+      el.play().catch(() => {});
     }
-  }, [shouldLoad]);
+  }, [shouldLoad, isOccluded]);
 
   const handleMetadata = (e) => {
     const { videoWidth, videoHeight } = e.target;
@@ -201,7 +228,7 @@ function LazyVideo({ src, poster, objectFit, padding, onRatioDetected }) {
   );
 }
 
-function SnapshotSlideImage({ slides, alt, objectFit, padding, onRatioDetected, activeIdx, onActiveIdxChange, onVisibilityChange }) {
+function SnapshotSlideImage({ slides, alt, objectFit, padding, onRatioDetected, activeIdx, onActiveIdxChange, onVisibilityChange, isOccluded }) {
   const containerRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -227,12 +254,12 @@ function SnapshotSlideImage({ slides, alt, objectFit, padding, onRatioDetected, 
   }, [onVisibilityChange]);
 
   useEffect(() => {
-    if (!isVisible || !slides || slides.length <= 1 || !onActiveIdxChange) return;
+    if (isOccluded || !isVisible || !slides || slides.length <= 1 || !onActiveIdxChange) return;
     const interval = setInterval(() => {
       onActiveIdxChange((prev) => (prev + 1) % slides.length);
     }, 3200);
     return () => clearInterval(interval);
-  }, [isVisible, slides, onActiveIdxChange]);
+  }, [isOccluded, isVisible, slides, onActiveIdxChange]);
 
   const isContain = objectFit === 'contain';
   const fitClass = isContain ? 'object-contain' : 'object-cover';
@@ -333,7 +360,7 @@ const getAspectRatio = (aspect) => {
   return aspect;
 };
 
-function SnapshotCard({ item, onSelect }) {
+function SnapshotCard({ item, onSelect, isOccluded }) {
   const [detectedRatio, setDetectedRatio] = useState(null);
   const [isFrameHovered, setIsFrameHovered] = useState(false);
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
@@ -348,6 +375,7 @@ function SnapshotCard({ item, onSelect }) {
       onClick={() => onSelect && onSelect(item)}
       onMouseLeave={() => setIsFrameHovered(false)}
       className="card-60fps snapshot-card group relative w-full min-w-0 flex flex-col pt-[10px] px-[10px] pb-0 cursor-pointer select-none rounded-[26px] corner-apple"
+      style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 340px' }}
       data-cursor="view"
     >
       {/* Inner Rounded Media Frame Container */}
@@ -365,6 +393,7 @@ function SnapshotCard({ item, onSelect }) {
             onOpenPreview={() => onSelect && onSelect(item)}
             isCardHovered={isFrameHovered}
             onFrameHoverChange={setIsFrameHovered}
+            isOccluded={isOccluded}
           />
         ) : item.slides && item.slides.length > 0 ? (
           <SnapshotSlideImage
@@ -376,6 +405,7 @@ function SnapshotCard({ item, onSelect }) {
             activeIdx={activeSlideIdx}
             onActiveIdxChange={setActiveSlideIdx}
             onVisibilityChange={setIsSlideVisible}
+            isOccluded={isOccluded}
           />
         ) : item.video ? (
           <LazyVideo
@@ -384,6 +414,7 @@ function SnapshotCard({ item, onSelect }) {
             objectFit={item.objectFit}
             padding={item.padding}
             onRatioDetected={setDetectedRatio}
+            isOccluded={isOccluded}
           />
         ) : (
           <AdaptiveImage
@@ -464,7 +495,7 @@ function getColumnCount() {
   return 1;
 }
 
-export default function HomeSnapshots({ onSelectRandomWork, onOpenPage }) {
+export default function HomeSnapshots({ onSelectRandomWork, onOpenPage, isOccluded = false }) {
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
   const [colCount, setColCount] = useState(getColumnCount);
@@ -537,7 +568,13 @@ export default function HomeSnapshots({ onSelectRandomWork, onOpenPage }) {
           {columns.map((colItems, cIdx) => (
             <div key={cIdx} className="w-full flex-1 min-w-0 flex flex-col gap-[8px]">
               {colItems.map(({ item, idx }) => (
-                <SnapshotCard key={item.id} item={item} index={idx} onSelect={onSelectRandomWork} />
+                <SnapshotCard
+                  key={item.id}
+                  item={item}
+                  index={idx}
+                  isOccluded={isOccluded}
+                  onSelect={onSelectRandomWork}
+                />
               ))}
             </div>
           ))}
