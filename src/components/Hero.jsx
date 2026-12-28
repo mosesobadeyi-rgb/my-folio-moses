@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import About from './About';
-import ProfileLampSwitch from './ProfileLampSwitch';
-import heroAvatar from '../assets/hero-avatar-pure.webp';
 
 const CLIENTS_LIST = [
   { name: 'Altruiso', icon: '/clients/altruiso-16.svg', iconUrl: '/clients/altruiso-icon.svg', category: 'Website · Branding · FinTech', url: 'https://altruiso.com' },
@@ -130,7 +128,7 @@ export default function Hero() {
       {/* Hero Banner with pure white background */}
       <div
         id="hero-banner"
-        className="relative flex flex-col justify-center items-center w-full pt-28 sm:pt-32 md:pt-36 lg:pt-40 pb-16 sm:pb-20 bg-[#FFFFFF]"
+        className="relative flex flex-col justify-center items-center w-full pt-36 lg:pt-40 pb-16 sm:pb-20 bg-[#FFFFFF]"
       >
         {/* Content Block */}
         <div ref={contentRef} className="max-w-[90rem] mx-auto flex flex-col items-center justify-center w-full px-5 sm:px-6 md:px-[40px] relative z-10">
@@ -138,30 +136,15 @@ export default function Hero() {
           {/* Centered Container: keeps Avatar and Text tightly paired together in the center of Hero */}
           <div className="flex flex-col items-center justify-center w-full mx-auto">
             <div className="w-full max-w-[624px] text-left mx-auto">
-              {/* About Row with Profile Image tightly beside text */}
+              {/* Left-aligned Hero Content */}
               <div
                 id="about"
-                className="hero-fade flex flex-row items-start justify-start z-10 gap-3.5 sm:gap-4 md:gap-5 text-left w-full"
+                className="hero-fade flex flex-col items-start justify-start z-10 text-left w-full"
               >
-                {/* Hero Profile Image beside the hero text */}
-                <div id="hero-target-avatar" className="shrink-0 pt-1 flex flex-col items-center">
-                  <img
-                    src={heroAvatar}
-                    alt="Moses Obadeyi Portrait"
-                    width="36"
-                    height="36"
-                    loading="eager"
-                    className="w-[36px] h-[36px] rounded-[10px] corner-apple object-cover shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-transform duration-300 hover:scale-105 cursor-pointer"
-                    style={{ width: '36px', height: '36px', borderRadius: '10px' }}
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                  <ProfileLampSwitch />
-                </div>
                 {/* Left-aligned About / Bio Texts + CTA Button (aligned with Work & About hero) */}
                 <div
                   id="hero-text-cta"
-                  className="flex flex-col items-start gap-[18px] text-left w-full max-w-[551px] flex-1 min-w-0"
+                  className="flex flex-col items-start gap-[18px] text-left w-full"
                 >
                   <div className="flex flex-col items-start gap-[14px] w-full text-left">
                     {/* Eyebrow + Two-Tone Display Headline */}
@@ -187,6 +170,7 @@ export default function Hero() {
                       style={{ fontFamily: "'Inter', sans-serif" }}
                     >
                       I’ve worked with teams at{' '}
+                      <span className="block sm:inline my-0.5 sm:my-0">
                       {currentClient.url ? (
                         <a
                           key={currentClient.name}
@@ -199,7 +183,7 @@ export default function Hero() {
                             updateClientPlacement();
                           }}
                           onMouseLeave={() => setIsClientHovered(false)}
-                          className="group relative inline-flex items-center gap-1 align-middle mx-0.5 animate-client-swap cursor-pointer"
+                          className="group relative inline-flex items-center gap-1 align-middle sm:mx-0.5 animate-client-swap cursor-pointer"
                           data-cursor="link"
                         >
                           <img
@@ -245,7 +229,7 @@ export default function Hero() {
                       ) : (
                         <span
                           key={currentClient.name}
-                          className="inline-flex items-center gap-1 align-middle mx-0.5 animate-client-swap cursor-default select-none"
+                          className="inline-flex items-center gap-1 align-middle sm:mx-0.5 animate-client-swap cursor-default select-none"
                         >
                           <img
                             src={currentClient.icon}
@@ -256,7 +240,8 @@ export default function Hero() {
                           />
                           <strong className="font-semibold text-black">{currentClient.name}</strong>
                         </span>
-                      )}{' '}
+                      )}
+                      </span>{' '}
                       to design intuitive digital products and meaningful user experiences.
                     </div>
 

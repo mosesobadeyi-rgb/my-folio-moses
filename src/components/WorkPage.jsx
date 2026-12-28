@@ -1,7 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
-import heroAvatar from '../assets/hero-avatar-pure.webp';
-import ProfileLampSwitch from './ProfileLampSwitch';
 import { projectsData } from '../data/projectsData';
 import { FLUID_SPRING_IN, FLUID_SPRING_OUT, FLUID_SPRING_CONTENT } from '../utils/physics';
 import { openCalcom, CALCOM_URL, CALCOM_LINK } from '../utils/calcom';
@@ -132,36 +130,20 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
       data-lenis-prevent
       className="fixed inset-0 w-full h-full bg-[#FFFFFF] z-50 overflow-y-auto flex flex-col justify-start text-charcoal font-sans"
     >
-      <div className="w-full flex flex-col gap-12 md:gap-16 pt-28 sm:pt-32 md:pt-36 lg:pt-40 pb-24 sm:pb-32">
+      <div className="w-full flex flex-col gap-12 md:gap-16 pt-36 lg:pt-40 pb-24 sm:pb-32">
 
         {/* HERO SECTION: Home Page Screen Hero */}
         <div className="flex flex-col items-center justify-center w-full mx-auto px-5 sm:px-6 md:px-[40px] pt-0 pb-6 md:pb-10">
           <div className="w-full max-w-[624px] text-left mx-auto">
-            {/* About Row with Profile Image tightly beside text */}
+            {/* Left-aligned Work Hero Content */}
             <div
               id="work-about"
-              className="intro-fade flex flex-row items-start justify-start z-10 gap-3.5 sm:gap-4 md:gap-5 text-left w-full"
+              className="intro-fade flex flex-col items-start justify-start z-10 text-left w-full"
             >
-              {/* Hero Profile Image beside the hero text */}
-              <div id="work-target-avatar" ref={avatarTargetRef} className="shrink-0 pt-1 flex flex-col items-center">
-                <img
-                  src={heroAvatar}
-                  alt="Moses Obadeyi Portrait"
-                  width="36"
-                  height="36"
-                  loading="eager"
-                  className="w-[36px] h-[36px] rounded-[10px] corner-apple object-cover shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-transform duration-300 hover:scale-105 cursor-pointer"
-                  style={{ width: '36px', height: '36px', borderRadius: '10px' }}
-                  fetchPriority="high"
-                  decoding="async"
-                />
-                <ProfileLampSwitch />
-              </div>
-
               {/* Left-aligned Case Studies Texts + CTA Button (matching Home Hero style) */}
               <div
                 id="work-hero-text-cta"
-                className="flex flex-col items-start gap-[18px] text-left w-full max-w-[551px] flex-1 min-w-0"
+                className="flex flex-col items-start gap-[18px] text-left w-full"
               >
               <div className="flex flex-col items-start gap-[14px] w-full text-left">
                 <h1
@@ -270,7 +252,7 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
 
         {/* CASE STUDIES LIST — Full-bleed horizontal 1-row scroll on mobile, 4-col grid on desktop */}
         <div className="w-full px-0 lg:px-[40px] pb-16">
-          <div className="w-full lg:max-w-[1160px] mx-auto">
+          <div className="w-full lg:max-w-[1044px] mx-auto">
             <ul
               className="relative w-full flex flex-nowrap overflow-x-auto snap-x snap-mandatory scroll-pl-5 sm:scroll-pl-6 gap-4 py-3 px-5 sm:px-6 md:px-[40px] lg:px-0 lg:py-0 lg:overflow-visible lg:grid lg:grid-cols-4 items-stretch m-0 list-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
               style={{ fontFamily: "'Inter', sans-serif", WebkitOverflowScrolling: 'touch' }}
@@ -281,7 +263,7 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
                 return (
                   <li
                     key={project.id}
-                    className="work-list-row relative list-none flex shrink-0 w-[268px] sm:w-[284px] lg:w-auto lg:shrink snap-start"
+                    className="work-list-row relative list-none flex shrink-0 w-[217px] sm:w-[230px] lg:w-auto lg:shrink snap-start"
                   >
                     <button
                       type="button"
@@ -327,14 +309,11 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
                         </div>
                       </div>
 
-                      {/* Bottom Row: Year & Arrow */}
+                      {/* Bottom Row: Arrow */}
                       <div
-                        className="flex items-center justify-between gap-3 w-full pt-[36px] !text-white"
+                        className="flex items-center justify-end gap-3 w-full pt-[36px] !text-white"
                         aria-hidden="true"
                       >
-                        <span className="text-[12.5px] tabular-nums !text-white/85">
-                          {project.year}
-                        </span>
                         <svg
                           width="15"
                           height="15"

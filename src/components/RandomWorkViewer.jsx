@@ -37,6 +37,16 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
     ? randomWorksData.findIndex((w) => w.id === activeWork.id)
     : -1;
 
+  const prevWork =
+    currentIndex !== -1
+      ? randomWorksData[(currentIndex - 1 + randomWorksData.length) % randomWorksData.length]
+      : null;
+
+  const nextWork =
+    currentIndex !== -1
+      ? randomWorksData[(currentIndex + 1) % randomWorksData.length]
+      : null;
+
   const handleNavigate = (targetWork) => {
     if (!targetWork) return;
     if (onSelectWork) {
@@ -178,20 +188,20 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
           <button
             type="button"
             onClick={handleBackToWork}
-            className="group relative inline-flex items-center gap-1.5 bg-transparent border-0 p-0 text-[#6B7280] hover:text-black font-medium text-[14px] whitespace-nowrap leading-none select-none transition-colors duration-200 cursor-pointer"
+            className="group relative sticker-btn-secondary !px-[9px] gap-1.5 shrink-0"
             style={{ fontFamily: "'Inter', sans-serif" }}
             data-cursor="link"
             aria-label="Back"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:-translate-x-0.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:-translate-x-0.5">
               <line x1="19" y1="12" x2="5" y2="12" />
               <polyline points="12 19 5 12 12 5" />
             </svg>
             <span>Back</span>
           </button>
 
-          {liveUrl && (
-            <div className="flex items-center">
+          <div className="flex items-center gap-[12px]">
+            {liveUrl && (
               <a
                 href={liveUrl}
                 target="_blank"
@@ -208,8 +218,47 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
                 </span>
                 <span className="relative z-10">Visit</span>
               </a>
+            )}
+
+            {/* Previous & Next Snapshot Navigation */}
+            <div className="flex items-center gap-[12px] shrink-0">
+              <button
+                type="button"
+                onClick={() => handleNavigate(prevWork)}
+                className="group sticker-icon-btn shrink-0"
+                aria-label={prevWork ? `Previous: ${prevWork.title}` : 'Previous Snapshot'}
+                data-cursor="link"
+              >
+                <span
+                  className="social-tooltip pointer-events-none absolute top-full right-0 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                >
+                  {prevWork ? prevWork.title : 'Previous'}
+                </span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleNavigate(nextWork)}
+                className="group sticker-icon-btn shrink-0"
+                aria-label={nextWork ? `Next: ${nextWork.title}` : 'Next Snapshot'}
+                data-cursor="link"
+              >
+                <span
+                  className="social-tooltip pointer-events-none absolute top-full right-0 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                >
+                  {nextWork ? nextWork.title : 'Next'}
+                </span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
             </div>
-          )}
+          </div>
         </div>
       </div>
 
@@ -222,7 +271,7 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
               className="text-[13px] font-normal text-[#9CA3AF] leading-none"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
-              {activeWork.category} · {activeWork.year}
+              {activeWork.category}
             </span>
 
             <h1
@@ -240,25 +289,6 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
                 {activeWork.desc}
               </p>
             )}
-
-            {/* Centered Metadata Strip — Matching CaseStudyPage */}
-            <dl
-              className="grid grid-cols-3 gap-x-6 gap-y-4 w-full py-4 mt-3 border-y border-black/10 m-0 text-left"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
-              <div className="flex flex-col gap-0.5">
-                <dt className="text-[12.5px] font-normal text-[#9CA3AF] leading-[1.4]">Category</dt>
-                <dd className="text-[13.5px] font-normal text-black leading-[1.4] m-0">{activeWork.category}</dd>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <dt className="text-[12.5px] font-normal text-[#9CA3AF] leading-[1.4]">Year</dt>
-                <dd className="text-[13.5px] font-normal text-black leading-[1.4] m-0">{activeWork.year}</dd>
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <dt className="text-[12.5px] font-normal text-[#9CA3AF] leading-[1.4]">Format</dt>
-                <dd className="text-[13.5px] font-normal text-black leading-[1.4] m-0">{formatLabel}</dd>
-              </div>
-            </dl>
           </header>
 
           {/* FRAMED MEDIA SHOWCASE — Clean full-width media, no outer padded container */}

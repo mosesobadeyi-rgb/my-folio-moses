@@ -214,6 +214,7 @@ export const projectsData = [
     year: '2025',
     bgColor: '#1e2230',
     image: '/vangoq-gallery-1.webp',
+    video: '/snapshots/vangoq.mp4',
     imageLeft: false,
     client: 'Vangoq AI Technologies',
     role: 'Principal Generative AI & Creative Tools UI/UX Designer',

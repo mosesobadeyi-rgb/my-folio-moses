@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, memo } from 'react';
 import gsap from 'gsap';
 import { openCalcom, CALCOM_URL, CALCOM_LINK } from '../utils/calcom';
+import HeroSoundButton from './HeroSoundButton';
+import ProfileLampSwitch from './ProfileLampSwitch';
 
 const LagosClock = memo(function LagosClock({ isLightScreen }) {
   const [currentTime, setCurrentTime] = useState('');
@@ -342,7 +344,8 @@ export default function Navbar({ onOpenPage, onGoHome, isCaseStudyOpen, isRandom
   }, [activeIndex]);
 
   const renderNavIcon = (label, isActive, idPrefix = 'd') => {
-    const baseClass = `w-[18px] h-[18px] shrink-0 overflow-visible transition-all duration-300 ease-[cubic-bezier(0.3,1.6,0.5,1)] ${
+    const sizeClass = idPrefix === 'm' ? 'w-[20px] h-[20px]' : 'w-[18px] h-[18px]';
+    const baseClass = `${sizeClass} shrink-0 overflow-visible transition-all duration-300 ease-[cubic-bezier(0.3,1.6,0.5,1)] ${
       isActive
         ? 'opacity-100 grayscale-0'
         : 'opacity-55 grayscale-[40%] group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-110 group-hover:-translate-y-0.5 group-hover:-rotate-6'
@@ -495,7 +498,7 @@ export default function Navbar({ onOpenPage, onGoHome, isCaseStudyOpen, isRandom
         className={`fixed left-0 w-full z-[100] pointer-events-none top-[20px] bg-transparent backdrop-blur-none border-none h-[40px] sm:h-[42px] lg:h-[42px] transition-all duration-300 ease-out ${isRandomWorkOpen || isCaseStudyOpen || hideDesktopForFooter ? 'opacity-0 -translate-y-12 pointer-events-none' : 'opacity-100 translate-y-0'
           }`}
       >
-        <div className="w-full h-full px-[30px] flex justify-between items-center relative pointer-events-none">
+        <div className="w-full h-full px-5 sm:px-6 md:px-[30px] flex justify-between items-center relative pointer-events-none">
           <div className="flex flex-col leading-[1.3] text-left cursor-default z-10 pointer-events-auto">
             {/* Isolated clock component so 1s ticks never re-render Navbar */}
             <LagosClock isLightScreen={isLightScreen} />
@@ -506,7 +509,7 @@ export default function Navbar({ onOpenPage, onGoHome, isCaseStudyOpen, isRandom
             <nav
               ref={pillNavRef}
               id="pill-nav-menu"
-              className={`relative pointer-events-auto flex items-center p-[2px] gap-1.5 rounded-[18px] corner-apple border transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-out ${showHeaderCta
+              className={`relative pointer-events-auto flex items-center p-[2px] gap-1.5 rounded-[18px] corner-apple border transition-[background-color,border-color,box-shadow] duration-200 ease-out ${showHeaderCta
                 ? 'nav-scrolled-shell'
                 : 'bg-transparent border-transparent shadow-none'
                 }`}
@@ -539,22 +542,18 @@ export default function Navbar({ onOpenPage, onGoHome, isCaseStudyOpen, isRandom
             </nav>
           </div>
 
-          {/* Desktop Right: Design Quote in Hero section, CTA button after Hero section */}
+          {/* Desktop Right: Fluid Morph between Sound+Lamp (Hero) and Get in touch CTA (Scrolled) */}
           <div className="hidden lg:flex items-center justify-end z-10 pointer-events-auto relative w-[140px] h-[42px]">
-            {/* 3-line design quote displayed in Hero section */}
-            <p
-              className={`text-right text-[11px] lg:text-[12px] font-medium leading-[1.3] text-[#4B5563] tracking-normal transition-all duration-300 ease-out select-none whitespace-nowrap absolute right-0 top-[5.5px] ${!showHeaderCta
-                ? 'opacity-100 pointer-events-auto translate-x-0'
-                : 'opacity-0 pointer-events-none translate-x-2'
-                }`}
-              style={{ fontFamily: "'Inter', sans-serif", fontWeight: 500 }}
+            <div
+              data-morphed={showHeaderCta ? 'true' : 'false'}
+              className="header-morph-controls flex flex-col items-center gap-0 select-none absolute right-0 top-[5px]"
             >
-              No half measures,<br />
-              no compromises,<br />
-              just purposeful design.
-            </p>
+              <HeroSoundButton />
+              <div className="header-morph-lamp">
+                <ProfileLampSwitch />
+              </div>
+            </div>
 
-            {/* CTA Button appearing when scrolled after Hero section */}
             <a
               href={CALCOM_URL}
               onClick={openCalcom}
@@ -562,18 +561,26 @@ export default function Navbar({ onOpenPage, onGoHome, isCaseStudyOpen, isRandom
               data-cal-config='{"layout":"month_view","theme":"dark"}'
               target="_blank"
               rel="noopener noreferrer"
-              className={`cta-tactile-btn !absolute right-0 top-1/2 -translate-y-1/2 ${showHeaderCta
-                ? 'opacity-100 pointer-events-auto scale-100'
-                : 'opacity-0 pointer-events-none scale-95'
-                }`}
+              data-morphed={showHeaderCta ? 'true' : 'false'}
+              className="cta-tactile-btn header-morph-cta !absolute right-0 top-[3px]"
               data-cursor="link"
             >
               <span className="relative z-10">Get in touch</span>
             </a>
           </div>
 
-          {/* Mobile Right: Get in touch CTA appearing when scrolled */}
-          <div className="flex lg:hidden items-center justify-end z-10 pointer-events-auto relative">
+          {/* Mobile Right: Fluid Morph between Sound+Lamp (Hero) and Get in touch CTA (Scrolled) */}
+          <div className="flex lg:hidden items-center justify-end z-10 pointer-events-auto relative min-w-[104px] h-[40px]">
+            <div
+              data-morphed={showHeaderCta ? 'true' : 'false'}
+              className="header-morph-controls flex flex-col items-center gap-0 select-none absolute right-0 top-[5px]"
+            >
+              <HeroSoundButton />
+              <div className="header-morph-lamp">
+                <ProfileLampSwitch />
+              </div>
+            </div>
+
             <a
               href={CALCOM_URL}
               onClick={openCalcom}
@@ -581,10 +588,8 @@ export default function Navbar({ onOpenPage, onGoHome, isCaseStudyOpen, isRandom
               data-cal-config='{"layout":"month_view","theme":"dark"}'
               target="_blank"
               rel="noopener noreferrer"
-              className={`cta-tactile-btn !h-[34px] !px-[14px] !text-[12px] ${showHeaderCta
-                ? 'opacity-100 pointer-events-auto scale-100'
-                : 'opacity-0 pointer-events-none scale-95'
-                }`}
+              data-morphed={showHeaderCta ? 'true' : 'false'}
+              className="cta-tactile-btn header-morph-cta !h-[34px] !px-[14px] !text-[12px] !absolute right-0 top-[3px]"
               data-cursor="link"
             >
               <span className="relative z-10">Get in touch</span>
@@ -603,7 +608,7 @@ export default function Navbar({ onOpenPage, onGoHome, isCaseStudyOpen, isRandom
         <nav
           id="mobile-pill-nav-menu"
           aria-label="Mobile Navigation"
-          className="relative pointer-events-auto flex items-center p-[1px] bg-white/95 backdrop-blur-md border border-black/[0.06] rounded-[17px] corner-apple shadow-[0_8px_28px_rgba(0,0,0,0.10),0_1px_3px_rgba(0,0,0,0.05)] gap-1.5"
+          className="relative pointer-events-auto flex items-center p-[1px] bg-white/95 backdrop-blur-md border border-black/[0.06] rounded-[17px] corner-apple shadow-[0_8px_28px_rgba(0,0,0,0.10),0_1px_3px_rgba(0,0,0,0.05)] gap-[2px]"
         >
           {/* Apple-Style Fluid Sliding Active Pill Indicator (Mobile) */}
           <div
@@ -620,7 +625,7 @@ export default function Navbar({ onOpenPage, onGoHome, isCaseStudyOpen, isRandom
                 ref={el => mobileButtonRefs.current[index] = el}
                 type="button"
                 onClick={() => { setIconPulse((n) => n + 1); item.onClick(); }}
-                className={`group relative z-10 inline-flex items-center gap-1.5 py-[8px] px-[9px] rounded-[16px] corner-apple text-[13.5px] transition-colors duration-200 cursor-pointer select-none leading-none bg-transparent border-0 active:scale-[0.98] ${isActive
+                className={`group relative z-10 inline-flex items-center gap-[6px] py-[9px] px-[9px] rounded-[16px] corner-apple text-[15px] transition-colors duration-200 cursor-pointer select-none leading-none bg-transparent border-0 active:scale-[0.98] ${isActive
                   ? 'text-[#111827] font-medium'
                   : 'text-[#8E8E93] hover:text-[#111827] font-medium'
                   }`}

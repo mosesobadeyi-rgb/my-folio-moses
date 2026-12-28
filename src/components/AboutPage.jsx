@@ -1,8 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
-import heroAvatar from '../assets/hero-avatar-pure.webp';
-import ProfileLampSwitch from './ProfileLampSwitch';
 import { FLUID_SPRING_IN, FLUID_SPRING_OUT, FLUID_SPRING_CONTENT } from '../utils/physics';
+import AboutProcessSketch from './AboutProcessSketches';
 
 const SELECTED_CONTRIBUTIONS = [
   {
@@ -114,7 +113,7 @@ function ContributionRow({ item, isOpen, isHovered, onHover, onToggle, buttonRef
         aria-expanded={isOpen}
         className={`group/row relative z-10 w-full flex items-start justify-between gap-4 py-3.5 text-left cursor-pointer bg-transparent border-0 transition-colors duration-150 ${
           isHovered ? 'selected-work-row-hovered' : ''
-        }`}
+        } ${isOpen ? 'selected-work-row-open' : ''}`}
         style={{ fontFamily: "'Inter', sans-serif" }}
       >
         <div
@@ -128,7 +127,7 @@ function ContributionRow({ item, isOpen, isHovered, onHover, onToggle, buttonRef
               alt={item.name}
               width="18"
               height="18"
-              className={`w-[18px] h-[18px] object-contain transition-all duration-200 ${
+              className={`selected-work-logo w-[18px] h-[18px] object-contain transition-all duration-200 ${
                 item.invertOnHover ? 'selected-work-invert' : ''
               } ${
                 isHovered || isOpen
@@ -262,7 +261,7 @@ export default function AboutPage({ isOpen, onClose, onOpenPage }) {
   const [hlState, setHlState] = useState({ top: 0, height: 0, color: '#0276E8', visible: false });
   const contributionsListRef = useRef(null);
   const contributionBtnRefs = useRef({});
-  const [heroWordsWidth, setHeroWordsWidth] = useState(551);
+  const [heroWordsWidth, setHeroWordsWidth] = useState(624);
 
   const handleContributionHover = (item) => {
     setHoveredContribution(item.name);
@@ -428,37 +427,21 @@ export default function AboutPage({ isOpen, onClose, onOpenPage }) {
       className="fixed inset-0 w-full h-full bg-[#FFFFFF] z-50 overflow-y-auto flex flex-col justify-start text-charcoal font-sans"
     >
       {/* Main Container */}
-      <div className="max-w-[90rem] w-full mx-auto flex flex-col gap-10 md:gap-14 px-5 sm:px-6 md:px-[40px] pt-28 sm:pt-32 md:pt-36 lg:pt-40 pb-24 sm:pb-32">
+      <div className="max-w-[90rem] w-full mx-auto flex flex-col gap-10 md:gap-14 px-5 sm:px-6 md:px-[40px] pt-36 lg:pt-40 pb-24 sm:pb-32">
 
         {/* CENTERED COLUMN: Hero and Content Column */}
         <div className="flex flex-col items-center justify-center w-full mx-auto">
           <div className="w-full max-w-[624px] text-left mx-auto">
 
-            {/* HERO & CONTENT ROW: Avatar on left, words + experience + further info in right column */}
+            {/* Left-aligned About Hero & Content */}
             <div
               id="about-hero"
-              className="intro-fade flex flex-row items-start justify-start z-10 gap-3.5 sm:gap-4 md:gap-5 text-left w-full"
+              className="intro-fade flex flex-col items-start justify-start z-10 text-left w-full"
             >
-              {/* Hero Profile Image beside the hero text */}
-              <div id="about-target-avatar" ref={logoTargetRef} className="shrink-0 pt-1 flex flex-col items-center">
-                <img
-                  src={heroAvatar}
-                  alt="Moses Obadeyi Portrait"
-                  width="36"
-                  height="36"
-                  loading="eager"
-                  className="w-[36px] h-[36px] rounded-[10px] corner-apple object-cover shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-transform duration-300 hover:scale-105 cursor-pointer"
-                  style={{ width: '36px', height: '36px', borderRadius: '10px' }}
-                  fetchPriority="high"
-                  decoding="async"
-                />
-                <ProfileLampSwitch />
-              </div>
-
-              {/* Text & Content Column: starts from where the words start, ends where words end */}
+              {/* Text & Content Column */}
               <div
                 id="about-hero-text-cta"
-                className="flex flex-col items-start gap-10 md:gap-14 text-left w-full max-w-[551px] flex-1 min-w-0"
+                className="flex flex-col items-start gap-10 md:gap-14 text-left w-full"
               >
                 {/* Hero Bio & Collaborations (matching Home Hero style) */}
                 <div id="about-hero-bio" className="flex flex-col items-start gap-[18px] w-full text-left">
@@ -706,27 +689,30 @@ export default function AboutPage({ isOpen, onClose, onOpenPage }) {
                     {ABOUT_PROCESS_STEPS.map((step) => (
                       <div
                         key={step.step}
-                        className="process-sticker-card group flex flex-col justify-between p-5 text-left select-none"
+                        className="process-sticker-card group flex flex-col justify-between p-4 sm:p-5 text-left select-none"
                       >
-                        <div className="flex flex-col gap-2">
-                          <span
-                            className="text-[12.5px] text-[#6B7280] font-medium tabular-nums tracking-normal text-left"
-                            style={{ fontFamily: "'Inter', sans-serif" }}
-                          >
-                            {step.step}
-                          </span>
-                          <span
-                            className="text-[15.5px] text-black font-normal leading-[1.4] tracking-normal text-left transition-colors duration-200 group-hover:text-[#0a6cff]"
-                            style={{ fontFamily: "'Inter', sans-serif", fontSize: '15.5px', fontWeight: 400 }}
-                          >
-                            {step.title}
-                          </span>
-                          <p
-                            className="text-[13.5px] text-[#4B5563] font-normal leading-[1.55] tracking-normal text-pretty text-left m-0 pt-0.5"
-                            style={{ fontFamily: "'Inter', sans-serif" }}
-                          >
-                            {step.description}
-                          </p>
+                        <div className="flex flex-col">
+                          <AboutProcessSketch step={step.step} />
+                          <div className="flex flex-col gap-1.5">
+                            <span
+                              className="text-[12.5px] text-[#6B7280] font-medium tabular-nums tracking-normal text-left"
+                              style={{ fontFamily: "'Inter', sans-serif" }}
+                            >
+                              {step.step}
+                            </span>
+                            <span
+                              className="text-[15.5px] text-black font-normal leading-[1.4] tracking-normal text-left transition-colors duration-200 group-hover:text-[#0a6cff]"
+                              style={{ fontFamily: "'Inter', sans-serif", fontSize: '15.5px', fontWeight: 400 }}
+                            >
+                              {step.title}
+                            </span>
+                            <p
+                              className="text-[13.5px] text-[#4B5563] font-normal leading-[1.55] tracking-normal text-pretty text-left m-0 pt-0.5"
+                              style={{ fontFamily: "'Inter', sans-serif" }}
+                            >
+                              {step.description}
+                            </p>
+                          </div>
                         </div>
                       </div>
                     ))}

@@ -387,20 +387,20 @@ export default function CaseStudyPage({ project: propProject, onSelectCaseStudy,
           <button
             type="button"
             onClick={handleBack}
-            className="group relative inline-flex items-center gap-1.5 bg-transparent border-0 p-0 text-[#6B7280] hover:text-black font-medium text-[14px] whitespace-nowrap leading-none select-none transition-colors duration-200 cursor-pointer"
+            className="group relative sticker-btn-secondary !px-[9px] gap-1.5 shrink-0"
             style={{ fontFamily: "'Inter', sans-serif" }}
             data-cursor="link"
             aria-label="Back"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:-translate-x-0.5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-200 group-hover:-translate-x-0.5">
               <line x1="19" y1="12" x2="5" y2="12" />
               <polyline points="12 19 5 12 12 5" />
             </svg>
             <span>Back</span>
           </button>
 
-          {/* Right Controls: Live Website / Developing CTA Button */}
-          <div className="flex items-center">
+          {/* Right Controls: Visit / Developing CTA + Prev/Next Navigation */}
+          <div className="flex items-center gap-[12px]">
             {project.isDeveloping ? (
               <span
                 aria-disabled="true"
@@ -432,6 +432,45 @@ export default function CaseStudyPage({ project: propProject, onSelectCaseStudy,
                 <span className="relative z-10">Visit</span>
               </a>
             ) : null}
+
+            {/* Previous & Next Project Navigation */}
+            <div className="flex items-center gap-[12px] shrink-0">
+              <button
+                type="button"
+                onClick={() => handleNavigate(prevProject)}
+                className="group sticker-icon-btn shrink-0"
+                aria-label={prevProject ? `Previous: ${prevProject.title}` : 'Previous Project'}
+                data-cursor="link"
+              >
+                <span
+                  className="social-tooltip pointer-events-none absolute top-full right-0 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                >
+                  {prevProject ? prevProject.title : 'Previous'}
+                </span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => handleNavigate(nextProject)}
+                className="group sticker-icon-btn shrink-0"
+                aria-label={nextProject ? `Next: ${nextProject.title}` : 'Next Project'}
+                data-cursor="link"
+              >
+                <span
+                  className="social-tooltip pointer-events-none absolute top-full right-0 mt-3 inline-flex items-center h-[26px] px-[10px] text-[12px] font-normal leading-none whitespace-nowrap opacity-0 scale-[0.85] group-hover:opacity-100 group-hover:scale-100 z-50"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                >
+                  {nextProject ? nextProject.title : 'Next'}
+                </span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
