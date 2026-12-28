@@ -490,12 +490,16 @@ export default function Navbar({ onOpenPage, onGoHome, isCaseStudyOpen, isRandom
     );
   };
 
+  const isHeaderHidden = isRandomWorkOpen || isCaseStudyOpen || hideDesktopForFooter;
+  const isMobileNavHidden = isRandomWorkOpen || isCaseStudyOpen || hideMobileForFooter;
+
   return (
     <>
       <header
         ref={headerRef}
         id="main-header"
-        className={`fixed left-0 w-full z-[100] pointer-events-none top-[20px] bg-transparent backdrop-blur-none border-none h-[40px] sm:h-[42px] lg:h-[42px] transition-all duration-300 ease-out ${isRandomWorkOpen || isCaseStudyOpen || hideDesktopForFooter ? 'opacity-0 -translate-y-12 pointer-events-none' : 'opacity-100 translate-y-0'
+        aria-hidden={isHeaderHidden}
+        className={`fixed left-0 w-full z-[100] pointer-events-none top-[20px] bg-transparent backdrop-blur-none border-none h-[40px] sm:h-[42px] lg:h-[42px] transition-[opacity,transform,visibility] duration-300 ease-out ${isHeaderHidden ? 'opacity-0 -translate-y-12 invisible [&_*]:!pointer-events-none' : 'opacity-100 translate-y-0 visible'
           }`}
       >
         <div className="w-full h-full px-5 sm:px-6 md:px-[30px] flex justify-between items-center relative pointer-events-none">
@@ -600,9 +604,10 @@ export default function Navbar({ onOpenPage, onGoHome, isCaseStudyOpen, isRandom
 
       {/* Mobile Bottom Floating Pill Navbar (< lg) */}
       <div
-        className={`lg:hidden fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+18px)] z-[100] flex items-center justify-center pointer-events-none transition-all duration-300 ease-out ${isRandomWorkOpen || isCaseStudyOpen || hideMobileForFooter
-          ? 'opacity-0 translate-y-12 pointer-events-none'
-          : 'opacity-100 translate-y-0'
+        aria-hidden={isMobileNavHidden}
+        className={`lg:hidden fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+18px)] z-[100] flex items-center justify-center pointer-events-none transition-[opacity,transform,visibility] duration-300 ease-out ${isMobileNavHidden
+          ? 'opacity-0 translate-y-12 invisible [&_*]:!pointer-events-none'
+          : 'opacity-100 translate-y-0 visible'
           }`}
       >
         <nav
