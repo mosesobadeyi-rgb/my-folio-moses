@@ -1,8 +1,27 @@
+import { useEffect, useRef, useState } from 'react';
 import heroAvatar from '../assets/hero-avatar-pure.webp';
 
 export default function HeroTopRow({ idPrefix = 'hero', avatarId }) {
+  const rowRef = useRef(null);
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = rowRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.01 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="w-full flex items-center justify-between gap-3">
+    <div
+      ref={rowRef}
+      data-inview={inView ? 'true' : 'false'}
+      className="hero-top-row w-full flex items-center justify-between gap-3"
+    >
       <div id={avatarId} className="shrink-0 flex items-center">
         <img
           src={heroAvatar}
@@ -14,6 +33,82 @@ export default function HeroTopRow({ idPrefix = 'hero', avatarId }) {
           fetchPriority="high"
           decoding="async"
         />
+      </div>
+
+      {/* Figma Config Multi-Color Geometric Bar with Expressive Animated Shapes (32px height) */}
+      <div
+        aria-hidden="true"
+        className="flex-1 min-w-0 h-[32px] rounded-[14px] corner-apple overflow-hidden select-none"
+        style={{ contain: 'layout style paint' }}
+      >
+        <svg viewBox="0 0 460 32" preserveAspectRatio="xMidYMid slice" className="w-full h-full block">
+          {/* Base Figma Config color blocks */}
+          <rect x="0" y="0" width="58" height="32" fill="#6B8CFF" />
+          <rect x="58" y="0" width="54" height="32" fill="#A3F77B" />
+          <rect x="112" y="0" width="56" height="32" fill="#FF6F61" />
+          <rect x="168" y="0" width="54" height="32" fill="#F48FE5" />
+          <rect x="222" y="0" width="84" height="32" fill="#6B8CFF" />
+          <rect x="306" y="0" width="52" height="32" fill="#FFF066" />
+          <rect x="358" y="0" width="52" height="32" fill="#F48FE5" />
+          <rect x="410" y="0" width="50" height="32" fill="#A3F77B" />
+
+          {/* 1. Spinning Acid-Lime 8-Spoke Starburst */}
+          <g className="hero-bar-shape hero-bar-spin">
+            <g transform="translate(29, 16)">
+              <rect x="-2.4" y="-9.5" width="4.8" height="19" rx="1.2" fill="#D9F95B" />
+              <rect x="-2.4" y="-9.5" width="4.8" height="19" rx="1.2" fill="#D9F95B" transform="rotate(45)" />
+              <rect x="-2.4" y="-9.5" width="4.8" height="19" rx="1.2" fill="#D9F95B" transform="rotate(90)" />
+              <rect x="-2.4" y="-9.5" width="4.8" height="19" rx="1.2" fill="#D9F95B" transform="rotate(135)" />
+              <circle cx="0" cy="0" r="5" fill="#D9F95B" />
+            </g>
+          </g>
+
+          {/* 2. Bouncing Dark Squircle Pill */}
+          <g className="hero-bar-shape hero-bar-hop">
+            <rect x="75" y="9" width="20" height="14" rx="7" fill="#111113" />
+          </g>
+
+          {/* 3. Tilting White 4-Point Sparkle */}
+          <g className="hero-bar-shape hero-bar-twinkle">
+            <path
+              d="M140 5C141.6 11.4 144.6 14.4 151 16C144.6 17.6 141.6 20.6 140 27C138.4 20.6 135.4 17.6 129 16C135.4 14.4 138.4 11.4 140 5Z"
+              fill="#FFFFFF"
+            />
+          </g>
+
+          {/* 4. Wiggly Yellow Pixel Diamond */}
+          <g className="hero-bar-shape hero-bar-wiggle">
+            <polygon points="195,6 205,16 195,26 185,16" fill="#FFF066" />
+          </g>
+
+          {/* 5. Breathing Cobalt Half-Circle Arch + Popping White Dot */}
+          <g className="hero-bar-shape hero-bar-breathe">
+            <path d="M234 32 A30 22 0 0 1 294 32 Z" fill="#2B50F6" />
+          </g>
+          <g className="hero-bar-shape hero-bar-dot">
+            <circle cx="264" cy="11" r="4.8" fill="#FFFFFF" />
+          </g>
+
+          {/* 6. Spring-Popping Coral Triangle */}
+          <g className="hero-bar-shape hero-bar-hop-alt">
+            <polygon points="332,7 343,25 321,25" fill="#FF6F61" />
+          </g>
+
+          {/* 7. Stepped Pixel Arch (bobs vertically) */}
+          <g className="hero-bar-shape hero-bar-pixel">
+            <path d="M368 32V16H378V10H392V16H402V32H390V20H380V32H368Z" fill="#FF6F61" />
+          </g>
+
+          {/* 8. Playful Spinning White 6-Petal Daisy */}
+          <g className="hero-bar-shape hero-bar-spin-rev">
+            <g transform="translate(435, 16)">
+              <rect x="-2.4" y="-9.5" width="4.8" height="19" rx="2.4" fill="#FFFFFF" />
+              <rect x="-2.4" y="-9.5" width="4.8" height="19" rx="2.4" fill="#FFFFFF" transform="rotate(60)" />
+              <rect x="-2.4" y="-9.5" width="4.8" height="19" rx="2.4" fill="#FFFFFF" transform="rotate(120)" />
+              <circle cx="0" cy="0" r="3" fill="#2B50F6" />
+            </g>
+          </g>
+        </svg>
       </div>
 
       <div className="flex items-center gap-[12px] shrink-0">

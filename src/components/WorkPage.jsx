@@ -146,21 +146,23 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
                 id="work-hero-text-cta"
                 className="flex flex-col items-start gap-[18px] text-left w-full"
               >
-              <HeroTopRow idPrefix="work" />
               <div className="flex flex-col items-start gap-[14px] w-full text-left">
-                <h1
-                  className="flex flex-col items-start gap-2 w-full text-left m-0 font-normal"
+                <span
+                  className="text-[15px] text-[#4B5563] font-medium leading-[1.5] tracking-[-0.01em]"
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >
-                  <span className="text-[15px] text-[#4B5563] font-medium leading-[1.5] tracking-[-0.01em]">
-                    Selected Works.
-                  </span>
+                  Selected Works.
+                </span>
 
-                  <span className="text-[24px] sm:text-[28px] font-normal leading-[1.22] tracking-[-0.028em] text-left">
-                    <span className="text-black">Case studies &amp; production works,</span>{' '}
-                    <span className="text-[#8E8E93]">
-                      crafted to solve complex product problems with measurable impact.
-                    </span>
+                <HeroTopRow idPrefix="work" />
+
+                <h1
+                  className="text-[24px] sm:text-[28px] font-normal leading-[1.22] tracking-[-0.028em] text-left w-full m-0"
+                  style={{ fontFamily: "'Inter', sans-serif" }}
+                >
+                  <span className="text-black">Case studies &amp; production works,</span>{' '}
+                  <span className="text-[#8E8E93]">
+                    crafted to solve complex product problems with measurable impact.
                   </span>
                 </h1>
 

@@ -351,30 +351,35 @@ function SnapshotSlideImage({ slides, alt, objectFit, padding, onRatioDetected, 
   const fitClass = isContain ? 'object-contain' : 'object-cover';
   const padClass = isContain && padding ? padding : 'p-0';
 
+  const nextIdx = slides.length > 1 ? (activeIdx + 1) % slides.length : 0;
+
   return (
     <div ref={containerRef} className="w-full h-full relative overflow-hidden group/slide">
       {!firstLoaded && (
-        <div className="absolute inset-0 bg-black/[0.04] animate-pulse pointer-events-none" />
+        <div className="absolute inset-0 bg-black/[0.04] pointer-events-none" />
       )}
-      {shouldLoad && slides.map((src, idx) => (
-        <img
-          key={src}
-          src={src}
-          alt={`${alt} slide ${idx + 1}`}
-          loading="lazy"
-          decoding="async"
-          onLoad={idx === 0 ? (e) => {
-            setFirstLoaded(true);
-            const { naturalWidth, naturalHeight } = e.target;
-            if (naturalWidth && naturalHeight && onRatioDetected) {
-              onRatioDetected(`${naturalWidth} / ${naturalHeight}`);
-            }
-          } : undefined}
-          className={`absolute inset-0 w-full h-full ${fitClass} ${padClass} object-center transition-all duration-700 ease-in-out ${
-            activeIdx === idx ? 'opacity-100 z-10 scale-100' : 'opacity-0 z-0 pointer-events-none scale-[0.98]'
-          }`}
-        />
-      ))}
+      {shouldLoad && slides.map((src, idx) => {
+        if (idx !== activeIdx && idx !== nextIdx) return null;
+        return (
+          <img
+            key={src}
+            src={src}
+            alt={`${alt} slide ${idx + 1}`}
+            loading="lazy"
+            decoding="async"
+            onLoad={idx === 0 ? (e) => {
+              setFirstLoaded(true);
+              const { naturalWidth, naturalHeight } = e.target;
+              if (naturalWidth && naturalHeight && onRatioDetected) {
+                onRatioDetected(`${naturalWidth} / ${naturalHeight}`);
+              }
+            } : undefined}
+            className={`absolute inset-0 w-full h-full ${fitClass} ${padClass} object-center transition-opacity duration-500 ease-out ${
+              activeIdx === idx ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+            }`}
+          />
+        );
+      })}
     </div>
   );
 }
@@ -461,7 +466,6 @@ function SnapshotCard({ item, onSelect, isOccluded }) {
       onClick={() => onSelect && onSelect(item)}
       onMouseLeave={() => setIsFrameHovered(false)}
       className="card-60fps snapshot-card group relative w-full min-w-0 flex flex-col pt-[10px] px-[10px] pb-0 cursor-pointer select-none rounded-[26px] corner-apple"
-      style={{ contentVisibility: 'auto', containIntrinsicSize: 'auto 340px' }}
       data-cursor="view"
     >
       {/* Inner Rounded Media Frame Container */}
@@ -469,7 +473,8 @@ function SnapshotCard({ item, onSelect, isOccluded }) {
         className="snapshot-media-frame w-full overflow-hidden relative rounded-[20px] corner-apple"
         style={{
           aspectRatio: effectiveAspect,
-          backgroundColor: item.bg || '#FFFFFF'
+          backgroundColor: item.bg || '#FFFFFF',
+          contain: 'layout style',
         }}
       >
         {item.interactiveUrl ? (

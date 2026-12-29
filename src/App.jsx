@@ -366,7 +366,7 @@ function App() {
       <main 
         ref={mainRef}
         data-occluded={isOverlayOpen ? 'true' : 'false'}
-        className="site-main-curtain relative z-[2] bg-[#FFFFFF] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12)]"
+        className="site-main-curtain relative z-[2] bg-[#FFFFFF] border-b border-black/[0.06]"
         style={{ position: 'relative', zIndex: 2, backgroundColor: 'var(--ds-page)' }}
       >
         <Hero />

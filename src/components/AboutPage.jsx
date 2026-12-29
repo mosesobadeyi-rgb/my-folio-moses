@@ -14,15 +14,6 @@ const SELECTED_CONTRIBUTIONS = [
     summary: 'Designed the institutional web presence and dual-platform architecture for Altruiso Investments and Altruiso Strategies.',
   },
   {
-    name: 'Sphere',
-    icon: '/clients/sphere-16.svg',
-    category: 'Logistics · Mobility · Marketplace',
-    brandColor: '#1F4DA5',
-    invertOnHover: true,
-    url: 'https://sphere.ng',
-    summary: 'Designed the on-demand truck, van, and bulk-move logistics platform with user-proposed pricing and driver bidding across Nigeria.',
-  },
-  {
     name: 'Smokeyhut Delight',
     icon: '/clients/smokeyhut-16.svg',
     category: 'Food & Delivery · E-Commerce',
@@ -57,6 +48,15 @@ const SELECTED_CONTRIBUTIONS = [
     invertOnHover: true,
     url: 'https://cromur.com',
     summary: 'Architected the light and dark mode digital marketplace, AI Verdict product evaluation page, and split-screen checkout.',
+  },
+  {
+    name: 'Sphere',
+    icon: '/clients/sphere-16.svg',
+    category: 'Logistics · Mobility · Marketplace',
+    brandColor: '#1F4DA5',
+    invertOnHover: true,
+    url: 'https://sphere.ng',
+    summary: 'Designed the on-demand truck, van, and bulk-move logistics platform with user-proposed pricing and driver bidding across Nigeria.',
   },
   {
     name: 'Caliber',

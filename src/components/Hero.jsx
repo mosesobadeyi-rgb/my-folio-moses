@@ -5,11 +5,11 @@ import HeroTopRow from './HeroTopRow';
 
 const CLIENTS_LIST = [
   { name: 'Altruiso', icon: '/clients/altruiso-16.svg', iconUrl: '/clients/altruiso-icon.svg', category: 'Website · Branding · FinTech', url: 'https://altruiso.com' },
-  { name: 'Sphere', icon: '/clients/sphere-16.svg', iconUrl: '/clients/sphere-icon.svg', category: 'Logistics · Mobility · Marketplace', url: 'https://sphere.ng' },
   { name: 'Smokeyhut Delight', icon: '/clients/smokeyhut-16.svg', iconUrl: '/clients/smokeyhut-icon.svg', category: 'Food & Delivery · E-Commerce', url: 'https://smokeyhutdelight.com' },
   { name: 'swingtradefxacademy', icon: '/clients/swingtradefx-16.svg', iconUrl: '/clients/swingtradefx-icon.svg', category: 'Fintech · Edtech · Dashboard', url: 'https://swingtradefxacademy.com' },
   { name: 'Academun', icon: '/clients/academun-16.svg', iconUrl: '/clients/academun-icon.svg', category: 'EdTech · SaaS', url: 'https://academun.com' },
   { name: 'Cromur', icon: '/clients/cromur-16.svg', iconUrl: '/clients/cromur-icon.svg', category: 'B2C SaaS', url: 'https://cromur.com' },
+  { name: 'Sphere', icon: '/clients/sphere-16.svg', iconUrl: '/clients/sphere-icon.svg', category: 'Logistics · Mobility · Marketplace', url: 'https://sphere.ng' },
   { name: 'Caliber', icon: '/clients/caliber-16.svg', iconUrl: '/clients/caliber-icon.svg', category: 'AIO SEO · SaaS · Analytics' },
   { name: 'Kentro', icon: '/clients/kentro-16.svg', iconUrl: '/clients/kentro-icon.svg', category: 'Email Finder · Lead Outreach · B2B SaaS', url: 'https://kentro.com' },
   { name: 'Kloow', icon: '/clients/kloow-16.svg', iconUrl: '/clients/kloow-icon.svg', category: 'SEO Tools · SaaS', url: 'https://kloow.com' },
@@ -149,24 +149,26 @@ export default function Hero() {
                   id="hero-text-cta"
                   className="flex flex-col items-start gap-[18px] text-left w-full"
                 >
-                  {/* Top Row: Profile Image (left) + Message & Gmail Buttons (right) aligned to hero text margin */}
-                  <HeroTopRow idPrefix="home" avatarId="hero-target-avatar" />
-
                   <div className="flex flex-col items-start gap-[14px] w-full text-left">
-                    {/* Eyebrow + Two-Tone Display Headline */}
-                    <h1
-                      className="flex flex-col items-start gap-2 w-full text-left m-0 font-normal"
+                    {/* Eyebrow */}
+                    <span
+                      className="text-[15px] text-[#4B5563] font-medium leading-[1.5] tracking-[-0.01em]"
                       style={{ fontFamily: "'Inter', sans-serif" }}
                     >
-                      <span className="text-[15px] text-[#4B5563] font-medium leading-[1.5] tracking-[-0.01em]">
-                        I’m Moses Obadeyi.
-                      </span>
+                      I’m Moses Obadeyi.
+                    </span>
 
-                      <span className="text-[24px] sm:text-[28px] font-normal leading-[1.22] tracking-[-0.028em] text-left">
-                        <span className="text-black">Product &amp; UX Designer,</span>{' '}
-                        <span className="text-[#8E8E93]">
-                          crafting calm, thoughtful digital products built for clarity and scale.
-                        </span>
+                    {/* Profile Image + Animated Color Bar + Message & Gmail Buttons below eyebrow */}
+                    <HeroTopRow idPrefix="home" avatarId="hero-target-avatar" />
+
+                    {/* Two-Tone Display Headline */}
+                    <h1
+                      className="text-[24px] sm:text-[28px] font-normal leading-[1.22] tracking-[-0.028em] text-left w-full m-0"
+                      style={{ fontFamily: "'Inter', sans-serif" }}
+                    >
+                      <span className="text-black">Product &amp; UX Designer,</span>{' '}
+                      <span className="text-[#8E8E93]">
+                        crafting calm, thoughtful digital products, scalable design systems, and tactile web experiences built for clarity, craft, and lasting impact.
                       </span>
                     </h1>
 

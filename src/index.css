@@ -1163,6 +1163,46 @@ html[data-theme="dark"] .sticker-btn-static {
   }
 }
 
+/* 10% reduced Preview & Case Study header controls on desktop viewports */
+@media (min-width: 640px) {
+  #case-study-header-controls,
+  #preview-header-controls {
+    height: 38px;
+  }
+
+  #case-study-header-controls .sticker-btn-secondary,
+  #preview-header-controls .sticker-btn-secondary {
+    height: 32px;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    font-size: 12px;
+    border-radius: 14px;
+  }
+
+  #case-study-header-controls .cta-tactile-btn,
+  #preview-header-controls .cta-tactile-btn {
+    height: 32px;
+    padding: 0 14px;
+    font-size: 12.5px;
+    border-radius: 14px;
+  }
+
+  #case-study-header-controls .sticker-icon-btn,
+  #preview-header-controls .sticker-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 14px;
+  }
+
+  #case-study-header-controls .sticker-btn-secondary svg,
+  #case-study-header-controls .sticker-icon-btn svg,
+  #preview-header-controls .sticker-btn-secondary svg,
+  #preview-header-controls .sticker-icon-btn svg {
+    width: 13.5px;
+    height: 13.5px;
+  }
+}
+
 .nav-active-btn {
   background-color: #ECEEF2;
   border-radius: 16px;
@@ -2321,7 +2361,8 @@ html[data-theme="dark"] .process-sketch-frame {
   .hero-msg-front,
   .hero-msg-back,
   .hero-msg-ring,
-  .hero-msg-sparkle {
+  .hero-msg-sparkle,
+  .hero-bar-shape {
     animation: none !important;
   }
 }
@@ -2463,4 +2504,161 @@ html[data-theme="dark"] .process-sketch-frame {
   .sticker-icon-btn:active {
     transform: scale(0.95) !important;
   }
+}
+
+/* Figma Config "Match maker" Redesigned Footer Styles */
+.config-footer {
+  background-color: #FFFFFF;
+}
+
+html[data-theme="dark"] .config-footer {
+  background-color: #121212;
+}
+
+.config-artboard,
+.config-wordmark-cell,
+.config-artboard-cutout {
+  background-color: #FFFFFF;
+}
+
+.config-artboard {
+  border: 1px solid rgba(17, 24, 39, 0.06);
+}
+
+html[data-theme="dark"] .config-artboard,
+html[data-theme="dark"] .config-wordmark-cell,
+html[data-theme="dark"] .config-artboard-cutout {
+  background-color: #16171B;
+}
+
+html[data-theme="dark"] .config-artboard {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.config-glyph {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.32s cubic-bezier(0.3, 1.65, 0.5, 1),
+    color 0.2s ease;
+}
+
+/* Give white quote badges a subtle dark hairline in light mode so they pop cleanly on white */
+html:not([data-theme="dark"]) .quote-white-badge {
+  filter: drop-shadow(0 0 0.75px rgba(17, 24, 39, 0.32));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .config-glyph:hover {
+    color: var(--glyph-accent, #0a6cff);
+    transform: translateY(-4px) rotate(-2.5deg) scale(1.05);
+  }
+}
+
+/* Expressive Character-Physics Animations for HeroTopRow Figma Config Bar Shapes */
+.hero-top-row[data-inview="false"] * {
+  animation-play-state: paused !important;
+}
+
+.hero-bar-shape {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes hero-bar-spin-spring {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  18% { transform: rotate(-18deg) scale(0.88); }
+  46% { transform: rotate(108deg) scale(1.14); }
+  62% { transform: rotate(86deg) scale(0.96); }
+  74% { transform: rotate(90deg) scale(1); }
+}
+
+@keyframes hero-bar-spin-rev-spring {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  22% { transform: rotate(16deg) scale(0.88); }
+  52% { transform: rotate(-135deg) scale(1.12); }
+  68% { transform: rotate(-116deg) scale(0.96); }
+  80% { transform: rotate(-120deg) scale(1); }
+}
+
+@keyframes hero-bar-hop-squash {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  14% { transform: translate3d(0, 2.5px, 0) scaleX(1.18) scaleY(0.78); }
+  32% { transform: translate3d(0, -4.5px, 0) scaleX(0.88) scaleY(1.18) rotate(-8deg); }
+  50% { transform: translate3d(0, 1.2px, 0) scaleX(1.08) scaleY(0.92) rotate(4deg); }
+  66% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+}
+
+@keyframes hero-bar-twinkle-pop {
+  0%, 100% { transform: scale(0.9) rotate(0deg); }
+  20% { transform: scale(0.65) rotate(-25deg); }
+  42% { transform: scale(1.24) rotate(22deg); }
+  60% { transform: scale(0.95) rotate(-6deg); }
+  74% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes hero-bar-wiggle-tilt {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  18% { transform: rotate(-18deg) scale(1.08); }
+  38% { transform: rotate(20deg) scale(0.92); }
+  56% { transform: rotate(-10deg) scale(1.05); }
+  72% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes hero-bar-breathe-arch {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  35% { transform: scaleY(1.12) scaleX(0.95); }
+  65% { transform: scaleY(0.92) scaleX(1.04); }
+}
+
+@keyframes hero-bar-dot-bounce {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  30% { transform: translate3d(0, -3.5px, 0) scale(1.18); }
+  55% { transform: translate3d(0, 2px, 0) scale(0.88); }
+  75% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes hero-bar-pixel-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(0, -3px, 0) scaleY(1.08); }
+  50% { transform: translate3d(0, 1.5px, 0) scaleY(0.94); }
+  70% { transform: translate3d(0, 0, 0); }
+}
+
+.hero-bar-spin {
+  animation: hero-bar-spin-spring 3.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.hero-bar-hop {
+  animation: hero-bar-hop-squash 3.1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s infinite;
+}
+
+.hero-bar-twinkle {
+  animation: hero-bar-twinkle-pop 3.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s infinite;
+}
+
+.hero-bar-wiggle {
+  animation: hero-bar-wiggle-tilt 3.3s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s infinite;
+}
+
+.hero-bar-breathe {
+  transform-origin: center bottom;
+  animation: hero-bar-breathe-arch 3.8s ease-in-out 0.3s infinite;
+}
+
+.hero-bar-dot {
+  animation: hero-bar-dot-bounce 3.2s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s infinite;
+}
+
+.hero-bar-hop-alt {
+  animation: hero-bar-hop-squash 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s infinite;
+}
+
+.hero-bar-pixel {
+  transform-origin: center bottom;
+  animation: hero-bar-pixel-bob 3.4s cubic-bezier(0.34, 1.56, 0.64, 1) 1.25s infinite;
+}
+
+.hero-bar-spin-rev {
+  animation: hero-bar-spin-rev-spring 3.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s infinite;
 }
