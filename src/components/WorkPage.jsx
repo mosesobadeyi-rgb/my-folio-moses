@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { projectsData } from '../data/projectsData';
 import { FLUID_SPRING_IN, FLUID_SPRING_OUT, FLUID_SPRING_CONTENT } from '../utils/physics';
 import { openCalcom, CALCOM_URL, CALCOM_LINK } from '../utils/calcom';
+import HeroTopRow from './HeroTopRow';
 
 const WORK_BRAND_META = {
   altruiso: {
@@ -145,6 +146,7 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
                 id="work-hero-text-cta"
                 className="flex flex-col items-start gap-[18px] text-left w-full"
               >
+              <HeroTopRow idPrefix="work" />
               <div className="flex flex-col items-start gap-[14px] w-full text-left">
                 <h1
                   className="flex flex-col items-start gap-2 w-full text-left m-0 font-normal"

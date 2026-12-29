@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /**
  * Expressive hand-drawn animated sketches for the 4 Design Process cards on AboutPage:
@@ -8,8 +8,24 @@ import React from 'react';
  * 04 Ship                   — Compiling </> recoil, banking paper plane swoop & starburst checkmark pop
  */
 export default function AboutProcessSketch({ step }) {
+  const frameRef = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: '40px 0px', threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div
+      ref={frameRef}
+      data-inview={inView ? 'true' : 'false'}
       className="process-sketch-frame relative w-full h-[98px] rounded-[11px] overflow-hidden flex items-center justify-center mb-3.5"
       aria-hidden="true"
     >

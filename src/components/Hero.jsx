@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import About from './About';
+import HeroTopRow from './HeroTopRow';
 
 const CLIENTS_LIST = [
   { name: 'Altruiso', icon: '/clients/altruiso-16.svg', iconUrl: '/clients/altruiso-icon.svg', category: 'Website · Branding · FinTech', url: 'https://altruiso.com' },
+  { name: 'Sphere', icon: '/clients/sphere-16.svg', iconUrl: '/clients/sphere-icon.svg', category: 'Logistics · Mobility · Marketplace', url: 'https://sphere.ng' },
+  { name: 'Smokeyhut Delight', icon: '/clients/smokeyhut-16.svg', iconUrl: '/clients/smokeyhut-icon.svg', category: 'Food & Delivery · E-Commerce', url: 'https://smokeyhutdelight.com' },
   { name: 'swingtradefxacademy', icon: '/clients/swingtradefx-16.svg', iconUrl: '/clients/swingtradefx-icon.svg', category: 'Fintech · Edtech · Dashboard', url: 'https://swingtradefxacademy.com' },
   { name: 'Academun', icon: '/clients/academun-16.svg', iconUrl: '/clients/academun-icon.svg', category: 'EdTech · SaaS', url: 'https://academun.com' },
   { name: 'Cromur', icon: '/clients/cromur-16.svg', iconUrl: '/clients/cromur-icon.svg', category: 'B2C SaaS', url: 'https://cromur.com' },
@@ -146,6 +149,9 @@ export default function Hero() {
                   id="hero-text-cta"
                   className="flex flex-col items-start gap-[18px] text-left w-full"
                 >
+                  {/* Top Row: Profile Image (left) + Message & Gmail Buttons (right) aligned to hero text margin */}
+                  <HeroTopRow idPrefix="home" avatarId="hero-target-avatar" />
+
                   <div className="flex flex-col items-start gap-[14px] w-full text-left">
                     {/* Eyebrow + Two-Tone Display Headline */}
                     <h1

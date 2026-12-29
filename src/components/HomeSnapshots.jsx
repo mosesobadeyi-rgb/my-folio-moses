@@ -1,9 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { randomWorksData } from '../data/randomWorksData';
-
-gsap.registerPlugin(ScrollTrigger);
 
 function useIntroReady() {
   const [ready, setReady] = useState(() =>
@@ -18,24 +14,24 @@ function useIntroReady() {
   return ready;
 }
 
-function InteractiveFrame({ src, title, onOpenPreview, isCardHovered, onFrameHoverChange, isOccluded }) {
+function InteractiveFrame({ src, poster, posterDark, title, onOpenPreview, isCardHovered, onFrameHoverChange, isOccluded }) {
   const containerRef = useRef(null);
   const iframeRef = useRef(null);
   const isInViewRef = useRef(false);
-  const introReady = useIntroReady();
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
+  // Unmount heavy WebGL/interactive iframe when scrolled away or occluded by another page
   useEffect(() => {
-    if (!introReady) return;
     const el = containerRef.current;
     if (!el) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         isInViewRef.current = entry.isIntersecting;
-        if (entry.isIntersecting && !isOccluded) {
-          setShouldLoad(true);
+        if (!entry.isIntersecting) {
+          setShouldLoad(false);
+          setIsLoaded(false);
         }
         if (iframeRef.current?.contentWindow) {
           iframeRef.current.contentWindow.postMessage(
@@ -44,15 +40,18 @@ function InteractiveFrame({ src, title, onOpenPreview, isCardHovered, onFrameHov
           );
         }
       },
-      { rootMargin: '250px 0px', threshold: 0.01 }
+      { rootMargin: '120px 0px', threshold: 0.01 }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [introReady, isOccluded]);
+  }, [isOccluded]);
 
   useEffect(() => {
-    if (iframeRef.current?.contentWindow) {
+    if (isOccluded) {
+      setShouldLoad(false);
+      setIsLoaded(false);
+    } else if (iframeRef.current?.contentWindow) {
       iframeRef.current.contentWindow.postMessage(
         { type: 'set-active', active: isInViewRef.current && !isOccluded },
         '*'
@@ -107,15 +106,46 @@ function InteractiveFrame({ src, title, onOpenPreview, isCardHovered, onFrameHov
     };
   }, [isLoaded, onFrameHoverChange]);
 
+  const activateLiveFrame = () => {
+    if (!isOccluded && !shouldLoad) {
+      setShouldLoad(true);
+    }
+  };
+
   return (
     <div
       ref={containerRef}
+      onPointerEnter={activateLiveFrame}
+      onPointerDown={activateLiveFrame}
       onClick={(e) => e.stopPropagation()}
       className="w-full h-full relative"
     >
-      {!isLoaded && (
-        <div className="absolute inset-0 bg-black/[0.04] animate-pulse pointer-events-none" />
-      )}
+      {poster ? (
+        <>
+          <img
+            src={poster}
+            alt={title}
+            loading="lazy"
+            decoding="async"
+            className={`snapshot-poster-light absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 pointer-events-none ${
+              isLoaded ? 'opacity-0' : 'opacity-100'
+            }`}
+          />
+          {posterDark && (
+            <img
+              src={posterDark}
+              alt={title}
+              loading="lazy"
+              decoding="async"
+              className={`snapshot-poster-dark absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-300 pointer-events-none ${
+                isLoaded ? 'opacity-0' : 'opacity-100'
+              }`}
+            />
+          )}
+        </>
+      ) : !isLoaded ? (
+        <div className="absolute inset-0 bg-black/[0.04] pointer-events-none" />
+      ) : null}
       {shouldLoad && (
         <iframe
           ref={iframeRef}
@@ -123,7 +153,7 @@ function InteractiveFrame({ src, title, onOpenPreview, isCardHovered, onFrameHov
           title={title}
           loading="eager"
           onLoad={() => setIsLoaded(true)}
-          className={`w-full h-full border-0 block transition-opacity duration-500 ${
+          className={`w-full h-full border-0 block transition-opacity duration-300 ${
             isLoaded ? 'opacity-100' : 'opacity-0'
           }`}
           allow="accelerometer; gyroscope"
@@ -133,43 +163,99 @@ function InteractiveFrame({ src, title, onOpenPreview, isCardHovered, onFrameHov
   );
 }
 
+// Shared lightweight scroll-activity tracker + active video cap so GPU never chokes on 12 simultaneous MP4s
+let scrollListenersCount = 0;
+let isPageScrolling = false;
+let scrollSettleTimer = null;
+const scrollSubscribers = new Set();
+const activePlayingVideos = new Set();
+const MAX_CONCURRENT_VIDEOS = 3;
+
+function handleGlobalScroll() {
+  if (!isPageScrolling) {
+    isPageScrolling = true;
+    scrollSubscribers.forEach((cb) => cb(true));
+  }
+  if (scrollSettleTimer) clearTimeout(scrollSettleTimer);
+  scrollSettleTimer = setTimeout(() => {
+    isPageScrolling = false;
+    scrollSubscribers.forEach((cb) => cb(false));
+  }, 350);
+}
+
+function subscribePageScroll(cb) {
+  scrollSubscribers.add(cb);
+  if (scrollListenersCount === 0 && typeof window !== 'undefined') {
+    window.addEventListener('scroll', handleGlobalScroll, { passive: true });
+  }
+  scrollListenersCount++;
+  return () => {
+    scrollSubscribers.delete(cb);
+    scrollListenersCount--;
+    if (scrollListenersCount === 0 && typeof window !== 'undefined') {
+      window.removeEventListener('scroll', handleGlobalScroll);
+      if (scrollSettleTimer) clearTimeout(scrollSettleTimer);
+      isPageScrolling = false;
+    }
+  };
+}
+
 function LazyVideo({ src, poster, objectFit, padding, onRatioDetected, isOccluded }) {
   const videoRef = useRef(null);
   const isVisibleRef = useRef(false);
-  const dwellTimerRef = useRef(null);
+  const isOccludedRef = useRef(isOccluded);
   const introReady = useIntroReady();
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isReady, setIsReady] = useState(false);
+
+  isOccludedRef.current = isOccluded;
 
   useEffect(() => {
     if (!introReady) return;
     const el = videoRef.current;
     if (!el) return;
 
+    const pauseVideo = () => {
+      activePlayingVideos.delete(el);
+      el.pause();
+    };
+
+    const tryActivate = () => {
+      if (!isVisibleRef.current || isOccludedRef.current || isPageScrolling) return;
+      if (!activePlayingVideos.has(el) && activePlayingVideos.size >= MAX_CONCURRENT_VIDEOS) {
+        const oldest = activePlayingVideos.values().next().value;
+        if (oldest && oldest !== el) {
+          activePlayingVideos.delete(oldest);
+          oldest.pause();
+        }
+      }
+      activePlayingVideos.add(el);
+      setShouldLoad(true);
+      el.play().catch(() => {});
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisibleRef.current = entry.isIntersecting;
-        if (dwellTimerRef.current) {
-          clearTimeout(dwellTimerRef.current);
-          dwellTimerRef.current = null;
-        }
-        if (entry.isIntersecting && !isOccluded) {
-          // Small dwell debounce prevents aborting 6+ video fetches during fast scroll
-          dwellTimerRef.current = setTimeout(() => {
-            if (!isVisibleRef.current) return;
-            setShouldLoad(true);
-            el.play().catch(() => {});
-          }, 110);
+        if (entry.isIntersecting && !isOccludedRef.current) {
+          tryActivate();
         } else {
-          el.pause();
+          pauseVideo();
         }
       },
-      { rootMargin: '60px 0px', threshold: 0.12 }
+      { rootMargin: '0px', threshold: 0.25 }
     );
+
+    const unsubscribeScroll = subscribePageScroll((scrolling) => {
+      if (!scrolling) {
+        tryActivate();
+      }
+    });
 
     observer.observe(el);
     return () => {
-      if (dwellTimerRef.current) clearTimeout(dwellTimerRef.current);
+      unsubscribeScroll();
+      pauseVideo();
       observer.disconnect();
     };
   }, [introReady, isOccluded]);
@@ -193,7 +279,7 @@ function LazyVideo({ src, poster, objectFit, padding, onRatioDetected, isOcclude
 
   const handleCanPlay = (e) => {
     setIsReady(true);
-    if (isVisibleRef.current) {
+    if (isVisibleRef.current && !isOccludedRef.current) {
       e.target.play().catch(() => {});
     }
   };
@@ -205,13 +291,13 @@ function LazyVideo({ src, poster, objectFit, padding, onRatioDetected, isOcclude
   return (
     <div className="w-full h-full relative">
       {!isReady && !poster && (
-        <div className="absolute inset-0 bg-black/[0.04] animate-pulse pointer-events-none" />
+        <div className="absolute inset-0 bg-black/[0.04] pointer-events-none" />
       )}
       <video
         ref={videoRef}
         src={shouldLoad ? src : undefined}
         poster={poster}
-        preload="metadata"
+        preload={shouldLoad ? 'metadata' : 'none'}
         loop
         muted
         playsInline
@@ -331,7 +417,7 @@ function AdaptiveImage({ src, alt, objectFit, padding, onRatioDetected }) {
   return (
     <div ref={containerRef} className="w-full h-full relative">
       {!isLoaded && (
-        <div className="absolute inset-0 bg-black/[0.04] animate-pulse pointer-events-none" />
+        <div className="absolute inset-0 bg-black/[0.04] pointer-events-none" />
       )}
       {shouldLoad && (
         <img
@@ -389,6 +475,8 @@ function SnapshotCard({ item, onSelect, isOccluded }) {
         {item.interactiveUrl ? (
           <InteractiveFrame
             src={item.interactiveUrl}
+            poster={item.image}
+            posterDark={item.imageDark}
             title={item.title}
             onOpenPreview={() => onSelect && onSelect(item)}
             isCardHovered={isFrameHovered}
@@ -401,7 +489,7 @@ function SnapshotCard({ item, onSelect, isOccluded }) {
             alt={item.title}
             objectFit={item.objectFit}
             padding={item.padding}
-            onRatioDetected={setDetectedRatio}
+            onRatioDetected={configuredRatio ? undefined : setDetectedRatio}
             activeIdx={activeSlideIdx}
             onActiveIdxChange={setActiveSlideIdx}
             onVisibilityChange={setIsSlideVisible}
@@ -413,7 +501,7 @@ function SnapshotCard({ item, onSelect, isOccluded }) {
             poster={item.image}
             objectFit={item.objectFit}
             padding={item.padding}
-            onRatioDetected={setDetectedRatio}
+            onRatioDetected={configuredRatio ? undefined : setDetectedRatio}
             isOccluded={isOccluded}
           />
         ) : (
@@ -422,7 +510,7 @@ function SnapshotCard({ item, onSelect, isOccluded }) {
             alt={item.title}
             objectFit={item.objectFit}
             padding={item.padding}
-            onRatioDetected={setDetectedRatio}
+            onRatioDetected={configuredRatio ? undefined : setDetectedRatio}
           />
         )}
       </div>
@@ -509,50 +597,12 @@ export default function HomeSnapshots({ onSelectRandomWork, onOpenPage, isOcclud
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Refresh ScrollTrigger whenever column count changes on resize
-  useEffect(() => {
-    ScrollTrigger.refresh();
-  }, [colCount]);
-
   // Distribute items into active column count preserving left-to-right reading order
   const columns = Array.from({ length: colCount }, (_, colIdx) =>
     randomWorksData
       .map((item, idx) => ({ item, idx }))
       .filter(({ idx }) => idx % colCount === colIdx)
   );
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const grid = gridRef.current;
-    if (!section) return;
-
-    const ctx = gsap.context(() => {
-      if (grid) {
-        const cards = grid.querySelectorAll('.snapshot-card');
-        if (cards.length) {
-          gsap.fromTo(
-            cards,
-            { opacity: 0, y: 35 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.85,
-              stagger: 0.06,
-              ease: 'power3.out',
-              clearProps: 'transform',
-              scrollTrigger: {
-                trigger: section,
-                start: 'top 80%',
-                toggleActions: 'play none none none',
-              },
-            }
-          );
-        }
-      }
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
 
   return (
     <section

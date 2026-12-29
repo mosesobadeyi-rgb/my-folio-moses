@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png?v=2" />
@@ -36,17 +36,15 @@
     <script>
       (function () {
         try {
-          var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           var saved = localStorage.getItem('theme');
-          var savedSys = localStorage.getItem('themeSystem');
-          var t = ((saved === 'dark' || saved === 'light') && savedSys === sys) ? saved : sys;
+          var t = (saved === 'light' || saved === 'dark') ? saved : 'dark';
           document.documentElement.setAttribute('data-theme', t);
           var m = document.createElement('meta');
           m.name = 'theme-color';
           m.content = t === 'dark' ? '#121212' : '#FFFFFF';
           document.head.appendChild(m);
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
       })();
     </script>

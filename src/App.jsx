@@ -1,11 +1,8 @@
 import { useEffect, useState, useRef, useCallback, lazy, Suspense } from 'react';
-import Lenis from 'lenis';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FLUID_SPRING_IN, FLUID_SPRING_OUT, FLUID_SPRING_DEPTH, FLUID_SPRING_CONTENT } from './utils/physics';
 import { projectsData } from './data/projectsData';
 import { randomWorksData } from './data/randomWorksData';
-import { applyTheme, getSystemTheme } from './utils/theme';
 
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
@@ -42,7 +39,6 @@ function App() {
     if (!initialRoute.randomWorkId) return null;
     return randomWorksData.find((w) => w.id === initialRoute.randomWorkId) || null;
   });
-  const lenisRef = useRef(null);
   const mainRef = useRef(null);
   const homeScrollPosRef = useRef(0);
   const isOverlayActiveRef = useRef(false);
@@ -90,17 +86,6 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Follow OS/phone prefers-color-scheme changes live while preserving manual lamp-switch overrides until system theme changes
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = () => {
-      applyTheme(getSystemTheme(), false);
-    };
-    mq.addEventListener('change', handleChange);
-    return () => mq.removeEventListener('change', handleChange);
-  }, []);
-
   // Parse state from URL hash
   const parseHashState = useCallback(() => {
     const hash = window.location.hash.replace(/^#/, '');
@@ -122,11 +107,7 @@ function App() {
   // Home entrance animation when closing overlays with fluid physics spring rebound
   const triggerHomeAnimation = useCallback(() => {
     const targetY = homeScrollPosRef.current || 0;
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(targetY, { immediate: true });
-    } else {
-      window.scrollTo(0, targetY);
-    }
+    window.scrollTo({ top: targetY, behavior: 'instant' });
 
     const mainEl = mainRef.current;
     if (mainEl) {
@@ -174,47 +155,10 @@ function App() {
     }
   }, [triggerHomeAnimation]);
 
-  // Initialize Lenis smooth scroll with crisp, low-inertia response
+  // Keep GSAP ticker lag-smoothing crisp; native browser compositor handles scrolling off the main thread
   useEffect(() => {
-    const lenis = new Lenis({
-      lerp: 0.16,
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1.05,
-      smoothTouch: false,
-    });
-    lenisRef.current = lenis;
-    window.lenis = lenis;
-
-    lenis.on('scroll', (e) => {
-      if (!isOverlayActiveRef.current) {
-        homeScrollPosRef.current = e.scroll || window.scrollY || 0;
-      }
-    });
-
-    const rafHandler = (time) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(rafHandler);
     gsap.ticker.lagSmoothing(500, 33);
-
-    return () => {
-      lenis.destroy();
-      lenisRef.current = null;
-      gsap.ticker.remove(rafHandler);
-    };
   }, []);
-
-  // Stop Lenis while an overlay is open
-  useEffect(() => {
-    if (!lenisRef.current) return;
-    if (activePage !== null || selectedCaseStudy !== null || selectedRandomWork !== null) {
-      lenisRef.current.stop();
-    } else {
-      lenisRef.current.start();
-    }
-  }, [activePage, selectedCaseStudy, selectedRandomWork]);
 
   // Track last navigation time to prevent duplicate triggers between native browser gestures and touch events
   const lastNavTimeRef = useRef(0);
@@ -403,18 +347,11 @@ function App() {
     setSelectedRandomWork(null);
 
     // Always scroll directly to top of home screen
-    if (lenisRef.current) {
-      if (hadOverlay) {
-        lenisRef.current.scrollTo(0, { immediate: true });
-        triggerHomeAnimation();
-      } else {
-        lenisRef.current.scrollTo(0, { duration: 1.0 });
-      }
-    } else {
-      window.scrollTo({ top: 0, behavior: hadOverlay ? 'auto' : 'smooth' });
-      if (hadOverlay) triggerHomeAnimation();
-    }
+    window.scrollTo({ top: 0, behavior: hadOverlay ? 'instant' : 'smooth' });
+    if (hadOverlay) triggerHomeAnimation();
   }, [activePage, selectedCaseStudy, selectedRandomWork, triggerHomeAnimation]);
+
+  const isOverlayOpen = Boolean(activePage || selectedCaseStudy || selectedRandomWork);
 
   return (
     <div className="relative min-h-screen bg-[var(--ds-page)] text-charcoal antialiased overflow-x-clip">
@@ -427,13 +364,14 @@ function App() {
         activePage={activePage}
       />
       <main 
-        ref={mainRef} 
+        ref={mainRef}
+        data-occluded={isOverlayOpen ? 'true' : 'false'}
         className="site-main-curtain relative z-[2] bg-[#FFFFFF] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12)]"
         style={{ position: 'relative', zIndex: 2, backgroundColor: 'var(--ds-page)' }}
       >
         <Hero />
         <HomeSnapshots
-          isOccluded={Boolean(activePage || selectedCaseStudy || selectedRandomWork)}
+          isOccluded={isOverlayOpen}
           onSelectRandomWork={handleSelectRandomWork}
           onOpenPage={handleOpenPage}
         />
@@ -442,7 +380,7 @@ function App() {
       {/* Pure Sticky Reveal Curtain Footer */}
       <Footer
         onOpenPage={handleOpenPage}
-        isOccluded={Boolean(activePage || selectedCaseStudy || selectedRandomWork)}
+        isOccluded={isOverlayOpen}
         className="sticky-reveal-footer"
       />
 

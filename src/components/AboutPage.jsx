@@ -14,6 +14,24 @@ const SELECTED_CONTRIBUTIONS = [
     summary: 'Designed the institutional web presence and dual-platform architecture for Altruiso Investments and Altruiso Strategies.',
   },
   {
+    name: 'Sphere',
+    icon: '/clients/sphere-16.svg',
+    category: 'Logistics · Mobility · Marketplace',
+    brandColor: '#1F4DA5',
+    invertOnHover: true,
+    url: 'https://sphere.ng',
+    summary: 'Designed the on-demand truck, van, and bulk-move logistics platform with user-proposed pricing and driver bidding across Nigeria.',
+  },
+  {
+    name: 'Smokeyhut Delight',
+    icon: '/clients/smokeyhut-16.svg',
+    category: 'Food & Delivery · E-Commerce',
+    brandColor: '#C0201F',
+    invertOnHover: true,
+    url: 'https://smokeyhutdelight.com',
+    summary: 'Designed the online ordering experience, menu discovery, and same-day delivery storefront for Lagos firewood-grilled food brand Smokeyhut Delight.',
+  },
+  {
     name: 'swingtradefxacademy',
     icon: '/clients/swingtradefx-16.svg',
     category: 'Fintech · Edtech · Dashboard',
@@ -264,6 +282,9 @@ export default function AboutPage({ isOpen, onClose, onOpenPage }) {
   const [heroWordsWidth, setHeroWordsWidth] = useState(624);
 
   const handleContributionHover = (item) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      return;
+    }
     setHoveredContribution(item.name);
     const listEl = contributionsListRef.current;
     const btnEl = contributionBtnRefs.current[item.name];

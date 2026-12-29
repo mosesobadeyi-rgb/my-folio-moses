@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { getTheme, toggleTheme } from '../utils/theme';
+import { playLampThemeSwitch } from '../utils/sound';
 
 const NODE_COUNT = 8;
 const ANCHOR_X = 61;
@@ -307,6 +308,7 @@ export default function ProfileLampSwitch() {
     sim.prevTargetY = sim.nodes[NODE_COUNT - 1].y;
     sim.startLoop?.();
     const next = toggleTheme();
+    playLampThemeSwitch(next);
     setTheme(next);
   };
 
@@ -392,6 +394,7 @@ export default function ProfileLampSwitch() {
         onKeyDown={handleKeyDown}
         aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
         aria-pressed={!isLight}
+        data-lamp-switch="true"
         data-cursor="link"
         className="group relative flex items-start justify-center w-[36px] h-[36px] cursor-grab active:cursor-grabbing focus:outline-none touch-none"
       >

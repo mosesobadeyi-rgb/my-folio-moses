@@ -26,17 +26,7 @@ export function applyCalModalScale() {
   });
 }
 
-// Observe DOM continuously
-if (typeof window !== "undefined" && typeof MutationObserver !== "undefined") {
-  const observer = new MutationObserver(applyCalModalScale);
-  if (document.body) {
-    observer.observe(document.body, { childList: true, subtree: true });
-  } else {
-    window.addEventListener("DOMContentLoaded", () => {
-      observer.observe(document.body, { childList: true, subtree: true });
-    });
-  }
-}
+// Note: applyCalModalScale() is invoked directly inside openCalcom() rather than via a global document.body MutationObserver.
 
 export function openCalcom(e) {
   if (e) {
