@@ -384,7 +384,7 @@ function SnapshotSlideImage({ slides, alt, objectFit, padding, onRatioDetected, 
   );
 }
 
-function AdaptiveImage({ src, alt, objectFit, padding, onRatioDetected }) {
+function AdaptiveImage({ src, srcDark, alt, objectFit, padding, onRatioDetected }) {
   const containerRef = useRef(null);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -425,16 +425,28 @@ function AdaptiveImage({ src, alt, objectFit, padding, onRatioDetected }) {
         <div className="absolute inset-0 bg-black/[0.04] pointer-events-none" />
       )}
       {shouldLoad && (
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          decoding="async"
-          onLoad={handleLoad}
-          className={`w-full h-full ${fitClass} ${padClass} object-center transition-opacity duration-500 ease-out ${
+        <div
+          className={`w-full h-full relative transition-opacity duration-500 ease-out ${
             isLoaded ? 'opacity-100' : 'opacity-0'
           }`}
-        />
+        >
+          <img
+            src={src}
+            alt={alt}
+            decoding="async"
+            onLoad={handleLoad}
+            className={`${srcDark ? 'snapshot-poster-light ' : ''}w-full h-full ${fitClass} ${padClass} object-center`}
+          />
+          {srcDark && (
+            <img
+              src={srcDark}
+              alt={alt}
+              decoding="async"
+              onLoad={handleLoad}
+              className={`snapshot-poster-dark absolute inset-0 w-full h-full ${fitClass} ${padClass} object-center`}
+            />
+          )}
+        </div>
       )}
     </div>
   );
@@ -465,12 +477,12 @@ function SnapshotCard({ item, onSelect, isOccluded }) {
     <div
       onClick={() => onSelect && onSelect(item)}
       onMouseLeave={() => setIsFrameHovered(false)}
-      className="card-60fps snapshot-card group relative w-full min-w-0 flex flex-col pt-[10px] px-[10px] pb-0 cursor-pointer select-none rounded-[26px] corner-apple"
+      className="card-60fps snapshot-card group relative w-full min-w-0 flex flex-col pt-[10px] px-[10px] pb-0 cursor-pointer select-none rounded-[34px] corner-apple"
       data-cursor="view"
     >
       {/* Inner Rounded Media Frame Container */}
       <div
-        className="snapshot-media-frame w-full overflow-hidden relative rounded-[20px] corner-apple"
+        className="snapshot-media-frame w-full overflow-hidden relative rounded-[30px] corner-apple"
         style={{
           aspectRatio: effectiveAspect,
           backgroundColor: item.bg || '#FFFFFF',
@@ -512,6 +524,7 @@ function SnapshotCard({ item, onSelect, isOccluded }) {
         ) : (
           <AdaptiveImage
             src={item.image}
+            srcDark={item.imageDark}
             alt={item.title}
             objectFit={item.objectFit}
             padding={item.padding}

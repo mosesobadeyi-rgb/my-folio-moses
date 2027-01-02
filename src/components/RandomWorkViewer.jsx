@@ -291,27 +291,29 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
             )}
           </header>
 
-          {/* FRAMED MEDIA SHOWCASE — Clean full-width media, no outer padded container */}
-          <figure className="mt-9 m-0 w-full">
+          {/* FRAMED MEDIA SHOWCASE — Hugs each snapshot's exact rendered dimensions */}
+          <figure className="mt-9 m-0 w-full flex justify-center">
             <div
-              className="viewer-media-frame relative w-full rounded-[20px] corner-apple overflow-hidden flex items-center justify-center"
+              className={`viewer-media-frame relative ${
+                activeWork.interactiveUrl ? 'w-full' : 'w-fit max-w-full'
+              } mx-auto rounded-[28px] corner-apple overflow-hidden flex items-center justify-center`}
               style={{ backgroundColor: activeWork.bg || '#FFFFFF' }}
             >
                 {activeWork.interactiveUrl ? (
                   <iframe
                     src={activeWork.interactiveUrl}
                     title={activeWork.title}
-                    className="w-full h-[68vh] sm:h-[74vh] border-0 rounded-[20px] corner-apple block"
+                    className="w-full h-[68vh] sm:h-[74vh] border-0 rounded-[28px] corner-apple block"
                     allow="accelerometer; gyroscope"
                   />
                 ) : activeWork.slides && activeWork.slides.length > 0 ? (
-                  <div className="relative w-full flex items-center justify-center overflow-hidden">
+                  <div className="relative w-fit max-w-full flex items-center justify-center overflow-hidden">
                     <img
                       src={activeWork.slides[slideIndex] || activeWork.image}
                       alt={`${activeWork.title} slide ${slideIndex + 1}`}
                       draggable={false}
                       decoding="async"
-                      className="w-full h-auto max-h-[80vh] object-contain pointer-events-none block transition-all duration-300"
+                      className="w-auto h-auto max-w-full max-h-[80vh] pointer-events-none block transition-all duration-300"
                     />
 
                     {activeWork.slides.length > 1 && (
@@ -381,16 +383,27 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
                     muted
                     playsInline
                     controls
-                    className="w-full h-auto max-h-[80vh] object-contain block"
+                    className="w-auto h-auto max-w-full max-h-[80vh] block"
                   />
                 ) : (
-                  <img
-                    src={activeWork.image}
-                    alt={activeWork.title}
-                    draggable={false}
-                    decoding="async"
-                    className="w-full h-auto max-h-[80vh] object-contain pointer-events-none block"
-                  />
+                  <div className="relative w-fit max-w-full flex items-center justify-center">
+                    <img
+                      src={activeWork.image}
+                      alt={activeWork.title}
+                      draggable={false}
+                      decoding="async"
+                      className={`${activeWork.imageDark ? 'snapshot-poster-light ' : ''}w-auto h-auto max-w-full max-h-[80vh] pointer-events-none block`}
+                    />
+                    {activeWork.imageDark && (
+                      <img
+                        src={activeWork.imageDark}
+                        alt={activeWork.title}
+                        draggable={false}
+                        decoding="async"
+                        className="snapshot-poster-dark absolute inset-0 w-full h-full object-cover pointer-events-none block"
+                      />
+                    )}
+                  </div>
                 )}
             </div>
           </figure>
@@ -416,20 +429,31 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
                   {item.title}
                 </span>
                 <div
-                  className={`w-[63px] h-[47px] sm:w-[74px] sm:h-[53px] rounded-[16px] corner-apple overflow-hidden border transition-all duration-300 ${
+                  className={`relative w-[63px] h-[47px] sm:w-[74px] sm:h-[53px] rounded-[16px] corner-apple overflow-hidden border transition-all duration-300 ${
                     idx === currentIndex
                       ? 'border-[#0012ff] ring-2 ring-[#0012ff]/40 scale-105 opacity-100 shadow-md'
                       : 'border-black/15 opacity-50 group-hover:opacity-100 group-hover:border-black/40'
                   }`}
                 >
                   {item.image ? (
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <>
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className={`${item.imageDark ? 'snapshot-poster-light ' : ''}w-full h-full object-cover`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      {item.imageDark && (
+                        <img
+                          src={item.imageDark}
+                          alt={item.title}
+                          className="snapshot-poster-dark absolute inset-0 w-full h-full object-cover"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      )}
+                    </>
                   ) : (
                     <span className="w-full h-full flex items-center justify-center bg-[#18181B] text-white text-[10px] font-semibold tracking-wider">
                       3D
