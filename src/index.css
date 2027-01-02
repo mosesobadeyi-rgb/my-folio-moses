@@ -933,12 +933,17 @@ html[data-theme="dark"] .gallery-media-frame {
   background-color: var(--ds-surface) !important;
 }
 
+/* Global Balanced Cubic-Bezier "Ease-In-Out Quart" GPU Transition */
+.quart-transition {
+  transition: transform 550ms cubic-bezier(0.77, 0.00, 0.18, 1.00), opacity 385ms ease;
+}
+
 /* Theme-aware snapshot images (GPU-composited crossfade with zero subpixel edge bleed) */
 .snapshot-poster-light {
   display: block;
   opacity: 1;
   filter: none !important;
-  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 550ms cubic-bezier(0.77, 0.00, 0.18, 1.00), opacity 385ms ease;
 }
 
 .snapshot-poster-dark {
@@ -946,7 +951,7 @@ html[data-theme="dark"] .gallery-media-frame {
   opacity: 0;
   pointer-events: none;
   filter: none !important;
-  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 550ms cubic-bezier(0.77, 0.00, 0.18, 1.00), opacity 385ms ease;
 }
 
 html[data-theme="dark"] .snapshot-poster-light {
@@ -958,6 +963,19 @@ html[data-theme="dark"] .snapshot-poster-dark {
   opacity: 1;
   pointer-events: auto;
   filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quart-transition,
+  .snapshot-poster-light,
+  .snapshot-poster-dark,
+  .case-study-screen,
+  #about-page,
+  #work-page {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 html[data-theme="dark"] .snapshot-media-frame img:not(.snapshot-poster-dark):not(.snapshot-poster-light),

@@ -1,10 +1,17 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { randomWorksData } from '../data/randomWorksData';
-import { FLUID_SPRING_IN, FLUID_SPRING_OUT, FLUID_SPRING_CONTENT } from '../utils/physics';
+import {
+  EASE_IN_OUT_QUART,
+  EASE_CSS_DEFAULT,
+  QUART_TRANSFORM_DURATION,
+  QUART_OPACITY_DURATION,
+  prefersReducedMotion,
+} from '../utils/physics';
 
 export default function RandomWorkViewer({ activeWork: propWork, onClose, onSelectWork, onOpenPage }) {
   const containerRef = useRef(null);
+  const thumbStripRef = useRef(null);
   const activeThumbRef = useRef(null);
   const wasOpenRef = useRef(false);
   const [renderedWork, setRenderedWork] = useState(propWork);
@@ -22,11 +29,14 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
 
   useEffect(() => {
     setSlideIndex(0);
-    if (activeThumbRef.current) {
-      activeThumbRef.current.scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest',
+    const strip = thumbStripRef.current;
+    const thumb = activeThumbRef.current;
+    if (strip && thumb) {
+      const targetLeft =
+        thumb.offsetLeft - strip.clientWidth / 2 + thumb.clientWidth / 2;
+      strip.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: wasOpenRef.current ? 'smooth' : 'instant',
       });
     }
   }, [propWork?.id, renderedWork?.id]);
@@ -62,36 +72,23 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
     const el = containerRef.current;
     if (!el) return;
 
+    const reduced = prefersReducedMotion();
+    const transformDur = reduced ? 0 : QUART_TRANSFORM_DURATION;
+    const opacityDur = reduced ? 0 : QUART_OPACITY_DURATION;
+
     if (propWork) {
       el.scrollTo({ top: 0, behavior: 'instant' });
-      const wasAlreadyOpen = wasOpenRef.current;
-      if (!wasAlreadyOpen) {
-        wasOpenRef.current = true;
-        gsap.killTweensOf(el);
-        gsap.fromTo(
-          el,
-          { y: 36, scale: 0.965, opacity: 0 },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.76,
-            ease: FLUID_SPRING_IN,
-            transformOrigin: 'center 35%',
-            onComplete: () => {
-              gsap.set(el, { clearProps: 'transform' });
-            },
-          }
-        );
-      }
+      wasOpenRef.current = true;
+      gsap.killTweensOf(el);
+      gsap.set(el, { opacity: 1, clearProps: 'transform' });
 
       const headerControls = el.querySelector('#preview-header-controls');
       if (headerControls) {
         gsap.killTweensOf(headerControls);
         gsap.fromTo(
           headerControls,
-          { y: -18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.65, delay: 0.08, ease: FLUID_SPRING_CONTENT }
+          { opacity: 0 },
+          { opacity: 1, duration: opacityDur, ease: EASE_CSS_DEFAULT }
         );
       }
 
@@ -100,15 +97,22 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
         gsap.killTweensOf(childElements);
         gsap.fromTo(
           childElements,
-          { y: 30, opacity: 0, scale: 0.985 },
+          { scale: 0.985 },
           {
-            y: 0,
-            opacity: 1,
             scale: 1,
-            duration: 0.72,
-            delay: wasAlreadyOpen ? 0.06 : 0.14,
-            stagger: 0.04,
-            ease: FLUID_SPRING_CONTENT,
+            duration: transformDur,
+            ease: EASE_IN_OUT_QUART,
+            transformOrigin: 'center top',
+            clearProps: 'transform',
+          }
+        );
+        gsap.fromTo(
+          childElements,
+          { opacity: 0 },
+          {
+            opacity: 1,
+            duration: opacityDur,
+            ease: EASE_CSS_DEFAULT,
           }
         );
       }
@@ -116,12 +120,9 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
       wasOpenRef.current = false;
       gsap.killTweensOf(el);
       gsap.to(el, {
-        y: 24,
-        scale: 0.965,
         opacity: 0,
-        duration: 0.42,
-        ease: FLUID_SPRING_OUT,
-        transformOrigin: 'center 35%',
+        duration: opacityDur,
+        ease: EASE_CSS_DEFAULT,
         onComplete: () => {
           isRenderedRef.current = false;
           setIsRendered(false);
@@ -266,33 +267,17 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
       <div className="max-w-[90rem] w-full mx-auto flex flex-col px-5 sm:px-6 md:px-[40px] pt-[52px] sm:pt-[66px] md:pt-[82px] lg:pt-[98px] pb-24 sm:pb-32">
         {/* CENTERED EDITORIAL HEADER & CONTENT COLUMN — Matching CaseStudyPage (max-w-[624px]) */}
         <article className="w-full max-w-[624px] mx-auto flex flex-col text-left">
-          <header className="flex flex-col items-start gap-3.5 w-full text-left">
-            <span
-              className="text-[13px] font-normal text-[#9CA3AF] leading-none"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
-              {activeWork.category}
-            </span>
-
+          <header className="flex flex-col items-start w-full text-left">
             <h1
               className="text-[20px] sm:text-[24px] text-black leading-[1.25] tracking-[-0.025em] text-left m-0"
               style={{ fontFamily: "'Inter', sans-serif", fontWeight: 400 }}
             >
               {activeWork.title}
             </h1>
-
-            {activeWork.desc && (
-              <p
-                className="text-[15px] text-[#4B5563] font-normal leading-[1.6] tracking-normal text-pretty text-left mt-1 m-0"
-                style={{ fontFamily: "'Inter', sans-serif" }}
-              >
-                {activeWork.desc}
-              </p>
-            )}
           </header>
 
           {/* FRAMED MEDIA SHOWCASE — Hugs each snapshot's exact rendered dimensions */}
-          <figure className="mt-9 m-0 w-full flex justify-center">
+          <figure className="mt-6 m-0 w-full flex justify-center">
             <div
               className={`viewer-media-frame relative ${
                 activeWork.interactiveUrl ? 'w-full' : 'w-fit max-w-full'
@@ -410,7 +395,7 @@ export default function RandomWorkViewer({ activeWork: propWork, onClose, onSele
         </article>
 
         {/* BOTTOM SNAPSHOT THUMBNAIL STRIP — Single horizontal row */}
-        <div className="w-full pt-4 pb-8 overflow-x-auto scrollbar-none">
+        <div ref={thumbStripRef} className="w-full pt-4 pb-8 overflow-x-auto scrollbar-none">
           <div className="flex flex-nowrap items-center gap-2.5 sm:gap-3 w-max mx-auto pt-10 pb-2 px-4">
             {randomWorksData.map((item, idx) => (
               <button

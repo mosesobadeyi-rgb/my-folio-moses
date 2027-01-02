@@ -15,7 +15,7 @@ import Footer from './components/Footer';
 import AboutPage from './components/AboutPage';
 import WorkPage from './components/WorkPage';
 import CaseStudyPage from './components/CaseStudyPage';
-const RandomWorkViewer = lazy(() => import('./components/RandomWorkViewer'));
+import RandomWorkViewer from './components/RandomWorkViewer';
 
 // Helper to parse initial state synchronously from URL hash
 function getInitialRoute() {
@@ -43,35 +43,19 @@ function App() {
   const homeScrollPosRef = useRef(0);
   const isOverlayActiveRef = useRef(false);
 
-  // Keep ref updated with overlay status and animate background main depth with fluid spring physics
+  // Keep ref updated with overlay status without making .site-main-curtain translucent (which would reveal the sticky footer behind it)
   useEffect(() => {
     const isOverlay = activePage !== null || selectedCaseStudy !== null || selectedRandomWork !== null;
     isOverlayActiveRef.current = isOverlay;
 
     const mainEl = mainRef.current;
-    if (mainEl && window.__hasIntroLoaded) {
-      gsap.killTweensOf(mainEl);
-      if (isOverlay) {
-        gsap.to(mainEl, {
-          opacity: 0.55,
-          duration: 0.26,
-          ease: 'power2.out',
-        });
-      } else {
-        const heroAvatar = mainEl.querySelector('#hero-target-avatar');
-        if (heroAvatar) {
-          gsap.set(heroAvatar, { opacity: 1, clearProps: 'opacity' });
-          heroAvatar.style.opacity = '1';
-        }
-        gsap.to(mainEl, {
-          opacity: 1,
-          duration: 0.32,
-          ease: 'power2.out',
-          onComplete: () => {
-            gsap.set(mainEl, { clearProps: 'opacity' });
-          }
-        });
+    if (mainEl && !isOverlay && window.__hasIntroLoaded) {
+      const heroAvatar = mainEl.querySelector('#hero-target-avatar');
+      if (heroAvatar) {
+        gsap.set(heroAvatar, { opacity: 1, clearProps: 'opacity' });
+        heroAvatar.style.opacity = '1';
       }
+      gsap.set(mainEl, { opacity: 1, clearProps: 'opacity' });
     }
   }, [activePage, selectedCaseStudy, selectedRandomWork]);
 
@@ -112,17 +96,7 @@ function App() {
     const mainEl = mainRef.current;
     if (mainEl) {
       gsap.killTweensOf(mainEl);
-      gsap.fromTo(mainEl,
-        { opacity: 0.65 },
-        {
-          opacity: 1,
-          duration: 0.32,
-          ease: 'power2.out',
-          onComplete: () => {
-            gsap.set(mainEl, { clearProps: 'opacity' });
-          }
-        }
-      );
+      gsap.set(mainEl, { opacity: 1, clearProps: 'opacity' });
       const heroAvatar = mainEl.querySelector('#hero-target-avatar');
       if (heroAvatar) {
         gsap.set(heroAvatar, { opacity: 1, clearProps: 'opacity' });

@@ -10,7 +10,13 @@ import {
   ImpactMetricsSketch,
 } from './CaseStudySketchDiagrams';
 import { renderCaseStudyInteraction } from './AltruisoInteractions';
-import { FLUID_SPRING_IN, FLUID_SPRING_OUT, FLUID_SPRING_CONTENT } from '../utils/physics';
+import {
+  EASE_IN_OUT_QUART,
+  EASE_CSS_DEFAULT,
+  QUART_TRANSFORM_DURATION,
+  QUART_OPACITY_DURATION,
+  prefersReducedMotion,
+} from '../utils/physics';
 
 const projectShortNames = {
   cromur: 'CROMUR',
@@ -96,6 +102,10 @@ export default function CaseStudyPage({ project: propProject, onSelectCaseStudy,
     const el = containerRef.current;
     if (!el) return;
 
+    const reduced = prefersReducedMotion();
+    const transformDur = reduced ? 0 : QUART_TRANSFORM_DURATION;
+    const opacityDur = reduced ? 0 : QUART_OPACITY_DURATION;
+
     if (propProject) {
       el.scrollTo({ top: 0, behavior: 'instant' });
       setScrollPercent(0);
@@ -106,42 +116,51 @@ export default function CaseStudyPage({ project: propProject, onSelectCaseStudy,
         return;
       }
 
-      const wasAlreadyOpen = wasOpenRef.current;
-      if (!wasAlreadyOpen) {
-        wasOpenRef.current = true;
-        gsap.killTweensOf(el);
-        gsap.fromTo(
-          el,
-          { y: 18, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.42,
-            ease: 'power3.out',
-            onComplete: () => {
-              gsap.set(el, { clearProps: 'transform' });
-            },
-          }
-        );
-      }
+      wasOpenRef.current = true;
+      gsap.killTweensOf(el);
+      gsap.set(el, { opacity: 1, clearProps: 'transform' });
 
       const headerControls = el.querySelector('#case-study-header-controls');
       if (headerControls) {
         gsap.killTweensOf(headerControls);
         gsap.fromTo(
           headerControls,
-          { y: -12, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.36, delay: 0.04, ease: 'power3.out', clearProps: 'transform' }
+          { opacity: 0 },
+          { opacity: 1, duration: opacityDur, ease: EASE_CSS_DEFAULT }
+        );
+      }
+
+      const contentNodes = el.querySelectorAll('.max-w-\\[90rem\\], article');
+      if (contentNodes.length > 0) {
+        gsap.killTweensOf(contentNodes);
+        gsap.fromTo(
+          contentNodes,
+          { scale: 0.985 },
+          {
+            scale: 1,
+            duration: transformDur,
+            ease: EASE_IN_OUT_QUART,
+            transformOrigin: 'center top',
+            clearProps: 'transform',
+          }
+        );
+        gsap.fromTo(
+          contentNodes,
+          { opacity: 0 },
+          {
+            opacity: 1,
+            duration: opacityDur,
+            ease: EASE_CSS_DEFAULT,
+          }
         );
       }
     } else if (isRenderedRef.current) {
       wasOpenRef.current = false;
       gsap.killTweensOf(el);
       gsap.to(el, {
-        y: 14,
         opacity: 0,
-        duration: 0.24,
-        ease: 'power2.in',
+        duration: opacityDur,
+        ease: EASE_CSS_DEFAULT,
         onComplete: () => {
           isRenderedRef.current = false;
           setIsRendered(false);

@@ -1,7 +1,13 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { projectsData } from '../data/projectsData';
-import { FLUID_SPRING_IN, FLUID_SPRING_OUT, FLUID_SPRING_CONTENT } from '../utils/physics';
+import {
+  EASE_IN_OUT_QUART,
+  EASE_CSS_DEFAULT,
+  QUART_TRANSFORM_DURATION,
+  QUART_OPACITY_DURATION,
+  prefersReducedMotion,
+} from '../utils/physics';
 import { openCalcom, CALCOM_URL, CALCOM_LINK } from '../utils/calcom';
 import HeroTopRow from './HeroTopRow';
 
@@ -61,64 +67,24 @@ export default function WorkPage({ isOpen, onClose, onOpenPage, onSelectCaseStud
     }
   }, [isOpen]);
 
-  // Fluid Physics-Based Spring Screen Transition Animation
+  // Instant switch with no page transition animation
   useLayoutEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
     if (isOpen) {
       el.scrollTo({ top: 0, behavior: 'instant' });
-      // On initial page reload, Preloader handles the entrance flight and curtain dissolve
-      if (!window.__hasIntroLoaded) {
-        gsap.set(el, { scale: 1, opacity: 1, y: 0 });
-        return;
-      }
-
       gsap.killTweensOf(el);
-      // Lightweight GPU-composited screen entrance (no full-page scale rasterization)
-      gsap.fromTo(
-        el,
-        { y: 18, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.42,
-          ease: 'power3.out',
-          onComplete: () => {
-            gsap.set(el, { clearProps: 'transform' });
-          }
-        }
-      );
-
-      const childElements = el.querySelectorAll('.work-list-row');
-      if (childElements.length > 0) {
-        gsap.killTweensOf(childElements);
-        gsap.fromTo(
-          childElements,
-          { y: 16, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.44,
-            delay: 0.08,
-            stagger: 0.04,
-            ease: 'power3.out',
-            clearProps: 'transform',
-          }
-        );
+      gsap.set(el, { opacity: 1, clearProps: 'transform' });
+      const inner = el.firstElementChild;
+      if (inner) {
+        gsap.killTweensOf(inner);
+        gsap.set(inner, { opacity: 1, clearProps: 'transform' });
       }
     } else if (isRenderedRef.current) {
       gsap.killTweensOf(el);
-      gsap.to(el, {
-        y: 14,
-        opacity: 0,
-        duration: 0.24,
-        ease: 'power2.in',
-        onComplete: () => {
-          isRenderedRef.current = false;
-          setIsRendered(false);
-        },
-      });
+      isRenderedRef.current = false;
+      setIsRendered(false);
     }
   }, [isOpen]);
 
